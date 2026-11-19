@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+!.env.example
+
+# Local AI agent instructions
+AGENTS.md
+
+# Instructor assignment (local only)
+docs/assignment/

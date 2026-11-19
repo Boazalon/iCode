@@ -1,0 +1,21 @@
+import sys
+
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage: factorial.py <non-negative integer>")
+    try:
+        n = int(sys.argv[1])
+    except ValueError:
+        sys.exit("Argument must be an integer")
+    if n < 0:
+        sys.exit("Argument must be non-negative")
+    print(factorial(n))
+
+if __name__ == "__main__":
+    main()

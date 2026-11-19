@@ -1,0 +1,34 @@
+
+from pathlib import Path
+
+
+class Workspace:
+    def __init__(self, directory: str):
+        self.root = Path(directory).resolve()
+
+        if not self.root.is_dir():
+            raise ValueError(
+                f"Workspace directory does not exist: {self.root}"
+            )
+
+    def write_file(self, filename: str, content: str) -> Path:
+        target = (self.root / filename).resolve()
+
+        if not target.is_relative_to(self.root):
+            raise ValueError("File is outside the workspace")
+
+        if target.suffix != ".py":
+            raise ValueError("Only Python files are allowed")
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+
+        return target
+
+    def read_file(self, filename: str) -> str:
+        target = (self.root / filename).resolve()
+
+        if not target.is_relative_to(self.root):
+            raise ValueError("File is outside the workspace")
+
+        return target.read_text(encoding="utf-8")
