@@ -41,7 +41,9 @@ The existing experiment does not retain rejected raw model diffs; the report
 preserves the rejection reason and measurements, not the failed patch text.
 
 This run provides live bad-patch rejection evidence. A successful diff preview
-and the video recording remain pending. No commit or push was performed.
+and the video recording remain pending. The student approved committing and
+pushing the saved implementation and experiment evidence. Implementation and
+recorded-run commit: `7a48644fddff1ef797a66b8e8fa6736d866a99eb`.
 
 ## Controlled inputs
 

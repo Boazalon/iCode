@@ -6,8 +6,9 @@
 ## Status
 Accepted by the student. Implementation and mocked tests approved. The student
 explicitly authorized the first two-call live comparison and isolated Docker
-execution on 2026-11-22. Further live runs, commits, and pushes require separate
-authorization.
+execution on 2026-11-22. The student subsequently approved committing and pushing
+the saved implementation and experiment evidence. Further live runs require
+separate authorization.
 
 ## Context
 Milestone 2 requires identical starting files, the same request and model, the
@@ -71,7 +72,7 @@ explicit model ID cannot eliminate provider variability; reported identities are
 retained. CRLF support remains outside this focused change. First live measurements
 are now recorded; the student confirmed checking the course balance both before
 and after the run. The video demonstration remains pending.
-Commit reference is pending an explicitly authorized commit.
+Implementation and experiment commit: `7a48644fddff1ef797a66b8e8fa6736d866a99eb`.
 
 Verification: `.venv/bin/python -B -m unittest discover -s tests -v` passed
 all 77 tests on 2026-11-21 (54 existing and 23 added). OpenRouter and Docker

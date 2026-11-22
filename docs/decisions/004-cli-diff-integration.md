@@ -4,8 +4,8 @@
 2026-11-21
 
 ## Status
-Accepted through the student's explicit implementation request. No commit or push
-is authorized.
+Accepted through the student's explicit implementation request. The student
+subsequently approved committing and pushing the saved Milestone 2 work.
 
 ## Context
 Milestone 2 requires model-generated unified diffs, a preview, source-version
@@ -73,10 +73,12 @@ Verification: `.venv/bin/python -m unittest discover -s tests -v` passed all
 against the reconstructed bytes before approval; syntax-error output and
 displayed tracebacks are checked for source/credential disclosure.
 
-Milestone 2 is not complete: its controlled whole-file versus diff experiment
-still needs identical starting copies, the same model/request and behavioral
-test, output-token totals, elapsed time including any retries, reported cost
-or `unavailable`, and explicit failed-edit records. That experiment is outside
-this request. A milestone commit also awaits the student's review and approval.
+The controlled whole-file versus diff experiment was outside the original
+integration request. It was subsequently approved, implemented, and performed
+under ADR 005 using identical starting copies and the same model, request, and
+behavioral checks. Metrics and the rejected live diff are recorded in
+`docs/experiments/milestone2/run-_ihg93of/report.json`. A successful diff preview
+and the video recording remain pending; this commit does not mark all milestone
+demonstration requirements complete.
 
-Commit reference: pending an explicitly authorized commit.
+Implementation commit: `7a48644fddff1ef797a66b8e8fa6736d866a99eb`.

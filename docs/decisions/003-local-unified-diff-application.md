@@ -4,7 +4,8 @@
 2026-11-19
 
 ## Status
-Accepted by the student. Local implementation approved; no commit yet.
+Accepted by the student. Implementation recorded in commit
+`7a48644fddff1ef797a66b8e8fa6736d866a99eb` with the approved Milestone 2 work.
 
 ## Context
 Milestone 2 requires a diff preview, detection of changes since the source was
@@ -49,7 +50,11 @@ failures. No generated Python is executed and no network or API keys are needed.
 Applying a patch does not establish Python syntax or functional correctness;
 those checks remain separate. Byte checks are optimistic concurrency protection,
 not a lock against a concurrent writer in the final check/replace interval.
-No Python dependencies are added. Commit reference is pending an approved commit.
+No Python dependencies are added. Subsequent CLI integration and reconstructed
+Python syntax validation are documented in ADR 004; comparison metrics and the
+live experiment are documented in ADR 005.
+
+Implementation commit: `7a48644fddff1ef797a66b8e8fa6736d866a99eb`.
 
 References: https://git-scm.com/docs/git-apply and
 https://git-scm.com/docs/git#Documentation/git.txt-GITCEILINGDIRECTORIES
