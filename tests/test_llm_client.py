@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 # Import the client without reading a local .env file.
 with patch("dotenv.load_dotenv"):
-    from harness.llm_client import ask_model, generate_python_code
+    from harness.llm_client import ask_model, generate_python_code, generate_unified_diff
 
 
 class TestOpenRouterResponse(unittest.TestCase):
@@ -132,6 +132,35 @@ class TestOpenRouterResponse(unittest.TestCase):
                 self.response.json.return_value = {"error": error}
                 with self.assertRaisesRegex(RuntimeError, "OpenRouter error 500: Unknown API error"):
                     ask_model("test-model", "request")
+
+
+class TestDiffGeneration(unittest.TestCase):
+
+    @patch("harness.llm_client.ask_model")
+    def test_requests_only_unified_diff_and_returns_reply_unchanged(self, mock_ask):
+        source = "# Unicode: שלום\r\nvalue = 1\r\n"
+        request = "Change value to 2"
+        reply = "--- a/factorial.py\n+++ b/factorial.py\n@@ -1 +1 @@\n-value = 1\n+value = 2\n"
+        mock_ask.return_value = reply
+
+        self.assertEqual(generate_unified_diff("test-model", request, source), reply)
+
+        mock_ask.assert_called_once()
+        model, prompt = mock_ask.call_args.args
+        self.assertEqual(model, "test-model")
+        self.assertIn("Return only a unified diff with surrounding context lines.", prompt)
+        self.assertIn("--- a/factorial.py\n+++ b/factorial.py\n", prompt)
+        self.assertIn("Do not include Markdown, explanations, or code fences.", prompt)
+        self.assertTrue(prompt.endswith(
+            f"Current factorial.py contents:\n{source}\n\nDeveloper request:\n{request}"
+        ))
+
+    @patch("harness.llm_client.ask_model", side_effect=RuntimeError("truncated"))
+    def test_model_failure_propagates_without_retry(self, mock_ask):
+        with self.assertRaisesRegex(RuntimeError, "truncated"):
+            generate_unified_diff("test-model", "Change value", "value = 1\n")
+
+        mock_ask.assert_called_once()
 
 
 class TestCodeGeneration(unittest.TestCase):

@@ -1,6 +1,7 @@
 
 import argparse
-from harness.llm_client import generate_python_code
+from harness.llm_client import generate_python_code, generate_unified_diff
+from harness.patch_editor import FilePatch
 from harness.workspace import Workspace
 
 
@@ -17,6 +18,13 @@ def main():
         "--model",
         type=str,
         help="OpenRouter model ID"
+    )
+
+    parser.add_argument(
+        "--mode",
+        choices=("whole-file", "diff"),
+        default="whole-file",
+        help="Edit mode (default: whole-file)"
     )
 
     parser.add_argument(
@@ -43,6 +51,13 @@ def main():
 
     try:
         workspace = Workspace(args.workspace)
+
+        if args.mode == "diff":
+            editor = FilePatch(workspace, "factorial.py")
+            current_code = editor.original_content.decode("utf-8")
+            diff = generate_unified_diff(args.model, prompt, current_code=current_code)
+            editor.apply(diff)
+            return
 
         try:
             current_code = workspace.read_file("factorial.py")

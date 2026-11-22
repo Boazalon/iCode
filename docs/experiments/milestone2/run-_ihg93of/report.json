@@ -1,0 +1,135 @@
+{
+  "requested_model": "baidu/ernie-5.5-flash-preview:free",
+  "request": "Add support for --help to factorial.py. When called with --help alone, print usage information to stdout containing factorial.py and --verbose, then exit with code 0. Preserve all existing behavior: 5 prints only 120; 5 --verbose prints the multiplication steps followed by 120; negative input is rejected on stderr with exit code 1. Keep this as one complete Python file using only the standard library.",
+  "baseline_sha256": "e4ec8c53b9bea06a2f85105f7a85f6aa9fd184a44b4119755765d932b6810883",
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "check_arguments": [
+    [
+      "--help"
+    ],
+    [
+      "5"
+    ],
+    [
+      "5",
+      "--verbose"
+    ],
+    [
+      "-3"
+    ]
+  ],
+  "max_model_calls": 2,
+  "max_tokens_per_call": 3000,
+  "retries": 0,
+  "timing_scope": "generation through edit validation/write; excludes approval wait and Docker tests",
+  "complete": true,
+  "reported_models_match": true,
+  "rows": [
+    {
+      "mode": "whole-file",
+      "edit_status": "applied",
+      "error": null,
+      "test_result": "passed",
+      "checks": {
+        "status": "passed",
+        "checks": [
+          {
+            "arguments": [
+              "--help"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "5"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "5",
+              "--verbose"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "-3"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 1
+          }
+        ]
+      },
+      "success": true,
+      "model_calls": 1,
+      "retries": 0,
+      "output_tokens": 1382,
+      "cost_usd": 0.0,
+      "response_model": "baidu/ernie-5.5-flash-preview:free",
+      "elapsed_seconds": 7.164441750006517,
+      "approval_wait_seconds": 0.0,
+      "test_elapsed_seconds": 1.3041807080007857
+    },
+    {
+      "mode": "diff",
+      "edit_status": "failed",
+      "error": "Patch cannot be applied: 'error: corrupt patch at line 12'",
+      "test_result": "failed",
+      "checks": {
+        "status": "failed",
+        "checks": [
+          {
+            "arguments": [
+              "--help"
+            ],
+            "status": "failed",
+            "reason": "Output or exit code did not match the check",
+            "exit_code": 1
+          },
+          {
+            "arguments": [
+              "5"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "5",
+              "--verbose"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "-3"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 1
+          }
+        ]
+      },
+      "success": false,
+      "model_calls": 1,
+      "retries": 0,
+      "output_tokens": 1470,
+      "cost_usd": 0.0,
+      "response_model": "baidu/ernie-5.5-flash-preview:free",
+      "elapsed_seconds": 8.887978624989046,
+      "approval_wait_seconds": 0.0,
+      "test_elapsed_seconds": 0.9118256660003681
+    }
+  ]
+}

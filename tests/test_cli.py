@@ -1,11 +1,14 @@
+import difflib
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 # Import the CLI without reading a local .env file.
 with patch("dotenv.load_dotenv"):
     from harness.cli import main
+
+from harness.patch_editor import FilePatch
 
 
 INITIAL_CODE = (
@@ -13,6 +16,14 @@ INITIAL_CODE = (
     "    return 1 if n == 0 else n * factorial(n - 1)\n"
 )
 UPDATED_CODE = INITIAL_CODE + "\nprint(factorial(5))\n"
+
+
+def make_diff(updated=UPDATED_CODE):
+    return "".join(difflib.unified_diff(
+        INITIAL_CODE.splitlines(keepends=True),
+        updated.splitlines(keepends=True),
+        fromfile="a/factorial.py", tofile="b/factorial.py",
+    ))
 
 
 class TestCLIFileRequests(unittest.TestCase):
@@ -42,20 +53,30 @@ class TestCLIFileRequests(unittest.TestCase):
             }]
         }
 
-    def run_cli(self, request):
+    def run_cli(self, request, *, mode=None, approval=None):
         arguments = [
             "icode", "--model", "test-model",
             "--workspace", str(self.workspace),
         ]
+        if mode is not None:
+            arguments.extend(["--mode", mode])
+        answers = [request]
+        expected_inputs = [call("You > ")]
+        if approval is not None:
+            answers.append(approval)
+            expected_inputs.append(call("Apply this patch? [y/N] "))
         with (
             patch("sys.argv", arguments),
-            patch("builtins.input", return_value=request) as user_input,
+            patch("builtins.input", side_effect=answers) as user_input,
             patch("builtins.print") as output,
         ):
             main()
 
-        user_input.assert_called_once_with("You > ")
+        self.assertEqual(user_input.call_args_list, expected_inputs)
         return output
+
+    def tearDown(self):
+        self.assertEqual(list(self.workspace.rglob(".icode-patch-*")), [])
 
     def test_create_program_when_file_does_not_exist(self):
         request = "Create a factorial program"
@@ -147,6 +168,161 @@ class TestCLIFileRequests(unittest.TestCase):
         self.mock_post.assert_not_called()
         self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
         output.assert_called_with("iCode failed: Read denied")
+
+    def test_explicit_whole_file_mode_creates_and_updates_without_approval(self):
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                if existing:
+                    self.target.write_text(INITIAL_CODE, encoding="utf-8")
+                self.mock_post.reset_mock()
+
+                self.run_cli("Implement factorial", mode="whole-file")
+
+                self.assertEqual(self.target.read_text(encoding="utf-8"), UPDATED_CODE)
+                self.mock_post.assert_called_once()
+
+    def test_diff_updates_only_after_preview_and_explicit_approval(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        diff = make_diff()
+        self.response.json.return_value["choices"][0]["message"]["content"] = diff
+
+        def respond(prompt):
+            if prompt == "You > ":
+                return "Add a factorial(5) example"
+            self.assertEqual(prompt, "Apply this patch? [y/N] ")
+            self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+            output.assert_any_call(f"Patch preview for factorial.py:\n{diff}")
+            return "yes"
+
+        arguments = [
+            "icode", "--model", "test-model", "--workspace", str(self.workspace),
+            "--mode", "diff",
+        ]
+        with (
+            patch("sys.argv", arguments),
+            patch("builtins.input", side_effect=respond) as user_input,
+            patch("builtins.print") as output,
+        ):
+            main()
+
+        self.assertEqual(user_input.call_args_list, [
+            call("You > "), call("Apply this patch? [y/N] "),
+        ])
+        self.assertEqual(self.target.read_text(encoding="utf-8"), UPDATED_CODE)
+        output.assert_any_call("Patch applied: factorial.py")
+        self.mock_post.assert_called_once()
+
+    def test_diff_cancellation_preserves_original_without_retry_or_fallback(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        self.response.json.return_value["choices"][0]["message"]["content"] = make_diff()
+
+        output = self.run_cli("Add example", mode="diff", approval="n")
+
+        self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+        output.assert_any_call("Patch cancelled; original file unchanged.")
+        self.mock_post.assert_called_once()
+
+    def test_diff_missing_target_stops_before_api_call(self):
+        output = self.run_cli("Create factorial", mode="diff")
+
+        self.mock_post.assert_not_called()
+        self.assertFalse(self.target.exists())
+        self.assertIn("existing file inside the workspace", output.call_args.args[0])
+
+    def test_diff_invalid_patch_preserves_original_without_approval(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        for invalid, reason in (
+            (make_diff().replace("@@", "broken", 1), "Patch cannot be applied"),
+            (make_diff().replace("+++ b/factorial.py", "+++ b/other.py"), "only the allowed file"),
+        ):
+            with self.subTest(reason=reason):
+                self.response.json.return_value["choices"][0]["message"]["content"] = invalid
+                self.mock_post.reset_mock()
+
+                output = self.run_cli("Add example", mode="diff")
+
+                self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+                self.assertIn(reason, output.call_args.args[0])
+                self.mock_post.assert_called_once()
+
+    def test_diff_source_changed_during_model_call_is_not_overwritten(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        changed = INITIAL_CODE + "# manual edit while model responds\n"
+        self.response.json.return_value["choices"][0]["message"]["content"] = make_diff()
+
+        def respond(*args, **kwargs):
+            self.target.write_text(changed, encoding="utf-8")
+            return self.response
+
+        self.mock_post.side_effect = respond
+        output = self.run_cli("Add example", mode="diff")
+
+        self.assertEqual(self.target.read_text(encoding="utf-8"), changed)
+        self.assertIn("File changed since it was read", output.call_args.args[0])
+        self.mock_post.assert_called_once()
+
+    def test_diff_prompt_uses_exact_snapshot_even_if_file_changes_after_capture(self):
+        source = "# שלום\r\n" + INITIAL_CODE.replace("\n", "\r\n")
+        self.target.write_bytes(source.encode("utf-8"))
+        changed = INITIAL_CODE + "# newer version must not be sent\n"
+        request = "Add an example without changing factorial"
+        self.response.json.return_value["choices"][0]["message"]["content"] = make_diff()
+
+        def capture_then_change(workspace, filename):
+            editor = FilePatch(workspace, filename)
+            self.mock_post.assert_not_called()
+            self.target.write_text(changed, encoding="utf-8")
+            return editor
+
+        with patch("harness.cli.FilePatch", side_effect=capture_then_change) as constructor:
+            output = self.run_cli(request, mode="diff")
+
+        constructor.assert_called_once()
+        self.mock_post.assert_called_once()
+        prompt = self.mock_post.call_args.kwargs["json"]["messages"][-1]["content"]
+        self.assertIn(f"Current factorial.py contents:\n{source}\n\nDeveloper request:\n{request}", prompt)
+        self.assertNotIn("newer version must not be sent", prompt)
+        self.assertEqual(self.target.read_text(encoding="utf-8"), changed)
+        self.assertIn("File changed since it was read", output.call_args.args[0])
+
+    def test_diff_invalid_python_is_not_previewed_approved_or_written(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        invalid = INITIAL_CODE + "\nvalue = (test-key\n"
+        self.response.json.return_value["choices"][0]["message"]["content"] = make_diff(invalid)
+
+        output = self.run_cli("Add example", mode="diff")
+
+        self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+        self.assertIn("invalid Python syntax", output.call_args.args[0])
+        displayed = str(output.call_args_list)
+        self.assertNotIn("test-key", displayed)
+        self.assertNotIn("Patch preview", displayed)
+        self.mock_post.assert_called_once()
+
+    def test_diff_rejects_truncated_reply_without_approval_or_fallback(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        self.response.json.return_value["choices"][0] = {
+            "finish_reason": "length", "message": {"content": make_diff()},
+        }
+
+        output = self.run_cli("Add example", mode="diff")
+
+        self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+        self.assertIn("truncated", output.call_args.args[0])
+        self.mock_post.assert_called_once()
+
+    def test_unknown_mode_is_rejected_before_input_or_api_call(self):
+        with (
+            patch("sys.argv", ["icode", "--model", "test-model", "--mode", "unknown"]),
+            patch("builtins.input") as user_input,
+            patch("sys.stderr"),
+            self.assertRaises(SystemExit) as caught,
+        ):
+            main()
+
+        self.assertEqual(caught.exception.code, 2)
+        user_input.assert_not_called()
+        self.mock_post.assert_not_called()
 
 
 if __name__ == "__main__":

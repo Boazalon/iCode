@@ -2,14 +2,44 @@ import os
 import requests
 import ast
 import re
+from dataclasses import dataclass
+import math
 from dotenv import load_dotenv
 
 load_dotenv()
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
+MAX_OUTPUT_TOKENS = 3000
 
 
-def ask_model(model: str, prompt: str) -> str:
+@dataclass
+class ModelMetrics:
+    """Optional measurements for one generation attempt, also retained on failure."""
+
+    calls: int = 0
+    output_tokens: int | None = None
+    cost_usd: float | None = None
+    response_model: str | None = None
+
+    def record(self, data: dict) -> None:
+        usage = data.get("usage")
+        if isinstance(usage, dict):
+            tokens = usage.get("completion_tokens")
+            cost = usage.get("cost")
+            if type(tokens) is int and tokens >= 0:
+                self.output_tokens = tokens
+            if type(cost) in (int, float):
+                try:
+                    if math.isfinite(cost) and cost >= 0:
+                        self.cost_usd = float(cost)
+                except OverflowError:
+                    pass
+        model = data.get("model")
+        if isinstance(model, str) and model.strip():
+            self.response_model = model
+
+
+def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -> str:
     api_key = os.getenv("OPENROUTER_API_KEY")
 
     if not api_key:
@@ -32,8 +62,13 @@ def ask_model(model: str, prompt: str) -> str:
                 "content": prompt,
             },
         ],
-        "max_tokens": 3000,
+        "max_tokens": MAX_OUTPUT_TOKENS,
     }
+
+    if metrics is not None:
+        metrics.calls += 1
+        metrics.output_tokens = metrics.cost_usd = metrics.response_model = None
+        payload["usage"] = {"include": True}
 
     response = requests.post(
         API_URL,
@@ -51,6 +86,9 @@ def ask_model(model: str, prompt: str) -> str:
 
     if not isinstance(data, dict):
         raise RuntimeError("OpenRouter response must be a JSON object")
+
+    if metrics is not None:
+        metrics.record(data)
 
     if not response.ok or "error" in data:
         error_data = data.get("error")
@@ -102,8 +140,28 @@ def _redact_secrets(text: str) -> str:
     return re.sub(r"(?i)\bBearer\s+[^\s\"'`]+", "Bearer [REDACTED]", text)
 
 
+def generate_unified_diff(
+    model: str, request: str, current_code: str, *, metrics: ModelMetrics | None = None
+) -> str:
+    """Request an edit against the captured source; FilePatch validates the reply."""
+    prompt = (
+        "Update the existing factorial.py according to the developer request.\n"
+        "Return only a unified diff with surrounding context lines.\n"
+        "Use exactly these file headers:\n"
+        "--- a/factorial.py\n"
+        "+++ b/factorial.py\n"
+        "Do not include Markdown, explanations, or code fences.\n\n"
+        f"Current factorial.py contents:\n{current_code}\n\n"
+        f"Developer request:\n{request}"
+    )
+    if metrics is None:
+        return ask_model(model, prompt)
+    return ask_model(model, prompt, metrics=metrics)
+
+
 def generate_python_code(
-    model: str, request: str, current_code: str | None = None
+    model: str, request: str, current_code: str | None = None,
+    *, metrics: ModelMetrics | None = None,
 ) -> str:
     prompt = (
         "Write a complete, runnable Python program.\n"
@@ -120,7 +178,10 @@ def generate_python_code(
 
     prompt += f"Developer request:\n{request}"
 
-    code = ask_model(model, prompt)
+    if metrics is None:
+        code = ask_model(model, prompt)
+    else:
+        code = ask_model(model, prompt, metrics=metrics)
 
     if not code or not code.strip():
         raise ValueError("The model returned empty code")
