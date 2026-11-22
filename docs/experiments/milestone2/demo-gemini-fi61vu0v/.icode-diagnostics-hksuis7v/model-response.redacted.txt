@@ -1,0 +1,29 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -12,6 +12,9 @@
+         verbose = True
+         argv.remove('--verbose')
+     if len(argv) != 1:
++        if len(argv) == 1 and argv[0] == '--help':
++            print("Usage: factorial.py <non-negative integer> [--verbose]")
++            sys.exit(0)
+         sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+     try:
+         n = int(argv[0])
+@@ -19,7 +22,7 @@
+         sys.exit("Argument must be an integer")
+     if n < 0:
+         sys.exit("Argument must be non-negative")
+-    if verbose:
++    if verbose:  # verbose mode
+         product = 1
+         for i in range(2, n + 1):
+             product *= i
+@@ -27,5 +30,5 @@
+         print(product)
+     else:
+         print(factorial(n))
+-
++        
+ if __name__ == "__main__":
+     main()

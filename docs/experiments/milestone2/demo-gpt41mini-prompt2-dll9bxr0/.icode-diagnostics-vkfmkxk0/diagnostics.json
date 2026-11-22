@@ -1,0 +1,14 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "request": "Make exactly one functional change to factorial.py: in the existing CLI negative-input check (n < 0), change only its error message so it still says Argument must be non-negative and additionally includes the entered negative value. For input -3, stderr must include -3 and non-negative, stdout must remain empty, and the exit code must remain 1. Preserve every other behavior: 5 prints only 120; 5 --verbose keeps the same multiplication steps and result; 0 prints 1. Do not change factorial(n), conditions, control flow, comments, whitespace, or any other message. Return only a valid unified diff with context for this existing file.",
+  "mode": "diff",
+  "edit_status": "applied",
+  "failure_stage": null,
+  "error": null,
+  "git_stderr": null,
+  "model_response_file": "model-response.redacted.txt",
+  "model_calls": 1,
+  "output_tokens": 166,
+  "cost_usd": 0.0005932,
+  "response_model": "openai/gpt-4.1-mini"
+}

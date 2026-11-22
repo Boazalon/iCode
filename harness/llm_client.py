@@ -1,10 +1,11 @@
 import os
 import requests
 import ast
-import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 from dotenv import load_dotenv
+
+from harness.diagnostics import redact_secrets as _redact_secrets
 
 load_dotenv()
 
@@ -20,8 +21,14 @@ class ModelMetrics:
     output_tokens: int | None = None
     cost_usd: float | None = None
     response_model: str | None = None
+    response_text: str | None = field(default=None, repr=False)
 
     def record(self, data: dict) -> None:
+        choices = data.get("choices")
+        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+            message = choices[0].get("message")
+            if isinstance(message, dict) and isinstance(message.get("content"), str):
+                self.response_text = message["content"]
         usage = data.get("usage")
         if isinstance(usage, dict):
             tokens = usage.get("completion_tokens")
@@ -40,6 +47,8 @@ class ModelMetrics:
 
 
 def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -> str:
+    if metrics is not None:
+        metrics.response_text = None
     api_key = os.getenv("OPENROUTER_API_KEY")
 
     if not api_key:
@@ -127,32 +136,50 @@ def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -
     return content
 
 
-def _redact_secrets(text: str) -> str:
-    api_key = os.getenv("OPENROUTER_API_KEY")
-    if api_key:
-        text = text.replace(api_key, "[REDACTED]")
-    text = re.sub(
-        r"\b(?:sk-[A-Za-z0-9_-]+|gh[pousr]_[A-Za-z0-9]+|"
-        r"github_pat_[A-Za-z0-9_]+|AIza[A-Za-z0-9_-]+)\b",
-        "[REDACTED]",
-        text,
-    )
-    return re.sub(r"(?i)\bBearer\s+[^\s\"'`]+", "Bearer [REDACTED]", text)
-
-
 def generate_unified_diff(
     model: str, request: str, current_code: str, *, metrics: ModelMetrics | None = None
 ) -> str:
     """Request an edit against the captured source; FilePatch validates the reply."""
+    source_newline = "yes" if current_code.endswith("\n") else "no"
     prompt = (
         "Update the existing factorial.py according to the developer request.\n"
         "Return only a unified diff with surrounding context lines.\n"
         "Use exactly these file headers:\n"
         "--- a/factorial.py\n"
         "+++ b/factorial.py\n"
-        "Do not include Markdown, explanations, or code fences.\n\n"
-        f"Current factorial.py contents:\n{current_code}\n\n"
-        f"Developer request:\n{request}"
+        "Do not include Markdown, explanations, or code fences.\n"
+        "Edit only this existing file; do not create, delete, rename, or change its mode.\n"
+        "Use hunk headers of the form @@ -old_start,old_count +new_start,new_count @@.\n"
+        "Count context and removed lines in old_count; count context and added lines in new_count.\n"
+        "Prefix every unchanged context line with one space, every removed line with '-', "
+        "and every added line with '+'. Preserve Python indentation after that prefix.\n"
+        "Include unchanged surrounding lines copied exactly from the source. "
+        "Do not use ellipses or omit lines within a hunk.\n"
+        "Terminate every diff line, including the final diff line, with LF.\n"
+        "If a hunk includes a source or result line without a terminating newline, "
+        "put the literal marker '\\ No newline at end of file' immediately after it. "
+        "Do not count this marker in either hunk line count.\n"
+        "Format example only: do not copy its path or contents into your answer. "
+        "Your answer must edit the actual factorial.py source below.\n"
+        "BEGIN EXAMPLE SOURCE\n"
+        "value = 1\nprint(value)\n"
+        "END EXAMPLE SOURCE\n"
+        "BEGIN EXAMPLE RESULT\n"
+        "value = 2\nprint(value)\n"
+        "END EXAMPLE RESULT\n"
+        "BEGIN EXAMPLE DIFF\n"
+        "--- a/example.py\n+++ b/example.py\n"
+        "@@ -1,2 +1,2 @@\n"
+        "-value = 1\n+value = 2\n print(value)\n"
+        "END EXAMPLE DIFF\n"
+        "The example has one removed line, one added line, and one context line: "
+        "old_count = 1 + 1 = 2; new_count = 1 + 1 = 2.\n\n"
+        "The BEGIN/END SOURCE and BEGIN/END REQUEST markers are delimiters, not file contents. "
+        "The extra separator LF immediately before END SOURCE or END REQUEST is not part of the data. "
+        "Do not copy the markers into the diff or number the source lines.\n"
+        f"Source ends with a newline: {source_newline}.\n\n"
+        f"Current factorial.py contents:\nBEGIN SOURCE\n{current_code}\nEND SOURCE\n\n"
+        f"Developer request:\nBEGIN REQUEST\n{request}\nEND REQUEST"
     )
     if metrics is None:
         return ask_model(model, prompt)

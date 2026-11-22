@@ -1,0 +1,32 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -1,5 +1,7 @@
+ import sys
+ 
+ def factorial(n):
++    if n < 0:
++        raise ValueError("Argument must be non-negative")
+     result = 1
+     for i in range(2, n + 1):
+         result *= i
+@@ -19,7 +21,7 @@
+     except ValueError:
+         sys.exit("Argument must be an integer")
+     if n < 0:
+-        sys.exit("Argument must be non-negative")
++        sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+     if verbose:
+         product = 1
+         for i in range(2, n + 1):
+@@ -27,7 +29,10 @@
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+     else:
+-        print(factorial(n))
++        try:
++            print(factorial(n))
++        except ValueError as e:
++            sys.exit(e)
+ 
+ if __name__ == "__main__":
+     main()

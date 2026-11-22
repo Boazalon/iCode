@@ -14,6 +14,7 @@ from harness.llm_client import (
     MAX_OUTPUT_TOKENS, ModelMetrics, _redact_secrets, generate_python_code, generate_unified_diff,
 )
 from harness.patch_editor import FilePatch
+from harness.diagnostics import save_model_response
 from harness.workspace import Workspace
 
 
@@ -30,6 +31,20 @@ REQUEST = (
     "Python file using only the standard library."
 )
 CHECKS = (("--help",), ("5",), ("5", "--verbose"), ("-3",))
+NEGATIVE_ERROR_REQUEST = (
+    "Change only the existing CLI error message for negative input in factorial.py. "
+    "Keep Argument must be non-negative in the message and additionally include "
+    "the entered negative value. For -3, stderr must include -3 and non-negative, "
+    "stdout must be empty, and the exit code must remain 1. Preserve all other "
+    "behavior: 5 prints only 120; 5 --verbose keeps the same multiplication steps "
+    "and result; 0 prints 1. Do not change factorial(n), conditions, control flow, "
+    "comments, whitespace, or any other message."
+)
+NEGATIVE_ERROR_CHECKS = (("-3",), ("5",), ("5", "--verbose"), ("0",))
+SCENARIOS = {
+    "help": (REQUEST, CHECKS),
+    "negative-error": (NEGATIVE_ERROR_REQUEST, NEGATIVE_ERROR_CHECKS),
+}
 
 
 def _docker(*arguments, timeout=10, check=True):
@@ -48,7 +63,13 @@ def preflight(image: str) -> None:
         raise RuntimeError("Git, Docker Engine, and the local Python image must be available") from error
 
 
-def _matches(arguments, stdout, stderr, exit_code):
+def _matches(arguments, stdout, stderr, exit_code, *, scenario="help"):
+    if scenario == "negative-error":
+        if arguments == ("-3",):
+            return (exit_code == 1 and not stdout
+                    and "non-negative" in stderr.lower() and "-3" in stderr)
+        if arguments == ("0",):
+            return exit_code == 0 and stdout == "1\n" and not stderr
     if arguments == ("--help",):
         return (exit_code == 0 and not stderr and "usage" in stdout.lower()
                 and "factorial.py" in stdout and "--verbose" in stdout)
@@ -60,7 +81,7 @@ def _matches(arguments, stdout, stderr, exit_code):
     return exit_code == 1 and not stdout and "non-negative" in stderr.lower()
 
 
-def _docker_case(source: Path, image: str, arguments: tuple[str, ...]) -> dict:
+def _docker_case(source: Path, image: str, arguments: tuple[str, ...], *, scenario="help") -> dict:
     name = "icode-comparison-" + uuid.uuid4().hex
     result = {"arguments": list(arguments), "status": "unverified", "reason": None}
     created = False
@@ -83,7 +104,7 @@ def _docker_case(source: Path, image: str, arguments: tuple[str, ...]) -> dict:
         if state.get("Running") or state.get("OOMKilled"):
             result["reason"] = "Container did not finish normally"
         else:
-            passed = _matches(arguments, process.stdout, process.stderr, exit_code)
+            passed = _matches(arguments, process.stdout, process.stderr, exit_code, scenario=scenario)
             result.update(status="passed" if passed else "failed",
                           reason=None if passed else "Output or exit code did not match the check")
     except subprocess.TimeoutExpired:
@@ -100,9 +121,11 @@ def _docker_case(source: Path, image: str, arguments: tuple[str, ...]) -> dict:
     return result
 
 
-def run_behavior_tests(workspace: Workspace, image: str) -> dict:
+def run_behavior_tests(workspace: Workspace, image: str, *, scenario="help") -> dict:
     """Use the same checks for both formats; never execute source on the host."""
-    checks = [_docker_case(workspace.root / "factorial.py", image, args) for args in CHECKS]
+    _, arguments = SCENARIOS[scenario]
+    checks = [_docker_case(workspace.root / "factorial.py", image, args, scenario=scenario)
+              for args in arguments]
     if any(item["status"] == "unverified" for item in checks):
         status = "unverified"
     else:
@@ -116,10 +139,13 @@ def _save_report(path: Path, report: dict) -> None:
 
 
 def run_comparison(model: str, source_workspace: Workspace, output_root: Path,
-                   *, image: str = PYTHON_IMAGE) -> tuple[dict, Path]:
+                   *, image: str = PYTHON_IMAGE, scenario: str = "help") -> tuple[dict, Path]:
     """One attempt per format; original source and previous experiment runs are preserved."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.:-]+", model) or model.startswith("openrouter/"):
         raise ValueError("Choose a specific model ID, not an OpenRouter router")
+    if scenario not in SCENARIOS:
+        raise ValueError("Unknown comparison scenario")
+    request, check_arguments = SCENARIOS[scenario]
     baseline = FilePatch(source_workspace, "factorial.py").original_content
     source = baseline.decode("utf-8")
     if "\r" in source:
@@ -136,11 +162,12 @@ def run_comparison(model: str, source_workspace: Workspace, output_root: Path,
         workspaces[mode] = Workspace(str(target))
 
     report = {
-        "requested_model": model, "request": REQUEST,
+        "requested_model": model, "scenario": scenario, "request": request,
         "baseline_sha256": hashlib.sha256(baseline).hexdigest(),
-        "image": image, "check_arguments": [list(args) for args in CHECKS],
+        "image": image, "check_arguments": [list(args) for args in check_arguments],
         "max_model_calls": 2, "max_tokens_per_call": MAX_OUTPUT_TOKENS, "retries": 0,
         "timing_scope": "generation through edit validation/write; excludes approval wait and Docker tests",
+        "total_timing_scope": "edit plus Docker checks; excludes human approval wait; retries: 0",
         "complete": False, "reported_models_match": "unavailable", "rows": [],
     }
     report_path = directory / "report.json"
@@ -159,28 +186,48 @@ def run_comparison(model: str, source_workspace: Workspace, output_root: Path,
 
         started = time.perf_counter()
         edit_status, error = "failed", None
+        editor = None
+        stage = "source_capture"
+        failure_stage = None
+        response_file = None
         try:
+            if mode == "diff":
+                editor = FilePatch(workspace, "factorial.py")
+            stage = "model_response"
+            try:
+                if mode == "whole-file":
+                    reply = generate_python_code(model, request, current_code=source, metrics=metrics)
+                else:
+                    reply = generate_unified_diff(
+                        model, request, current_code=editor.original_content.decode("utf-8"), metrics=metrics,
+                    )
+            finally:
+                stage = "response_recording"
+                response_file = save_model_response(workspace.root, metrics.response_text)
+                stage = "model_response"
             if mode == "whole-file":
-                code = generate_python_code(model, REQUEST, current_code=source, metrics=metrics)
-                workspace.write_file("factorial.py", code)
+                stage = "file_write"
+                workspace.write_file("factorial.py", reply)
                 edit_status = "applied"
             else:
-                editor = FilePatch(workspace, "factorial.py")
-                diff = generate_unified_diff(
-                    model, REQUEST, current_code=editor.original_content.decode("utf-8"), metrics=metrics,
-                )
-                edit_status = "applied" if editor.apply(diff, confirm=confirm) else "cancelled"
+                stage = "patch"
+                edit_status = "applied" if editor.apply(reply, confirm=confirm) else "cancelled"
         except Exception as failure:
             error = _redact_secrets(str(failure))[:1000]
+            failure_stage = editor.stage if stage == "patch" else stage
         elapsed = max(0.0, time.perf_counter() - started - approval_seconds)
         test_started = time.perf_counter()
         try:
-            behavior = run_behavior_tests(workspace, image)
+            behavior = run_behavior_tests(workspace, image, scenario=scenario)
         except Exception as failure:
             behavior = {"status": "unverified", "checks": [],
                         "reason": _redact_secrets(str(failure))[:1000]}
+        test_elapsed = time.perf_counter() - test_started
         row = {
             "mode": mode, "edit_status": edit_status, "error": error,
+            "failure_stage": failure_stage,
+            "git_stderr": _redact_secrets(editor.git_stderr) if editor and editor.git_stderr else None,
+            "model_response_file": f"{mode}/{response_file}" if response_file else None,
             "test_result": behavior["status"], "checks": behavior,
             "success": edit_status == "applied" and behavior["status"] == "passed",
             "model_calls": metrics.calls, "retries": 0,
@@ -188,7 +235,8 @@ def run_comparison(model: str, source_workspace: Workspace, output_root: Path,
             "cost_usd": metrics.cost_usd if metrics.cost_usd is not None else "unavailable",
             "response_model": _redact_secrets(metrics.response_model) if metrics.response_model else "unavailable",
             "elapsed_seconds": elapsed, "approval_wait_seconds": approval_seconds,
-            "test_elapsed_seconds": time.perf_counter() - test_started,
+            "test_elapsed_seconds": test_elapsed,
+            "total_elapsed_seconds": elapsed + test_elapsed,
         }
         report["rows"].append(row)
         _save_report(report_path, report)
@@ -205,20 +253,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="iCode Milestone 2 whole-file versus diff experiment")
     parser.add_argument("--model", required=True, help="Specific OpenRouter model ID, not openrouter/free")
     parser.add_argument("--workspace", default="demo_workspace", help="Original demo directory (read only)")
+    parser.add_argument("--scenario", choices=tuple(SCENARIOS), default="help",
+                        help="Comparison scenario (default: help)")
     args = parser.parse_args()
     repository = Path(__file__).resolve().parents[1]
     print("Model call limit: 2 total, one per format; retries: 0")
     try:
         report, directory = run_comparison(
             args.model, Workspace(args.workspace), repository / "docs/experiments/milestone2",
+            scenario=args.scenario,
         )
     except Exception as error:
         print(f"Experiment could not start: {_redact_secrets(str(error))!r}")
         return 1
-    print("mode | edit | test | output_tokens | elapsed_seconds | cost_usd")
+    print("mode | edit | test | output_tokens | elapsed_seconds | total_elapsed_seconds | cost_usd")
     for row in report["rows"]:
         print(f'{row["mode"]} | {row["edit_status"]} | {row["test_result"]} | '
-              f'{row["output_tokens"]} | {row["elapsed_seconds"]:.3f} | {row["cost_usd"]}')
+              f'{row["output_tokens"]} | {row["elapsed_seconds"]:.3f} | '
+              f'{row["total_elapsed_seconds"]:.3f} | {row["cost_usd"]}')
         if row["error"]:
             print(f'  Reason: {row["error"]!r}')
     print(f'Reported model identities match: {report["reported_models_match"]}')

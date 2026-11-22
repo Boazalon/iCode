@@ -1,0 +1,25 @@
+Repair the previous unified diff against the original factorial.py source supplied above. Return a new, complete unified diff, not a patch to the previous diff. Verify every hunk line count and exact source context, all line prefixes, and LF termination. Preserve the original developer request exactly; do not make additional edits. Do not return Markdown or explanations.
+BEGIN ORIGINAL REQUEST
+Change only the existing CLI error message for negative input in factorial.py. Keep Argument must be non-negative in the message and additionally include the entered negative value. For -3, stderr must include -3 and non-negative, stdout must be empty, and the exit code must remain 1. Preserve all other behavior: 5 prints only 120; 5 --verbose keeps the same multiplication steps and result; 0 prints 1. Do not change factorial(n), conditions, control flow, comments, whitespace, or any other message.
+END ORIGINAL REQUEST
+BEGIN PREVIOUS DIFF
+--- a/factorial.py
++++ b/factorial.py
+@@ -16,7 +16,8 @@
+-    if n < 0:
+-        sys.exit("Argument must be non-negative")
++    if n < 0:
++        sys.exit(f"Argument must be non-negative (received {n})")
+     if verbose:
+         product = 1
+         for i in range(2, n + 1):
+             product *= i
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+     else:
+         print(factorial(n))
+
+END PREVIOUS DIFF
+BEGIN GIT ERROR
+error: corrupt patch at line 16
+END GIT ERROR

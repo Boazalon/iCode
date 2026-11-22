@@ -1,4 +1,5 @@
 import difflib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -53,13 +54,15 @@ class TestCLIFileRequests(unittest.TestCase):
             }]
         }
 
-    def run_cli(self, request, *, mode=None, approval=None):
+    def run_cli(self, request, *, mode=None, approval=None, diagnostics=False):
         arguments = [
             "icode", "--model", "test-model",
             "--workspace", str(self.workspace),
         ]
         if mode is not None:
             arguments.extend(["--mode", mode])
+        if diagnostics:
+            arguments.append("--diagnostics")
         answers = [request]
         expected_inputs = [call("You > ")]
         if approval is not None:
@@ -77,6 +80,60 @@ class TestCLIFileRequests(unittest.TestCase):
 
     def tearDown(self):
         self.assertEqual(list(self.workspace.rglob(".icode-patch-*")), [])
+
+    def read_diagnostics(self):
+        directory, = self.workspace.glob(".icode-diagnostics-*")
+        return directory, json.loads((directory / "diagnostics.json").read_text())
+
+    def test_demo_diagnostics_save_malformed_reply_and_preserve_original(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        malformed = make_diff().replace("@@", "broken", 1)
+        self.response.json.return_value["choices"][0]["message"]["content"] = malformed
+
+        self.run_cli("Add example", mode="diff", diagnostics=True)
+
+        directory, details = self.read_diagnostics()
+        self.assertEqual((directory / details["model_response_file"]).read_bytes(), malformed.encode())
+        self.assertEqual(details["failure_stage"], "git_check")
+        self.assertIn("error:", details["git_stderr"])
+        self.assertEqual(details["edit_status"], "failed")
+        self.assertEqual(details["model_calls"], 1)
+        self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+        self.mock_post.assert_called_once()
+
+    def test_demo_diagnostics_retain_truncated_reply_without_modifying_source(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        self.response.json.return_value["choices"][0] = {
+            "finish_reason": "length", "message": {"content": make_diff()},
+        }
+
+        self.run_cli("Add example", mode="diff", diagnostics=True)
+
+        directory, details = self.read_diagnostics()
+        self.assertEqual(details["failure_stage"], "model_response")
+        self.assertEqual((directory / details["model_response_file"]).read_text(), make_diff())
+        self.assertEqual(self.target.read_text(encoding="utf-8"), INITIAL_CODE)
+
+    def test_demo_diagnostics_redact_saved_copy_but_apply_original_reply(self):
+        self.target.write_text(INITIAL_CODE, encoding="utf-8")
+        updated = UPDATED_CODE + "# test-key\n"
+        reply = make_diff(updated)
+        self.response.json.return_value["choices"][0]["message"]["content"] = reply
+
+        output = self.run_cli("Add example test-key", mode="diff", approval="y", diagnostics=True)
+
+        directory, details = self.read_diagnostics()
+        self.assertEqual(details["edit_status"], "applied")
+        self.assertIsNone(details["failure_stage"])
+        self.assertEqual(details["request"], "Add example [REDACTED]")
+        self.assertEqual((directory / details["model_response_file"]).read_text(),
+                         reply.replace("test-key", "[REDACTED]"))
+        self.assertEqual(self.target.read_text(encoding="utf-8"), updated)
+        self.assertNotIn("test-key", str(output.call_args_list))
+
+    def test_diagnostics_remain_opt_in(self):
+        self.run_cli("Create factorial")
+        self.assertEqual(list(self.workspace.glob(".icode-diagnostics-*")), [])
 
     def test_create_program_when_file_does_not_exist(self):
         request = "Create a factorial program"
@@ -280,7 +337,8 @@ class TestCLIFileRequests(unittest.TestCase):
         constructor.assert_called_once()
         self.mock_post.assert_called_once()
         prompt = self.mock_post.call_args.kwargs["json"]["messages"][-1]["content"]
-        self.assertIn(f"Current factorial.py contents:\n{source}\n\nDeveloper request:\n{request}", prompt)
+        self.assertIn(f"Current factorial.py contents:\nBEGIN SOURCE\n{source}\nEND SOURCE\n\n"
+                      f"Developer request:\nBEGIN REQUEST\n{request}\nEND REQUEST", prompt)
         self.assertNotIn("newer version must not be sent", prompt)
         self.assertEqual(self.target.read_text(encoding="utf-8"), changed)
         self.assertIn("File changed since it was read", output.call_args.args[0])

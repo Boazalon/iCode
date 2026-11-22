@@ -77,8 +77,94 @@ The controlled whole-file versus diff experiment was outside the original
 integration request. It was subsequently approved, implemented, and performed
 under ADR 005 using identical starting copies and the same model, request, and
 behavioral checks. Metrics and the rejected live diff are recorded in
-`docs/experiments/milestone2/run-_ihg93of/report.json`. A successful diff preview
-and the video recording remain pending; this commit does not mark all milestone
-demonstration requirements complete.
+`docs/experiments/milestone2/run-_ihg93of/report.json`. At that implementation
+commit, a successful diff preview and video recording were still pending. Later
+approved integration evidence is recorded below; video recording remains pending.
 
 Implementation commit: `7a48644fddff1ef797a66b8e8fa6736d866a99eb`.
+
+## Approved Git recount extension (2026-11-22)
+
+### Context
+The unchanged model response from `run-gj7a7sap` declares hunk counts of 7/8,
+but its body contains 10/10 old/new lines. A separate local experiment reproduced
+`corrupt patch at line 16` with ordinary Git validation, then successfully checked
+and applied the exact same response using `--recount` on a temporary copy. The
+result differed only in the requested negative-input message and passed all four
+isolated Docker checks. Evidence is retained in
+`../experiments/milestone2/local-recount-0_szmt7_/results.json`.
+
+### Considered options
+1. Continue strict rejection: simplest policy, but rejects otherwise applicable
+   edits solely because the model miscounts lines.
+2. Use Git's `--recount` consistently for check and application: one shared command
+   change, no new parser or dependency, and unchanged response text.
+3. Rewrite hunk headers in Python or request model repair: adds parsing complexity
+   or model calls and cost; neither is needed for this verified case.
+
+### Decision and rationale
+The student explicitly approved option 2 after reviewing the local experiment.
+Add `--recount` to `FilePatch._git_apply` for both `--check` and application.
+Git infers hunk counts from the body; iCode does not rewrite the response, fix
+line prefixes, append newlines, or introduce retries or fallback modes. The
+original response continues to be used for Git, preview, and diagnostic retention
+(with secrets redacted only in display/documentation copies).
+
+This supersedes only the earlier no-recount policy in ADR 005's diagnostic
+extension. Historical decisions and experiment failures remain historical records;
+the original comparison is not reclassified as successful.
+
+### Consequences and limitations
+Retain target/header restrictions, source byte checks before validation and after
+approval, temporary-copy application, candidate checks, Python syntax validation,
+preview, explicit approval, permissions, atomic replacement, and process timeouts.
+No generated code is executed by the patch mechanism.
+
+Recount deliberately broadens acceptance of incorrect hunk counts. It does not
+prove intent or functional correctness: a synthetic unwanted edit passed Git and
+Python syntax in the local experiment, whereas mismatching context was rejected.
+Review and behavioral tests remain necessary; approval is still required before
+publication. Git can locate matching context at an offset, so hunk coordinates
+are not an independent identity check. Existing byte snapshots protect the source
+version, with the previously documented final check/replace race unchanged.
+The assignment requires applicability and source-version checks, not this specific
+Git option; recount is an approved engineering choice, not a lecturer requirement.
+
+### Verification
+All 109 unit tests passed using
+`.venv/bin/python -B -m unittest discover -s tests -v`.
+Five new tests cover exact response transmission to both Git commands and preview,
+incorrect counts, incorrect context, cancellation, review rejection despite valid
+Git/Python, and unchanged saved model responses in the comparison path. Existing
+malformed-response tests now use genuinely invalid syntax/prefixes or missing final
+LF rather than count-only errors. Existing safety regressions also pass.
+
+New implementation evidence is recorded separately in
+`../experiments/milestone2/recount-regression-2026-11-22.txt`.
+API/Docker calls were mocked in this unit run; real Git used temporary fixtures.
+No live API call, Docker run, commit, or push was part of this implementation.
+Commit reference: pending explicit authorization.
+
+## Successful improved-FilePatch integration (2026-11-22)
+
+Following separate explicit approval, replayed the exact saved model response
+from `run-gj7a7sap` through the actual updated `FilePatch.apply`, starting from
+a fresh byte-identical baseline copy. This was not a new model call. Header,
+source-version, recount applicability, temporary application and Python syntax
+checks passed. Before publication, compared the temporary result bytes against
+the baseline with only the approved error-message replacement. Preview retained
+the original response, including its inaccurate hunk counts. The process paused
+until the student explicitly approved; FilePatch then rechecked and atomically
+replaced only the separate demonstration copy.
+
+All four Docker checks passed: `-3` returned the negative value on stderr with
+exit 1; `5` printed `120`; `5 --verbose` printed the existing steps and `120`;
+`0` printed `1`, with exit 0 for those three checks. Full outputs, exit codes,
+isolation settings, elapsed time and referenced historical usage are saved in
+`docs/experiments/milestone2/integration-filepatch-recount-jjdy9mbb/`.
+The main demo and 84 protected prior/code files were verified unchanged.
+
+This proves the saved AI-response-to-approved-edit path with recount. The
+original comparison remains a failed diff edit with its original measurements;
+the integration is neither a replacement comparison nor new API usage. No code
+was hand-repaired, no new model call was made, and no commit/push was performed.

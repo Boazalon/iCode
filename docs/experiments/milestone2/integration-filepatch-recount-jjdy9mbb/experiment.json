@@ -1,0 +1,38 @@
+{
+  "kind": "local replay through improved FilePatch; not a new model call",
+  "original_experiment": "../run-gj7a7sap/report.json",
+  "model_calls": 0,
+  "new_output_tokens": 0,
+  "new_api_cost_usd": 0,
+  "original_model_metrics_reference": {
+    "model": "openai/gpt-4.1-mini",
+    "output_tokens": 128,
+    "cost_usd": 0.0005216,
+    "note": "Historical values only; not new usage or a rerun of the comparison."
+  },
+  "status": "complete",
+  "baseline_sha256": "e4ec8c53b9bea06a2f85105f7a85f6aa9fd184a44b4119755765d932b6810883",
+  "response_sha256": "92a5a52f508291777351764f3559be22def82d44d378ce0961f1bc27efa443ba",
+  "docker_status": "passed",
+  "stage": "complete",
+  "checks": {
+    "headers": true,
+    "source_version": true,
+    "git_recount_check": true,
+    "temporary_application": true,
+    "python_syntax": true,
+    "only_requested_change": true
+  },
+  "validation_elapsed_seconds": 0.0555674170027487,
+  "protected_files_unchanged": true,
+  "approval_wait_seconds": 85.98592416598694,
+  "applied_sha256": "50f5e11f0c728efc8574ecf7965e05be60a53d8762ed388d75b7077328ddd83b",
+  "edit_elapsed_seconds_excluding_approval": 0.07858745902194642,
+  "docker_results_file": "docker-tests.json",
+  "docker_elapsed_seconds": 3.424936915995204,
+  "total_elapsed_seconds_excluding_approval": 3.5035243750171503,
+  "only_requested_change_after_docker": true,
+  "explicit_user_approval": true,
+  "approval_method": "User approved displayed preview; y sent to waiting FilePatch confirmation",
+  "original_comparison_unchanged": true
+}

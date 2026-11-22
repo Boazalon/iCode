@@ -1,0 +1,57 @@
+{
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "isolation": {
+    "network": "none",
+    "user": "65534:65534",
+    "read_only_root": true,
+    "read_only_source": true,
+    "clean_environment": true,
+    "capabilities": "ALL dropped",
+    "no_new_privileges": true,
+    "memory_mib": 128,
+    "swap_extra_mib": 0,
+    "cpus": 0.5,
+    "pids_limit": 16,
+    "execution_timeout_seconds": 5
+  },
+  "checks": [
+    {
+      "arguments": [
+        "-3"
+      ],
+      "status": "passed",
+      "stdout": "",
+      "stderr": "Argument must be non-negative: -3\n",
+      "exit_code": 1
+    },
+    {
+      "arguments": [
+        "5"
+      ],
+      "status": "passed",
+      "stdout": "120\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "5",
+        "--verbose"
+      ],
+      "status": "passed",
+      "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "0"
+      ],
+      "status": "passed",
+      "stdout": "1\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "elapsed_seconds": 3.069288166007027
+}

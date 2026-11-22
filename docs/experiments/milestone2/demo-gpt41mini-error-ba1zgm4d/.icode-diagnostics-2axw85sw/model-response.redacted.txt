@@ -1,0 +1,6 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -15,7 +15,7 @@
+     if n < 0:
+-        sys.exit("Argument must be non-negative")
++        sys.exit(f"Argument must be non-negative: {n}")

@@ -1,0 +1,14 @@
+Successful Milestone 2 standalone demonstration.
+Model: openai/gpt-4.1-mini
+Model calls: 1; retries: 0.
+Original model reply saved at: .icode-diagnostics-vkfmkxk0/model-response.redacted.txt
+Flow: model-generated diff -> Git temporary check/application -> Python syntax validation -> Preview -> explicit student approval -> existing FilePatch source-version recheck and atomic replacement -> isolated Docker checks.
+Only the approved negative-input message changed. All four Docker checks passed; exact stdout, stderr and exit codes are in docker-tests.json.
+Output tokens: 166
+Reported cost USD: 0.0005932
+Edit elapsed seconds excluding input wait and Docker: 2.652655916986987
+Docker elapsed seconds: 3.069288166007027
+The earlier comparison and failed experiments are separate evidence and unchanged. This standalone run is not a new controlled whole-file-versus-diff comparison.
+Original reply has extra trailing context accepted by Git; no reply repair was performed.
+Main demo, harness, and all previous experiment files were verified unchanged. No additional API call, commit or push was performed.
+Video recording and saving the current milestone revision in Git remain pending student authorization/preparation.

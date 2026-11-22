@@ -1,0 +1,14 @@
+{
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "request": "Add support for --help to factorial.py. When called with --help alone, print usage information to stdout containing factorial.py and --verbose, then exit with code 0. Preserve all existing behavior: 5 prints only 120; 5 --verbose prints the multiplication steps followed by 120; negative input is rejected on stderr with exit code 1. Keep this as one complete Python file using only the standard library.",
+  "mode": "diff",
+  "edit_status": "failed",
+  "failure_stage": "model_response",
+  "error": "OpenRouter error 429: Provider returned error",
+  "git_stderr": null,
+  "model_response_file": null,
+  "model_calls": 1,
+  "output_tokens": null,
+  "cost_usd": null,
+  "response_model": null
+}

@@ -63,8 +63,9 @@ class TestEditComparison(unittest.TestCase):
         self.output = printer.start()
         self.addCleanup(printer.stop)
 
-    def run_comparison(self, model="test/fixed"):
-        return experiment.run_comparison(model, Workspace(str(self.source)), self.results)
+    def run_comparison(self, model="test/fixed", *, scenario="help"):
+        return experiment.run_comparison(model, Workspace(str(self.source)), self.results,
+                                         scenario=scenario)
 
     def tearDown(self):
         self.assertEqual(self.original.read_bytes(), BASELINE)
@@ -80,7 +81,12 @@ class TestEditComparison(unittest.TestCase):
             payload = kwargs["json"]
             prompt = payload["messages"][-1]["content"]
             self.assertIn(BASELINE.decode(), prompt)
-            self.assertTrue(prompt.endswith("Developer request:\n" + experiment.REQUEST))
+            if "Return only a unified diff" in prompt:
+                self.assertTrue(prompt.endswith(
+                    "Developer request:\nBEGIN REQUEST\n" + experiment.REQUEST + "\nEND REQUEST"
+                ))
+            else:
+                self.assertTrue(prompt.endswith("Developer request:\n" + experiment.REQUEST))
             self.assertEqual(payload["model"], "test/fixed")
             self.assertEqual(payload["max_tokens"], 3000)
             seen.append(prompt)
@@ -98,11 +104,82 @@ class TestEditComparison(unittest.TestCase):
         self.approval.assert_called_once_with("Apply this patch? [y/N] ")
         for mode in ("whole-file", "diff"):
             self.assertEqual((directory / mode / "factorial.py").read_bytes(), UPDATED)
+        self.assertEqual((directory / "whole-file/model-response.redacted.txt").read_bytes(), UPDATED)
+        self.assertEqual((directory / "diff/model-response.redacted.txt").read_text(), DIFF)
+        self.assertTrue(all(row["failure_stage"] is None for row in report["rows"]))
         self.assertEqual((directory / "baseline.txt").read_bytes(), BASELINE)
         self.assertEqual(json.loads((directory / "report.json").read_text()), report)
         self.assertEqual(self.behavior.call_count, 2)
         self.assertEqual([call.args[1] for call in self.behavior.call_args_list],
                          [experiment.PYTHON_IMAGE, experiment.PYTHON_IMAGE])
+        self.assertEqual(report["scenario"], "help")
+        self.assertEqual(report["request"], experiment.REQUEST)
+        self.assertEqual(report["check_arguments"], [list(args) for args in experiment.CHECKS])
+
+    def test_negative_error_scenario_uses_identical_sources_request_and_checks(self):
+        prompts = []
+
+        def respond(*args, **kwargs):
+            directory = next(self.results.iterdir())
+            if not prompts:
+                for mode in ("whole-file", "diff"):
+                    self.assertEqual((directory / mode / "factorial.py").read_bytes(), BASELINE)
+            payload = kwargs["json"]
+            prompt = payload["messages"][-1]["content"]
+            self.assertIn(BASELINE.decode(), prompt)
+            self.assertEqual(payload["model"], "test/fixed")
+            self.assertEqual(payload["max_tokens"], 3000)
+            if "Return only a unified diff" in prompt:
+                self.assertTrue(prompt.endswith("BEGIN REQUEST\n" + experiment.NEGATIVE_ERROR_REQUEST
+                                                + "\nEND REQUEST"))
+                self.assertIn("BEGIN EXAMPLE DIFF\n", prompt)
+                self.assertIn("BEGIN SOURCE\n", prompt)
+            else:
+                self.assertTrue(prompt.endswith("Developer request:\n" + experiment.NEGATIVE_ERROR_REQUEST))
+            prompts.append(prompt)
+            return response(UPDATED.decode(), 80) if len(prompts) == 1 else response(DIFF, 20)
+
+        self.post.side_effect = respond
+        report, directory = self.run_comparison(scenario="negative-error")
+
+        self.assertEqual(report["scenario"], "negative-error")
+        self.assertEqual(report["request"], experiment.NEGATIVE_ERROR_REQUEST)
+        self.assertEqual(report["check_arguments"], [["-3"], ["5"], ["5", "--verbose"], ["0"]])
+        self.assertEqual(self.post.call_count, 2)
+        self.assertEqual([row["model_calls"] for row in report["rows"]], [1, 1])
+        self.assertEqual([row["output_tokens"] for row in report["rows"]], [80, 20])
+        for call in self.behavior.call_args_list:
+            self.assertEqual(call.kwargs, {"scenario": "negative-error"})
+        for row in report["rows"]:
+            self.assertTrue(row["success"])
+            self.assertEqual(row["cost_usd"], 0)
+            self.assertEqual(row["retries"], 0)
+            self.assertEqual(row["total_elapsed_seconds"],
+                             row["elapsed_seconds"] + row["test_elapsed_seconds"])
+            self.assertTrue((directory / row["model_response_file"]).is_file())
+        self.assertEqual((directory / "whole-file/model-response.redacted.txt").read_bytes(), UPDATED)
+        self.assertEqual((directory / "diff/model-response.redacted.txt").read_text(), DIFF)
+        self.approval.assert_called_once()
+
+    def test_unknown_scenario_stops_before_preflight_or_api_calls(self):
+        with self.assertRaisesRegex(ValueError, "Unknown comparison scenario"):
+            self.run_comparison(scenario="unknown")
+        self.preflight.assert_not_called()
+        self.post.assert_not_called()
+        self.assertFalse(self.results.exists())
+
+    def test_cli_routes_selected_scenario_without_running_a_comparison(self):
+        report = {"rows": [], "reported_models_match": True}
+        for selected in ("help", "negative-error"):
+            with self.subTest(scenario=selected):
+                arguments = ["compare_edits", "--model", "test/fixed", "--workspace", str(self.source)]
+                if selected != "help":
+                    arguments += ["--scenario", selected]
+                with (patch("sys.argv", arguments),
+                      patch.object(experiment, "run_comparison", return_value=(report, self.results)) as run):
+                    self.assertEqual(experiment.main(), 0)
+                self.assertEqual(run.call_args.kwargs, {"scenario": selected})
+        self.post.assert_not_called()
 
     def test_failed_patch_cannot_be_successful_even_when_old_tests_pass(self):
         self.post.side_effect = [response(UPDATED.decode()), response(DIFF.replace("-value = 1", "-value = 999"))]
@@ -114,6 +191,8 @@ class TestEditComparison(unittest.TestCase):
         self.assertFalse(row["success"])
         self.assertEqual(row["output_tokens"], 17)
         self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+        self.assertEqual(row["failure_stage"], "git_check")
+        self.assertIn("error:", row["git_stderr"])
         self.approval.assert_not_called()
         self.assertEqual(self.post.call_count, 2)
 
@@ -127,6 +206,104 @@ class TestEditComparison(unittest.TestCase):
         self.assertEqual(row["retries"], 0)
         self.assertEqual(self.post.call_count, 2)
         self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+        self.assertEqual(row["failure_stage"], "model_response")
+        self.assertEqual((directory / row["model_response_file"]).read_text(), DIFF)
+
+    def test_malformed_reply_is_saved_before_rejection_without_repair(self):
+        malformed = DIFF.removesuffix("\n")
+        self.post.side_effect = [response(UPDATED.decode()), response(malformed)]
+
+        report, directory = self.run_comparison()
+
+        row = report["rows"][1]
+        self.assertEqual((directory / row["model_response_file"]).read_bytes(), malformed.encode())
+        self.assertEqual(row["failure_stage"], "git_check")
+        self.assertIn("corrupt patch", row["git_stderr"])
+        self.assertFalse(row["success"])
+        self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+        self.approval.assert_not_called()
+        self.assertEqual(self.post.call_count, 2)
+
+    def test_recount_accepts_counts_without_rewriting_saved_response(self):
+        diff = DIFF.replace("@@ -1,2 +1,2 @@", "@@ -1,99 +1,7 @@")
+        self.post.side_effect = [response(UPDATED.decode()), response(diff)]
+
+        report, directory = self.run_comparison()
+
+        row = report["rows"][1]
+        self.assertTrue(row["success"])
+        self.assertEqual(row["edit_status"], "applied")
+        self.assertEqual((directory / row["model_response_file"]).read_bytes(), diff.encode())
+        self.assertEqual((directory / "diff/factorial.py").read_bytes(), UPDATED)
+        self.approval.assert_called_once()
+        self.assertEqual(self.post.call_count, 2)
+
+    def test_response_is_saved_before_user_approval(self):
+        def approve(prompt):
+            directory = next(self.results.iterdir())
+            self.assertEqual((directory / "diff/model-response.redacted.txt").read_text(), DIFF)
+            self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+            return "yes"
+
+        self.approval.side_effect = approve
+        report, _ = self.run_comparison()
+        self.assertTrue(report["rows"][1]["success"])
+
+    def test_header_and_syntax_failures_are_distinguished_and_preserve_source(self):
+        bad_syntax = "".join(difflib.unified_diff(
+            BASELINE.decode().splitlines(keepends=True),
+            "value = (\nprint(value)\n".splitlines(keepends=True),
+            fromfile="a/factorial.py", tofile="b/factorial.py",
+        ))
+        for reply, stage in ((DIFF.replace("+++ b/factorial.py", "+++ b/other.py"), "headers"),
+                             (bad_syntax, "syntax_check")):
+            with self.subTest(stage=stage):
+                self.post.side_effect = [response(UPDATED.decode()), response(reply)]
+                report, directory = self.run_comparison()
+                row = report["rows"][1]
+                self.assertEqual(row["failure_stage"], stage)
+                self.assertIsNone(row["git_stderr"])
+                self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+                self.assertEqual((directory / row["model_response_file"]).read_text(), reply)
+        self.approval.assert_not_called()
+
+    def test_redaction_affects_only_documentation_and_preview(self):
+        updated = b"value = 2\nprint('test-key')\n"
+        diff = "".join(difflib.unified_diff(
+            BASELINE.decode().splitlines(keepends=True), updated.decode().splitlines(keepends=True),
+            fromfile="a/factorial.py", tofile="b/factorial.py",
+        ))
+        self.post.side_effect = [response(UPDATED.decode()), response(diff)]
+
+        report, directory = self.run_comparison()
+
+        row = report["rows"][1]
+        self.assertTrue(row["success"])
+        self.assertEqual((directory / "diff/factorial.py").read_bytes(), updated)
+        saved = (directory / row["model_response_file"]).read_text()
+        self.assertEqual(saved, diff.replace("test-key", "[REDACTED]"))
+        self.assertNotIn("test-key", str(self.output.call_args_list))
+
+    def test_git_error_is_redacted_and_records_check_stage(self):
+        failure = subprocess.CompletedProcess([], 1, "", "error: corrupt patch near test-key\n")
+        with patch("harness.patch_editor.subprocess.run", return_value=failure):
+            report, directory = self.run_comparison()
+
+        row = report["rows"][1]
+        self.assertEqual(row["failure_stage"], "git_check")
+        self.assertEqual(row["git_stderr"], "error: corrupt patch near [REDACTED]\n")
+        self.assertNotIn("test-key", (directory / "report.json").read_text())
+        self.assertEqual((directory / "diff/factorial.py").read_bytes(), BASELINE)
+
+    def test_recording_failure_stops_edit_before_applying_or_overwriting(self):
+        with patch.object(experiment, "save_model_response", side_effect=OSError("Disk full")):
+            report, directory = self.run_comparison()
+
+        for row in report["rows"]:
+            self.assertEqual(row["failure_stage"], "response_recording")
+            self.assertEqual((directory / row["mode"] / "factorial.py").read_bytes(), BASELINE)
+            self.assertFalse(row["success"])
+        self.approval.assert_not_called()
 
     def test_missing_measurements_are_unavailable_and_zero_cost_is_not_missing(self):
         first = response(UPDATED.decode())
@@ -151,6 +328,7 @@ class TestEditComparison(unittest.TestCase):
         self.assertEqual([row["elapsed_seconds"] for row in report["rows"]], [2, 2])
         self.assertEqual(report["rows"][1]["approval_wait_seconds"], 100)
         self.assertEqual([row["test_elapsed_seconds"] for row in report["rows"]], [1, 1])
+        self.assertEqual([row["total_elapsed_seconds"] for row in report["rows"]], [3, 3])
 
     def test_different_reported_models_are_visible_instead_of_claiming_a_fair_comparison(self):
         self.post.side_effect = [response(UPDATED.decode(), model="test/one"), response(DIFF, model="test/two")]
@@ -243,6 +421,53 @@ class TestDockerBehaviorChecks(unittest.TestCase):
             with tempfile.TemporaryDirectory() as root:
                 experiment.run_behavior_tests(Workspace(root), "fixed-image")
         self.assertEqual([call.args[2] for call in check.call_args_list], list(experiment.CHECKS))
+
+    def test_negative_error_checks_require_value_exit_status_and_unchanged_results(self):
+        cases = (
+            (("-3",), "", "Argument must be non-negative: -3\n", 1, True),
+            (("-3",), "", "Argument must be non-negative\n", 1, False),
+            (("-3",), "", "Argument must be non-negative: -3\n", 0, False),
+            (("-3",), "unexpected\n", "Argument must be non-negative: -3\n", 1, False),
+            (("5",), "120\n", "", 0, True),
+            (("5",), "120\n", "", 1, False),
+            (("5", "--verbose"), "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n", "", 0, True),
+            (("5", "--verbose"), "120\n", "", 0, False),
+            (("0",), "1\n", "", 0, True),
+            (("0",), "0\n", "", 0, False),
+            (("0",), "1\n", "error", 0, False),
+            (("0",), "1\n", "", 1, False),
+        )
+        for args, stdout, stderr, code, expected in cases:
+            with self.subTest(args=args, stdout=stdout, stderr=stderr, code=code):
+                self.assertEqual(experiment._matches(args, stdout, stderr, code,
+                                                    scenario="negative-error"), expected)
+        # The old scenario deliberately accepts the old negative message.
+        self.assertTrue(experiment._matches(("-3",), "", "Argument must be non-negative\n", 1))
+
+    def test_negative_error_scenario_routes_the_same_four_checks(self):
+        with patch.object(experiment, "_docker_case", return_value={"status": "passed"}) as check:
+            with tempfile.TemporaryDirectory() as root:
+                result = experiment.run_behavior_tests(Workspace(root), "fixed-image",
+                                                       scenario="negative-error")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual([call.args[2] for call in check.call_args_list],
+                         [("-3",), ("5",), ("5", "--verbose"), ("0",)])
+        self.assertTrue(all(call.kwargs == {"scenario": "negative-error"}
+                            for call in check.call_args_list))
+
+    def test_docker_case_passes_scenario_to_output_validation(self):
+        def docker(*args, **kwargs):
+            if args[0] == "start":
+                return self.completed("1\n")
+            if args[0] == "inspect":
+                return self.completed(json.dumps({"ExitCode": 0, "Running": False, "OOMKilled": False}))
+            return self.completed()
+
+        with patch.object(experiment, "_docker", side_effect=docker):
+            result = experiment._docker_case(Path("factorial.py"), "fixed-image", ("0",),
+                                             scenario="negative-error")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["exit_code"], 0)
 
 
 if __name__ == "__main__":

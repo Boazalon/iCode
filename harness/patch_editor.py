@@ -7,6 +7,7 @@ import tempfile
 from collections.abc import Callable
 
 from harness.workspace import Workspace
+from harness.diagnostics import redact_secrets
 
 
 class FilePatch:
@@ -15,6 +16,8 @@ class FilePatch:
     def __init__(self, workspace: Workspace, filename: str):
         self.workspace = workspace
         self.filename = filename
+        self.stage = "source_capture"
+        self.git_stderr: str | None = None
         target = self._target()
         self.original_content = target.read_bytes()
         self._mode = stat.S_IMODE(target.stat().st_mode)
@@ -66,7 +69,7 @@ class FilePatch:
             raise ValueError("Only text edits to the existing file are allowed")
 
     def _git_apply(self, directory: Path, diff: str, *, check: bool) -> None:
-        arguments = ["git", "apply", "-p1"]
+        arguments = ["git", "apply", "-p1", "--recount"]
         if check:
             arguments.append("--check")
         environment = {
@@ -86,24 +89,33 @@ class FilePatch:
         except subprocess.TimeoutExpired as error:
             raise RuntimeError("Git patch operation timed out; original file is unchanged") from error
         if result.returncode != 0:
-            reason = (result.stderr.strip() or "Git rejected the patch")[:500]
+            self.git_stderr = result.stderr
+            reason = redact_secrets(result.stderr.strip() or "Git rejected the patch")[:500]
             raise ValueError(f"Patch cannot be applied: {reason!r}")
 
     def apply(self, diff: str, *, confirm: Callable[[str], str] | None = None) -> bool:
         """Show the diff, validate a temporary copy, and ask before replacing the source."""
+        self.git_stderr = None
+        self.stage = "headers"
         self._validate_headers(diff)
+        self.stage = "source_check"
         target = self._check_current()
 
+        self.stage = "temporary_copy"
         with tempfile.TemporaryDirectory(prefix=".icode-patch-", dir=target.parent) as temporary:
             directory = Path(temporary).resolve()
             candidate = directory / self.filename
             candidate.parent.mkdir(parents=True, exist_ok=True)
             candidate.write_bytes(self.original_content)
+            self.stage = "git_check"
             self._git_apply(directory, diff, check=True)
+            self.stage = "git_apply"
             self._git_apply(directory, diff, check=False)
+            self.stage = "candidate_check"
             if candidate.is_symlink() or not candidate.is_file():
                 raise ValueError("Patch must preserve the existing regular file")
 
+            self.stage = "syntax_check"
             try:
                 ast.parse(candidate.read_bytes())
             except SyntaxError:
@@ -111,18 +123,24 @@ class FilePatch:
                     "Patched file contains invalid Python syntax; original file unchanged"
                 ) from None
 
-            print(f"Patch preview for {self.filename}:\n{diff}")
+            self.stage = "approval"
+            print(f"Patch preview for {self.filename}:\n{redact_secrets(diff)}")
             answer = (confirm or input)("Apply this patch? [y/N] ")
             if answer.strip().lower() not in {"y", "yes"}:
                 print("Patch cancelled; original file unchanged.")
+                self.stage = "cancelled"
                 return False
 
+            self.stage = "permissions"
             os.chmod(candidate, self._mode)
+            self.stage = "source_recheck"
             target = self._check_current()
+            self.stage = "replace"
             try:
                 os.replace(candidate, target)
             except OSError as error:
                 raise RuntimeError("Could not replace the file; patch was not applied") from error
 
+        self.stage = "complete"
         print(f"Patch applied: {self.filename}")
         return True

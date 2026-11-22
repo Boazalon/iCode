@@ -1,0 +1,16 @@
+Patch preview for factorial.py:
+--- a/factorial.py
++++ b/factorial.py
+@@ -16,7 +16,8 @@
+-    if n < 0:
+-        sys.exit("Argument must be non-negative")
++    if n < 0:
++        sys.exit(f"Argument must be non-negative (received {n})")
+     if verbose:
+         product = 1
+         for i in range(2, n + 1):
+             product *= i
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+     else:
+         print(factorial(n))

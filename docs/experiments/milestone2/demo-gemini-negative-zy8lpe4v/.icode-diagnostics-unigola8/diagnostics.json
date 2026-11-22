@@ -1,0 +1,14 @@
+{
+  "model": "google/gemini-2.5-flash-lite",
+  "request": "Update factorial.py with a minimal functional change only inside factorial(n): at the beginning of the function, if n < 0, raise ValueError with a clear message. Preserve factorial(0) == 1 and factorial(5) == 120. Preserve all existing CLI behavior, including normal results, --verbose output, and rejection of negative CLI input. Do not change unrelated comments, whitespace, or CLI argument handling. Return only a valid unified diff for this existing file.",
+  "mode": "diff",
+  "edit_status": "failed",
+  "failure_stage": "git_check",
+  "error": "Patch cannot be applied: 'error: patch fragment without header at line 12: @@ -19,7 +21,7 @@'",
+  "git_stderr": "error: patch fragment without header at line 12: @@ -19,7 +21,7 @@\n",
+  "model_response_file": "model-response.redacted.txt",
+  "model_calls": 1,
+  "output_tokens": 275,
+  "cost_usd": 0.0001712,
+  "response_model": "google/gemini-2.5-flash-lite"
+}

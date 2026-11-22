@@ -1,0 +1,145 @@
+{
+  "requested_model": "openai/gpt-4.1-mini",
+  "scenario": "negative-error",
+  "request": "Change only the existing CLI error message for negative input in factorial.py. Keep Argument must be non-negative in the message and additionally include the entered negative value. For -3, stderr must include -3 and non-negative, stdout must be empty, and the exit code must remain 1. Preserve all other behavior: 5 prints only 120; 5 --verbose keeps the same multiplication steps and result; 0 prints 1. Do not change factorial(n), conditions, control flow, comments, whitespace, or any other message.",
+  "baseline_sha256": "e4ec8c53b9bea06a2f85105f7a85f6aa9fd184a44b4119755765d932b6810883",
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "check_arguments": [
+    [
+      "-3"
+    ],
+    [
+      "5"
+    ],
+    [
+      "5",
+      "--verbose"
+    ],
+    [
+      "0"
+    ]
+  ],
+  "max_model_calls": 2,
+  "max_tokens_per_call": 3000,
+  "retries": 0,
+  "timing_scope": "generation through edit validation/write; excludes approval wait and Docker tests",
+  "total_timing_scope": "edit plus Docker checks; excludes human approval wait; retries: 0",
+  "complete": true,
+  "reported_models_match": true,
+  "rows": [
+    {
+      "mode": "whole-file",
+      "edit_status": "applied",
+      "error": null,
+      "failure_stage": null,
+      "git_stderr": null,
+      "model_response_file": "whole-file/model-response.redacted.txt",
+      "test_result": "passed",
+      "checks": {
+        "status": "passed",
+        "checks": [
+          {
+            "arguments": [
+              "-3"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 1
+          },
+          {
+            "arguments": [
+              "5"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "5",
+              "--verbose"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "0"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          }
+        ]
+      },
+      "success": true,
+      "model_calls": 1,
+      "retries": 0,
+      "output_tokens": 224,
+      "cost_usd": 0.0005184,
+      "response_model": "openai/gpt-4.1-mini",
+      "elapsed_seconds": 3.091022000007797,
+      "approval_wait_seconds": 0.0,
+      "test_elapsed_seconds": 1.1279456250049407,
+      "total_elapsed_seconds": 4.218967625012738
+    },
+    {
+      "mode": "diff",
+      "edit_status": "failed",
+      "error": "Patch cannot be applied: 'error: corrupt patch at line 16'",
+      "failure_stage": "git_check",
+      "git_stderr": "error: corrupt patch at line 16\n",
+      "model_response_file": "diff/model-response.redacted.txt",
+      "test_result": "failed",
+      "checks": {
+        "status": "failed",
+        "checks": [
+          {
+            "arguments": [
+              "-3"
+            ],
+            "status": "failed",
+            "reason": "Output or exit code did not match the check",
+            "exit_code": 1
+          },
+          {
+            "arguments": [
+              "5"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "5",
+              "--verbose"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          },
+          {
+            "arguments": [
+              "0"
+            ],
+            "status": "passed",
+            "reason": null,
+            "exit_code": 0
+          }
+        ]
+      },
+      "success": false,
+      "model_calls": 1,
+      "retries": 0,
+      "output_tokens": 128,
+      "cost_usd": 0.0005216,
+      "response_model": "openai/gpt-4.1-mini",
+      "elapsed_seconds": 2.022491333002108,
+      "approval_wait_seconds": 0.0,
+      "test_elapsed_seconds": 0.758421291000559,
+      "total_elapsed_seconds": 2.780912624002667
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Original AI diff replay through improved FilePatch (not a new API call).
+Original comparison: ../run-gj7a7sap/report.json; unchanged failure record.
+FilePatch validated original response with recount, applied to temporary copy, parsed Python, showed preview,
+waited for explicit user approval, rechecked source and atomically replaced only the separate demo copy.
+Only approved change: negative error includes entered number (received {n}).
+Docker result: passed; 4 checks recorded in docker-tests.json with complete stdout/stderr and exit codes.
+New model calls: 0; new output tokens: 0; new API cost: $0. Historical metrics are references only.
+Harness, main demo and protected prior experiment artifacts unchanged; no commit or push.

@@ -1,0 +1,13 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -16,6 +16,10 @@
+         verbose = True
+         argv.remove('--verbose')
+     if len(argv) != 1:
++        if '--help' in argv:
++            print("Usage: factorial.py <non-negative integer> [--verbose]")
++            sys.exit(0)
++
+         sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+     try:
+         n = int(argv[0])

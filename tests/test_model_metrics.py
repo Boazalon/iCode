@@ -98,6 +98,25 @@ class TestModelMetrics(unittest.TestCase):
         self.assertEqual(metrics.calls, 0)
         self.post.assert_not_called()
 
+    def test_response_text_is_retained_exactly_before_truncation_is_rejected(self):
+        raw = "```diff\r\n+test-key\r\n```"
+        self.data["choices"][0] = {"finish_reason": "length", "message": {"content": raw}}
+        metrics = ModelMetrics()
+
+        with self.assertRaisesRegex(RuntimeError, "truncated"):
+            generate_unified_diff("test/fixed", "request", "value = 1", metrics=metrics)
+
+        self.assertEqual(metrics.response_text, raw)
+        self.assertNotIn(raw, repr(metrics))
+        self.post.assert_called_once()
+
+    def test_network_failure_clears_a_previous_response(self):
+        self.post.side_effect = ConnectionError("Unavailable")
+        metrics = ModelMetrics(response_text="old response")
+        with self.assertRaises(ConnectionError):
+            ask_model("test/fixed", "request", metrics=metrics)
+        self.assertIsNone(metrics.response_text)
+
 
 if __name__ == "__main__":
     unittest.main()

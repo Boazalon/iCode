@@ -1,0 +1,87 @@
+{
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "isolation": {
+    "network": "none",
+    "user": "65534:65534",
+    "root_filesystem": "read-only",
+    "source_mount": "single file, read-only",
+    "cap_drop": "ALL",
+    "no_new_privileges": true,
+    "memory": "128m",
+    "memory_swap": "128m",
+    "cpus": "0.5",
+    "pids_limit": 16,
+    "ulimit": [
+      "core=0",
+      "nofile=64:64"
+    ],
+    "execution_timeout_seconds": 5,
+    "environment": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp",
+    "python_flags": [
+      "-I",
+      "-B"
+    ]
+  },
+  "checks": [
+    {
+      "arguments": [
+        "-3"
+      ],
+      "status": "passed",
+      "stdout": "",
+      "stderr": "Argument must be non-negative (received -3)\n",
+      "exit_code": 1,
+      "running": false,
+      "oom_killed": false,
+      "container_removed": true,
+      "elapsed_seconds": 0.2846766669972567
+    },
+    {
+      "arguments": [
+        "5"
+      ],
+      "status": "passed",
+      "stdout": "120\n",
+      "stderr": "",
+      "exit_code": 0,
+      "running": false,
+      "oom_killed": false,
+      "container_removed": true,
+      "elapsed_seconds": 0.2702067499922123
+    },
+    {
+      "arguments": [
+        "5",
+        "--verbose"
+      ],
+      "status": "passed",
+      "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+      "stderr": "",
+      "exit_code": 0,
+      "running": false,
+      "oom_killed": false,
+      "container_removed": true,
+      "elapsed_seconds": 0.24707937499624677
+    },
+    {
+      "arguments": [
+        "0"
+      ],
+      "status": "passed",
+      "stdout": "1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "running": false,
+      "oom_killed": false,
+      "container_removed": true,
+      "elapsed_seconds": 0.24799095799971838
+    }
+  ],
+  "status": "passed",
+  "elapsed_seconds": 3.424936915995204,
+  "integrity": {
+    "protected_files_checked": 84,
+    "changed_files": []
+  },
+  "only_requested_change": true
+}

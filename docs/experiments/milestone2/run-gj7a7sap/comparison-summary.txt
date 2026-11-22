@@ -1,0 +1,9 @@
+Updated controlled comparison: negative-error scenario, openai/gpt-4.1-mini, two calls, zero retries.
+Both formats used the same captured baseline, shared request, 3000-token output budget and four Docker checks.
+Whole-file: applied, 4/4 passed, 224 output tokens, edit 3.091022 s, Docker 1.127946 s, total 4.218968 s, reported USD 0.0005184. Only the requested source line changed.
+Diff: rejected at git_check (corrupt patch at line 16), 3/4 checks passed on the unchanged baseline, 128 output tokens, edit 2.022491 s, Docker 0.758421 s, total 2.780913 s, reported USD 0.0005216. The requested negative-value behavior failed. No patch preview/approval was reached.
+The raw reply declares 7/8 lines but its fragment contains 10/10 lines. No repair or fallback was performed.
+Totals: 352 reported output tokens and USD 0.00104. The faster/smaller rejected diff is not evidence of a successful editing efficiency gain.
+Timing excludes human approval wait, which was zero; individual edit and Docker times are retained in report.json.
+Original response text copies are stored in the two mode directories with secret redaction for documentation only. Reported response models match.
+All previous experiment and harness files were verified unchanged against the pre-run snapshot. This comparison is separate from the earlier successful standalone diff demonstration. No new API request, commit or push was made after the two approved attempts.

@@ -1,0 +1,22 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -14,7 +14,7 @@
+     try:
+         n = int(argv[0])
+     except ValueError:
+-        sys.exit("Argument must be an integer")
++        sys.exit("Argument must be an integer")
+     if n < 0:
+-        sys.exit("Argument must be non-negative")
++        sys.exit(f"Argument must be non-negative: {n}")
+     if verbose:
+         product = 1
+         for i in range(2, n + 1):
+             product *= i
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+     else:
+         print(factorial(n))
+
+ if __name__ == "__main__":
+     main()

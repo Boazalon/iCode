@@ -1,0 +1,8 @@
+Local recount experiment; original comparison remains a failed diff edit.
+Unmodified response from run-gj7a7sap: strict Git check exit 128, corrupt patch at line 16.
+Same response: recount check and temporary apply exit 0. Hunk declares old/new 7/8; actual body 10/10.
+Candidate bytes equal baseline with only the approved negative-error message replacement. Python syntax valid.
+Docker checks -3, 5, 5 --verbose, 0: 4/4 passed with original isolation and limits.
+Synthetic controls (not model output): wrong context rejected; unwanted sys.exit-to-print edit accepted and valid Python.
+No harness changes, model calls, commits, pushes, or modifications to previous experiments.
+All temporary workspaces and containers removed. Candidate retained as non-executable candidate.txt evidence.

@@ -1,0 +1,22 @@
+Approved recount implementation verification, 2026-11-22
+
+Prior local evidence: local-recount-0_szmt7_/results.json
+Original failed model response: run-gj7a7sap/diff/model-response.redacted.txt
+The previous comparison remains unchanged and records a failed diff edit.
+The local experiment separately demonstrated that the unchanged response applies
+with Git recount, changes only the approved message, and passes 4/4 Docker checks.
+
+Implementation: add --recount to the shared FilePatch._git_apply command.
+Both validation and temporary application use the exact same response text.
+No response repair, retry, mode fallback, or change to approval behavior.
+
+Command: .venv/bin/python -B -m unittest discover -s tests -v
+Result: Ran 109 tests in 1.493s; OK (104 prior tests, 5 added).
+OpenRouter, Docker, and interactive approval mocked; real Git on temporary fixtures.
+Coverage: wrong counts accepted, wrong context rejected, raw response preserved,
+invalid patches preserve source, preview and explicit approval required, review
+rejection prevents publication even when Git and Python syntax checks succeed.
+Git and syntax validation do not establish semantic correctness.
+
+No API calls, new Docker execution, commits, or pushes in this implementation step.
+Previous experiment artifacts and the main demo were not modified.

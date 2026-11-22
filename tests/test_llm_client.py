@@ -1,5 +1,9 @@
 import unittest
 import traceback
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 from unittest.mock import patch
 
 # Import the client without reading a local .env file.
@@ -151,8 +155,18 @@ class TestDiffGeneration(unittest.TestCase):
         self.assertIn("Return only a unified diff with surrounding context lines.", prompt)
         self.assertIn("--- a/factorial.py\n+++ b/factorial.py\n", prompt)
         self.assertIn("Do not include Markdown, explanations, or code fences.", prompt)
+        self.assertIn("@@ -old_start,old_count +new_start,new_count @@", prompt)
+        self.assertIn("Count context and removed lines in old_count", prompt)
+        self.assertIn("count context and added lines in new_count", prompt)
+        self.assertIn("with one space", prompt)
+        self.assertIn("removed line with '-'", prompt)
+        self.assertIn("added line with '+'", prompt)
+        self.assertIn("final diff line, with LF", prompt)
+        self.assertIn("\\ No newline at end of file", prompt)
+        self.assertIn("Source ends with a newline: yes.", prompt)
         self.assertTrue(prompt.endswith(
-            f"Current factorial.py contents:\n{source}\n\nDeveloper request:\n{request}"
+            f"Current factorial.py contents:\nBEGIN SOURCE\n{source}\nEND SOURCE\n\n"
+            f"Developer request:\nBEGIN REQUEST\n{request}\nEND REQUEST"
         ))
 
     @patch("harness.llm_client.ask_model", side_effect=RuntimeError("truncated"))
@@ -161,6 +175,61 @@ class TestDiffGeneration(unittest.TestCase):
             generate_unified_diff("test-model", "Change value", "value = 1\n")
 
         mock_ask.assert_called_once()
+
+    @patch("harness.llm_client.ask_model", return_value="unmodified reply")
+    def test_prompt_identifies_source_without_final_newline(self, mock_ask):
+        self.assertEqual(generate_unified_diff("test-model", "Change value", "value = 1"),
+                         "unmodified reply")
+        prompt = mock_ask.call_args.args[1]
+        self.assertIn("Source ends with a newline: no.", prompt)
+        self.assertIn("Current factorial.py contents:\nBEGIN SOURCE\nvalue = 1\nEND SOURCE", prompt)
+
+    @patch("harness.llm_client.ask_model", return_value="unmodified reply")
+    def test_prompt_example_applies_with_git_and_produces_exact_example_result(self, mock_ask):
+        generate_unified_diff("test-model", "Change only the actual source", "actual = 42")
+        prompt = mock_ask.call_args.args[1]
+
+        def extract(name):
+            begin = f"BEGIN EXAMPLE {name}\n"
+            end = f"END EXAMPLE {name}\n"
+            self.assertEqual(prompt.count(begin), 1)
+            self.assertEqual(prompt.count(end), 1)
+            return prompt.split(begin, 1)[1].split(end, 1)[0]
+
+        source, expected, diff = (extract(name) for name in ("SOURCE", "RESULT", "DIFF"))
+        self.assertEqual(source, "value = 1\nprint(value)\n")
+        self.assertEqual(expected, "value = 2\nprint(value)\n")
+        self.assertIn("do not copy its path or contents", prompt)
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary).resolve()
+            target = directory / "example.py"
+            target.write_bytes(source.encode("utf-8"))
+            environment = {
+                "PATH": os.environ.get("PATH", os.defpath),
+                "GIT_CEILING_DIRECTORIES": str(directory.parent),
+                "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+                "LC_ALL": "C",
+            }
+            for arguments in (["git", "apply", "-p1", "--check"], ["git", "apply", "-p1"]):
+                result = subprocess.run(arguments, input=diff, text=True, capture_output=True,
+                                        cwd=directory, env=environment, timeout=5)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                if "--check" in arguments:
+                    self.assertEqual(target.read_bytes(), source.encode("utf-8"))
+            self.assertEqual(target.read_bytes(), expected.encode("utf-8"))
+        mock_ask.assert_called_once()
+
+    @patch("harness.llm_client.ask_model", return_value="unmodified reply")
+    def test_delimiters_preserve_source_and_request_without_normalizing(self, mock_ask):
+        for source in ("", "value = 1", "value = 1\n", "# שלום\r\nvalue = 1\r\n\r\n"):
+            with self.subTest(source=source):
+                request = "Change value\nKeep remaining code\n"
+                generate_unified_diff("test-model", request, source)
+                prompt = mock_ask.call_args.args[1]
+                captured = prompt.split("BEGIN SOURCE\n", 1)[1].split("\nEND SOURCE", 1)[0]
+                captured_request = prompt.split("BEGIN REQUEST\n", 1)[1].rsplit("\nEND REQUEST", 1)[0]
+                self.assertEqual(captured, source)
+                self.assertEqual(captured_request, request)
 
 
 class TestCodeGeneration(unittest.TestCase):

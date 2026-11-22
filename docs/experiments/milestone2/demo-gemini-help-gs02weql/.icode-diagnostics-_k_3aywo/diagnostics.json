@@ -1,0 +1,14 @@
+{
+  "model": "google/gemini-2.5-flash-lite",
+  "request": "Add support for --help to factorial.py. When called with --help alone, print usage information to stdout containing factorial.py and --verbose, then exit with code 0. Handle --help in a logically reachable branch before argument-count error handling and before converting input to an integer. Do not nest the help branch under a contradictory argument-count condition. Preserve all existing behavior: 5 prints only 120; 5 --verbose prints the multiplication steps followed by 120; negative input is rejected on stderr with exit code 1. Make only the minimal change required for help; do not change unrelated comments or whitespace. Keep this as one complete Python file using only the standard library.",
+  "mode": "diff",
+  "edit_status": "cancelled",
+  "failure_stage": null,
+  "error": null,
+  "git_stderr": null,
+  "model_response_file": "model-response.redacted.txt",
+  "model_calls": 1,
+  "output_tokens": 125,
+  "cost_usd": 0.0001157,
+  "response_model": "google/gemini-2.5-flash-lite"
+}
