@@ -1,0 +1,19 @@
+Script started on Thu Nov 26 19:55:12 2026
+Command: .venv/bin/python -B -m harness.cli --mode tools --model openai/gpt-4.1-mini --workspace <REPOSITORY>/docs/experiments/milestone3/run-pNeIRP/full --max-model-calls 4
+Welcome to iCode!
+Selected model: 'openai/gpt-4.1-mini'
+Workspace: '<REPOSITORY>/docs/experiments/milestone3/run-pNeIRP/full'
+You > script "$ICODE_RUN/full-terminal.log" \
+  .venv/bin/python -B -m harness.cli \
+  --mode tools \
+  --model openai/gpt-4.1-mini \
+  --workspace "$ICODE_RUN/full" \
+  --max-model-calls 4Model call limit: 4
+Model calls made: 1
+Stop reason: model_finished
+Patch applied: no
+Patch cancelled: no
+Trace accepted by Respan: e7532e4efb9741b89f70a1eb3ae2d294 (dashboard verification pending)
+
+Command exit status: 0
+Script done on Thu Nov 26 19:58:21 2026

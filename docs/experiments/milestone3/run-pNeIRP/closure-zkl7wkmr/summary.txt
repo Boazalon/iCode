@@ -1,0 +1,14 @@
+M3 functionality verified; student approval required before commit/push.
+Successful live edit: Qwen, 3/4 model calls, model_finished, approved patch.
+Limit run: Qwen, 1/1 call, call_limit, no edit; original limit copy preserved.
+Respan successful trace: dashboard verified by student (3 model calls, 2 tools, status 200).
+Behavior: 21/21 checks/comparisons, 33 isolated Docker executions.
+Promotion: exact verified bytes copied atomically; original main backed up.
+Published demo: 4/4 isolated Docker smoke checks.
+Local regression: 255 harness tests + 14 capture tests passed.
+Runtime harness unchanged during closure; one test fixture selector corrected.
+Original logs/captures and earlier milestone evidence preserved.
+Personal paths removed only in publication copies; raw logs ignored.
+Full RoutePlanner remains planned, not implemented.
+Live tokens/cost/course-balance measurements unavailable in retained evidence.
+No model/tracing API calls, staging, commit, push or history rewrite during closure.

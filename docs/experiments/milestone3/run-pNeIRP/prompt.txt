@@ -1,0 +1,63 @@
+Extend the existing factorial.py into an offline RoutePlanner in the same file.
+First use read_file on factorial.py and wait for its result before composing a
+patch. Use only apply_diff for source changes, with explicit user approval.
+Do not edit another file, rename the file, return a whole-file replacement,
+execute code/tests, install packages or access the network.
+
+Preserve the existing factorial(n) implementation and every legacy numeric CLI
+behavior, including --verbose, usage/error messages, stdout/stderr and exit
+codes. Keep existing calculator logic intact; add separate route dispatch.
+Support exactly these new forms:
+  python factorial.py route FILE
+  python factorial.py route FILE --json
+Route-command failures, including invalid arguments, must print a detailed
+controlled reason to stderr, exit 1 and emit no successful result on stdout.
+Do not expose tracebacks or file contents in errors. Leave legacy errors intact.
+
+Load FILE as local JSON without modifying it. Require locations, start and
+distances. locations is a non-empty list of unique string names. start is a
+string equal to one listed name; it need not be the first location. Matrix rows
+and columns correspond exactly to locations order. Require a complete square
+matrix of the matching size. Every distance is a non-negative integer number
+of meters, explicitly excluding bool. Diagonal values must be zero. Zero between
+DIFFERENT locations is valid. Distances are directed; do not require symmetry.
+Reject missing/unreadable files, invalid JSON, missing fields, incorrect types,
+empty locations, duplicate names, absent start, invalid shapes, negative or
+non-integer distances, null/NaN/Infinity and nonzero diagonals. Do not reorder or
+normalize names or impose additional restrictions beyond this contract.
+
+Let n be the number of locations other than start. Use the EXISTING factorial(n)
+to calculate possible_routes. Set a fixed budget of 100000 orders. If the count
+exceeds it, explain both count and budget and reject BEFORE creating/consuming
+itertools.permutations or starting search. No partial result or algorithm fallback.
+
+Otherwise enumerate and score every permutation of the other locations, keeping
+their relative INPUT order for enumeration. Begin at start, visit every other
+location exactly once and return to start. Include the return distance. Count
+scored orders. On equal total distance retain the FIRST optimal permutation in
+input order, not alphabetical order. Do not vary the start or remove reverse
+routes. For a singleton input return route [start], distance 0, possible_routes 1
+and evaluated_routes 1; do not duplicate start in that special route.
+
+Separate loading, validation, computation and presentation within factorial.py.
+Use one internal result for both renderers, with these JSON fields:
+  algorithm: "brute_force"
+  route: array of location names
+  total_distance_m: integer
+  possible_routes: integer
+  evaluated_routes: integer
+  optimal: boolean
+A completed search returns optimal=true and evaluated_routes=possible_routes.
+Default output is readable text presenting all six values and meter units.
+--json prints exactly one JSON object for the same result. Both succeed on
+stdout with exit 0. A rejected/failed/partial search is never a successful result.
+
+Use only Python's standard library. No Greedy, Hybrid, interactive entry, data
+saving, new dependencies or multi-file refactoring. JSON fixtures will be
+provided separately; do not try to read/create them through the Python-only tools.
+Keep code concise and readable without omitting any validation to fit the output
+cap. Use a/factorial.py and b/factorial.py unified-diff headers, copied context and
+LF-terminated diff lines. After any successful patch, read again before another
+patch if needed. Respect tool failures/cancellation and the call budget. After
+the completed edit, finish briefly; do not claim behavior was tested because
+no execution tool is available.

@@ -1,0 +1,703 @@
+{
+  "timestamp": "2026-11-27T13:04:13.959220+02:00",
+  "source_log": "../full-terminal-qwen-UdJJEJ",
+  "respan_trace_id_reference_only": "1b72a62b75cb4863991c32fbe28c6190",
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "image_id": "sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "runner_sha256": "b0c8855e04683bfae8460c512c84400cef565c08747485cc58d019adff70d3fa",
+  "baseline_sha256": "e4ec8c53b9bea06a2f85105f7a85f6aa9fd184a44b4119755765d932b6810883",
+  "candidate_sha256": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+  "isolation": {
+    "network": "none",
+    "user": "65534:65534",
+    "root_filesystem": "read-only",
+    "mounts": "one source file, read-only; no repository, secrets or Docker socket",
+    "cap_drop": "ALL",
+    "no_new_privileges": true,
+    "memory": "128m",
+    "memory_swap": "128m",
+    "cpus": "0.5",
+    "pids_limit": 16,
+    "environment": "env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/tmp",
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "execution_timeout_seconds": 5,
+    "pull_policy": "never"
+  },
+  "route_checks": [
+    {
+      "case": "route_4",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stdout": "Possible routes: 24\n",
+        "stderr": ""
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "4"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 24\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.3597
+      }
+    },
+    {
+      "case": "route_3",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stdout": "Possible routes: 6\n",
+        "stderr": ""
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "3"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 6\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2531
+      }
+    },
+    {
+      "case": "route_0",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stdout": "Possible routes: 1\n",
+        "stderr": ""
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "0"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 1\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2341
+      }
+    },
+    {
+      "case": "route_6",
+      "passed": true,
+      "expected": {
+        "exit_code": 0,
+        "stdout": "Possible routes: 720\n",
+        "stderr": ""
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "6"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 720\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2208
+      }
+    },
+    {
+      "case": "negative",
+      "passed": true,
+      "expected": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Argument must be non-negative\n"
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "-1"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be non-negative\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.217
+      }
+    },
+    {
+      "case": "string",
+      "passed": true,
+      "expected": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Argument must be an integer\n"
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "abc"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2207
+      }
+    },
+    {
+      "case": "decimal",
+      "passed": true,
+      "expected": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Argument must be an integer\n"
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "3.5"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2002
+      }
+    },
+    {
+      "case": "missing",
+      "passed": true,
+      "expected": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Usage: factorial.py route-count <non-negative integer>\n"
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py route-count <non-negative integer>\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2397
+      }
+    },
+    {
+      "case": "extra",
+      "passed": true,
+      "expected": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Usage: factorial.py route-count <non-negative integer>\n"
+      },
+      "actual": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "route-count",
+          "4",
+          "extra"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py route-count <non-negative integer>\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2186
+      }
+    }
+  ],
+  "legacy_checks": [
+    {
+      "arguments": [
+        "5"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "5"
+        ],
+        "execution_status": "completed",
+        "stdout": "120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2037
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "5"
+        ],
+        "execution_status": "completed",
+        "stdout": "120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2204
+      }
+    },
+    {
+      "arguments": [
+        "0"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "0"
+        ],
+        "execution_status": "completed",
+        "stdout": "1\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2107
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "0"
+        ],
+        "execution_status": "completed",
+        "stdout": "1\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2206
+      }
+    },
+    {
+      "arguments": [
+        "6"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "6"
+        ],
+        "execution_status": "completed",
+        "stdout": "720\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2175
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "6"
+        ],
+        "execution_status": "completed",
+        "stdout": "720\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.1971
+      }
+    },
+    {
+      "arguments": [
+        "--verbose",
+        "5"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "--verbose",
+          "5"
+        ],
+        "execution_status": "completed",
+        "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2127
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "--verbose",
+          "5"
+        ],
+        "execution_status": "completed",
+        "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2205
+      }
+    },
+    {
+      "arguments": [
+        "5",
+        "--verbose"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "5",
+          "--verbose"
+        ],
+        "execution_status": "completed",
+        "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.1997
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "5",
+          "--verbose"
+        ],
+        "execution_status": "completed",
+        "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2034
+      }
+    },
+    {
+      "arguments": [
+        "+5"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "+5"
+        ],
+        "execution_status": "completed",
+        "stdout": "120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.197
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "+5"
+        ],
+        "execution_status": "completed",
+        "stdout": "120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2174
+      }
+    },
+    {
+      "arguments": [
+        "-3"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "-3"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be non-negative\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2052
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "-3"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be non-negative\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2265
+      }
+    },
+    {
+      "arguments": [
+        "abc"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "abc"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2066
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "abc"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2098
+      }
+    },
+    {
+      "arguments": [
+        "3.5"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "3.5"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2075
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "3.5"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Argument must be an integer\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2068
+      }
+    },
+    {
+      "arguments": [],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2357
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2028
+      }
+    },
+    {
+      "arguments": [
+        "5",
+        "extra"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "5",
+          "extra"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2014
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "5",
+          "extra"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2052
+      }
+    },
+    {
+      "arguments": [
+        "--verbose"
+      ],
+      "passed": true,
+      "baseline": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/baseline.txt",
+        "arguments": [
+          "--verbose"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2551
+      },
+      "candidate": {
+        "source": "docs/experiments/milestone3/run-pNeIRP/full/factorial.py",
+        "arguments": [
+          "--verbose"
+        ],
+        "execution_status": "completed",
+        "stdout": "",
+        "stderr": "Usage: factorial.py <non-negative integer> [--verbose]\n",
+        "exit_code": 1,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2326
+      }
+    }
+  ],
+  "status": "passed",
+  "integrity": {
+    "protected_files_checked": 169,
+    "changed_files": []
+  },
+  "summary": {
+    "checks": 21,
+    "passed": 21,
+    "docker_executions": 33
+  }
+}

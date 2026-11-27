@@ -1,0 +1,99 @@
+{
+  "target": "demo_workspace/factorial.py",
+  "sha256": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+  "image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "checks": [
+    {
+      "arguments": [
+        "route-count",
+        "4"
+      ],
+      "passed": true,
+      "actual": {
+        "source": "demo_workspace/factorial.py",
+        "arguments": [
+          "route-count",
+          "4"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 24\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 5.3821
+      }
+    },
+    {
+      "arguments": [
+        "route-count",
+        "0"
+      ],
+      "passed": true,
+      "actual": {
+        "source": "demo_workspace/factorial.py",
+        "arguments": [
+          "route-count",
+          "0"
+        ],
+        "execution_status": "completed",
+        "stdout": "Possible routes: 1\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2515
+      }
+    },
+    {
+      "arguments": [
+        "--verbose",
+        "5"
+      ],
+      "passed": true,
+      "actual": {
+        "source": "demo_workspace/factorial.py",
+        "arguments": [
+          "--verbose",
+          "5"
+        ],
+        "execution_status": "completed",
+        "stdout": "1 * 2 = 2\n2 * 3 = 6\n6 * 4 = 24\n24 * 5 = 120\n120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2734
+      }
+    },
+    {
+      "arguments": [
+        "+5"
+      ],
+      "passed": true,
+      "actual": {
+        "source": "demo_workspace/factorial.py",
+        "arguments": [
+          "+5"
+        ],
+        "execution_status": "completed",
+        "stdout": "120\n",
+        "stderr": "",
+        "exit_code": 0,
+        "container_removed": true,
+        "isolation_verified": true,
+        "running": false,
+        "oom_killed": false,
+        "elapsed_seconds": 0.2971
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "status": "passed"
+}

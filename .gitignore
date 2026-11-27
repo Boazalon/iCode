@@ -20,3 +20,7 @@ AGENTS.md
 
 # Instructor assignment (local only)
 docs/assignment/
+
+# Preserve original terminal evidence locally; publish path-redacted copies.
+/docs/experiments/milestone3/run-pNeIRP/full-terminal*
+/docs/experiments/milestone3/run-pNeIRP/limit-terminal*

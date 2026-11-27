@@ -1,0 +1,23 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -9,6 +9,21 @@ def factorial(n):
+ 
+ def main():
+     # Parse arguments
+     argv = sys.argv[1:]  # skip script name
++    
++    # Handle route-count command
++    if len(argv) >= 2 and argv[0] == 'route-count':
++        try:
++            n = int(argv[1])
++        except ValueError:
++            sys.exit("Invalid argument for route-count")
++        if n < 0:
++            sys.exit("Argument must be non-negative")
++        result = factorial(n)
++        print(f"Possible routes: {result}")
++        return
++    
+     verbose = False
+     if '--verbose' in argv:
+         verbose = True

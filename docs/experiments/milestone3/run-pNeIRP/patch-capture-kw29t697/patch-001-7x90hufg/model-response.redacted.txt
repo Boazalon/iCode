@@ -1,0 +1,20 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -9,6 +9,16 @@ def main():
+     # Parse arguments
+     argv = sys.argv[1:]  # skip script name
+     verbose = False
++    if argv and argv[0] == 'route-count':
++        if len(argv) != 2:
++            sys.exit("Usage: factorial.py route-count <non-negative integer>")
++        try:
++            n = int(argv[1])
++        except ValueError:
++            sys.exit("Argument must be an integer")
++        if n < 0:
++            sys.exit("Argument must be non-negative")
++        print(f"Possible routes: {factorial(n)}")
++        return
+     if '--verbose' in argv:
+         verbose = True
+         argv.remove('--verbose')

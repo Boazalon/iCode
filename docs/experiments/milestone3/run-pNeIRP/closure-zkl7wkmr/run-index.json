@@ -1,0 +1,368 @@
+[
+  {
+    "log": "published-logs/full-terminal-attempt2.log",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": null,
+    "calls": null,
+    "stop_reason": null,
+    "patch_applied": null,
+    "patch_cancelled": null,
+    "trace_id": null,
+    "tool_results": []
+  },
+  {
+    "log": "published-logs/full-terminal-attempt3.log",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "63fec3272a374fa6b6284cb0950f2fe7",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-attempt4.log",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "532af192f6a448519e497788a124d15a",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-attempt5.log",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "43f74c6d6f394fb2a9750a249231a05c",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-attempt6.log",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "378f3c4e69c94176931edc9ab162f50c",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-capture-5z7rDJ",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "8bc6cff1447848f5822444e685d63d24",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-capture-lhhztl",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "cde52c1c271e4908a9a047112a365c5d",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-EyePDY",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "7ae9203c1ca54ca29cac08e597ab5996",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "error"
+      },
+      {
+        "tool": "unknown_tool",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-ObPzX8",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "c966ba60e7714ef0b655e337aed5ab8b",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-UdJJEJ",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 3,
+    "stop_reason": "model_finished",
+    "patch_applied": "yes",
+    "patch_cancelled": "no",
+    "trace_id": "1b72a62b75cb4863991c32fbe28c6190",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-ijwHCR",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "ab8ea2d6d5d04ff29580438374f3c05f",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-kEVWlu",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "yes",
+    "trace_id": "551c505d2ca74a11a3624e0a1984e09d",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "cancelled"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "error"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal-qwen-mCYYuo",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 4,
+    "calls": 4,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "yes",
+    "trace_id": "2816fdaa063c4f1c8483b331ae48631e",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "cancelled"
+      },
+      {
+        "tool": "read_file",
+        "status": "success"
+      },
+      {
+        "tool": "apply_diff",
+        "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "log": "published-logs/full-terminal.log",
+    "model": "openai/gpt-4.1-mini",
+    "call_limit": 4,
+    "calls": 1,
+    "stop_reason": "model_finished",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "e7532e4efb9741b89f70a1eb3ae2d294",
+    "tool_results": []
+  },
+  {
+    "log": "published-logs/limit-terminal-qwen-Um39IG",
+    "model": "qwen/qwen3-coder-next",
+    "call_limit": 1,
+    "calls": 1,
+    "stop_reason": "call_limit",
+    "patch_applied": "no",
+    "patch_cancelled": "no",
+    "trace_id": "e2db13c938144289a519dbbfb62e2f29",
+    "tool_results": [
+      {
+        "tool": "read_file",
+        "status": "success"
+      }
+    ]
+  }
+]

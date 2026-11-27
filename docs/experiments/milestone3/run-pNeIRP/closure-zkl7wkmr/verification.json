@@ -1,0 +1,36 @@
+{
+  "harness_tests": {
+    "passed": 255,
+    "command": ".venv/bin/python -B -m unittest discover -s tests"
+  },
+  "wrapper_tests": {
+    "passed": 14,
+    "command": ".venv/bin/python -B -m unittest discover -s docs/experiments/milestone3/run-pNeIRP -p test_capture_tools.py"
+  },
+  "behavior_checks": {
+    "passed": 21,
+    "docker_executions": 33,
+    "reference": "../behavior-docker-ho1mk056/results.json"
+  },
+  "promoted_smoke_checks": {
+    "passed": 4,
+    "reference": "promoted-smoke.json"
+  },
+  "test_fixture_adjustment": "Pin ten original rejected captures; later successful/cancelled candidates are not rejection fixtures.",
+  "no_new_model_or_trace_requests": true,
+  "runtime_harness_changed_during_closure": false,
+  "final_test_logs": [
+    {
+      "name": "harness-tests",
+      "count": 255,
+      "exit_code": 0,
+      "log": "harness-tests.log"
+    },
+    {
+      "name": "capture-tests",
+      "count": 14,
+      "exit_code": 0,
+      "log": "capture-tests.log"
+    }
+  ]
+}

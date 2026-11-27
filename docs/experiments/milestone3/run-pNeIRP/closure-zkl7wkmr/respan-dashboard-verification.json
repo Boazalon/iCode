@@ -1,0 +1,26 @@
+{
+  "successful_run": {
+    "trace_id": "1b72a62b75cb4863991c32fbe28c6190",
+    "log": "../published-logs/full-terminal-qwen-UdJJEJ",
+    "dashboard_verified": true,
+    "verification_source": "Student confirmation in conversation, before closure request; not a new API query.",
+    "model_calls": 3,
+    "tool_calls": 2,
+    "tool_order": [
+      "read_file",
+      "apply_diff"
+    ],
+    "correct_order_confirmed": true,
+    "displayed_status_reported": 200,
+    "screenshot_available": false
+  },
+  "limit_run": {
+    "trace_id": "e2db13c938144289a519dbbfb62e2f29",
+    "log": "../published-logs/limit-terminal-qwen-Um39IG",
+    "ingestion_accepted": true,
+    "dashboard_verification": "not separately reported",
+    "model_calls": 1,
+    "tool_calls": 1,
+    "stop_reason": "call_limit"
+  }
+}

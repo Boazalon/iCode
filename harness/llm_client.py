@@ -6,11 +6,21 @@ import math
 from dotenv import load_dotenv
 
 from harness.diagnostics import redact_secrets as _redact_secrets
+from harness.diff_instructions import unified_diff_instructions
 
 load_dotenv()
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MAX_OUTPUT_TOKENS = 3000
+TOOLS_MAX_OUTPUT_TOKENS = 6000
+
+
+class OpenRouterAPIError(RuntimeError):
+    """The service returned an API/HTTP error."""
+
+
+class OpenRouterProtocolError(RuntimeError):
+    """The response cannot be used as a complete protocol message."""
 
 
 @dataclass
@@ -22,6 +32,7 @@ class ModelMetrics:
     cost_usd: float | None = None
     response_model: str | None = None
     response_text: str | None = field(default=None, repr=False)
+    prompt_tokens: int | None = None
 
     def record(self, data: dict) -> None:
         choices = data.get("choices")
@@ -31,6 +42,9 @@ class ModelMetrics:
                 self.response_text = message["content"]
         usage = data.get("usage")
         if isinstance(usage, dict):
+            prompt_tokens = usage.get("prompt_tokens")
+            if type(prompt_tokens) is int and prompt_tokens >= 0:
+                self.prompt_tokens = prompt_tokens
             tokens = usage.get("completion_tokens")
             cost = usage.get("cost")
             if type(tokens) is int and tokens >= 0:
@@ -46,7 +60,8 @@ class ModelMetrics:
             self.response_model = model
 
 
-def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -> str:
+def _request_completion(payload: dict, metrics: ModelMetrics | None) -> dict:
+    """Send one bounded HTTP attempt and validate the common response envelope."""
     if metrics is not None:
         metrics.response_text = None
     api_key = os.getenv("OPENROUTER_API_KEY")
@@ -59,6 +74,60 @@ def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -
         "Content-Type": "application/json",
     }
 
+    if metrics is not None:
+        metrics.calls += 1
+        metrics.output_tokens = metrics.cost_usd = metrics.response_model = None
+        metrics.prompt_tokens = None
+        payload["usage"] = {"include": True}
+
+    response = requests.post(
+        API_URL,
+        headers=headers,
+        json=payload,
+        timeout=30,
+    )
+
+    try:
+        data = response.json()
+    except ValueError as error:
+        error_type = OpenRouterProtocolError if response.ok else OpenRouterAPIError
+        raise error_type(
+            f"OpenRouter returned invalid JSON (HTTP {response.status_code})"
+        ) from error
+
+    if not isinstance(data, dict):
+        error_type = OpenRouterProtocolError if response.ok else OpenRouterAPIError
+        raise error_type("OpenRouter response must be a JSON object")
+
+    if metrics is not None:
+        metrics.record(data)
+
+    if not response.ok or "error" in data:
+        error_data = data.get("error")
+        error_message = "Unknown API error"
+        if isinstance(error_data, dict):
+            message = error_data.get("message")
+            if isinstance(message, str) and message.strip():
+                error_message = message
+
+        raise OpenRouterAPIError(
+            f"OpenRouter error {response.status_code}: {error_message}"
+        )
+
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not choices:
+        raise OpenRouterProtocolError("OpenRouter response must contain a non-empty choices list")
+
+    choice = choices[0]
+    if not isinstance(choice, dict):
+        raise OpenRouterProtocolError("OpenRouter response choice must be an object")
+
+    if choice.get("finish_reason") == "length":
+        raise OpenRouterProtocolError("OpenRouter response was truncated (finish_reason=length)")
+    return choice
+
+
+def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -> str:
     payload = {
         "model": model,
         "messages": [
@@ -74,66 +143,73 @@ def ask_model(model: str, prompt: str, *, metrics: ModelMetrics | None = None) -
         "max_tokens": MAX_OUTPUT_TOKENS,
     }
 
-    if metrics is not None:
-        metrics.calls += 1
-        metrics.output_tokens = metrics.cost_usd = metrics.response_model = None
-        payload["usage"] = {"include": True}
-
-    response = requests.post(
-        API_URL,
-        headers=headers,
-        json=payload,
-        timeout=30,
-    )
-
-    try:
-        data = response.json()
-    except ValueError as error:
-        raise RuntimeError(
-            f"OpenRouter returned invalid JSON (HTTP {response.status_code})"
-        ) from error
-
-    if not isinstance(data, dict):
-        raise RuntimeError("OpenRouter response must be a JSON object")
-
-    if metrics is not None:
-        metrics.record(data)
-
-    if not response.ok or "error" in data:
-        error_data = data.get("error")
-        error_message = "Unknown API error"
-        if isinstance(error_data, dict):
-            message = error_data.get("message")
-            if isinstance(message, str) and message.strip():
-                error_message = message
-
-        raise RuntimeError(
-            f"OpenRouter error {response.status_code}: {error_message}"
-        )
-
-    choices = data.get("choices")
-    if not isinstance(choices, list) or not choices:
-        raise RuntimeError("OpenRouter response must contain a non-empty choices list")
-
-    choice = choices[0]
-    if not isinstance(choice, dict):
-        raise RuntimeError("OpenRouter response choice must be an object")
-
-    finish_reason = choice.get("finish_reason")
-    if finish_reason == "length":
-        raise RuntimeError("OpenRouter response was truncated (finish_reason=length)")
-    if finish_reason != "stop":
-        raise RuntimeError("OpenRouter response must have finish_reason=stop")
+    choice = _request_completion(payload, metrics)
+    if choice.get("finish_reason") != "stop":
+        raise OpenRouterProtocolError("OpenRouter response must have finish_reason=stop")
 
     message = choice.get("message")
     if not isinstance(message, dict):
-        raise RuntimeError("OpenRouter response message must be an object")
+        raise OpenRouterProtocolError("OpenRouter response message must be an object")
 
     content = message.get("content")
     if not isinstance(content, str) or not content.strip():
-        raise RuntimeError("OpenRouter response content must be a non-empty string")
+        raise OpenRouterProtocolError("OpenRouter response content must be a non-empty string")
 
     return content
+
+
+def ask_model_with_tools(
+    model: str, messages: list[dict], tools: list[dict],
+    *, metrics: ModelMetrics | None = None,
+) -> dict:
+    """Return the complete assistant message; never execute tools or manage history.
+
+    Pass caller-owned messages (including tool results) and tool schemas unchanged.
+    Tool arguments remain raw strings, even if their JSON is invalid: argument
+    decoding and tool-specific validation belong to the future dispatcher.
+    Preserve additional assistant fields needed by providers on follow-up calls.
+    """
+    payload = {
+        "model": model,
+        "messages": messages,
+        "tools": tools,
+        "max_tokens": TOOLS_MAX_OUTPUT_TOKENS,
+    }
+    choice = _request_completion(payload, metrics)
+    message = choice.get("message")
+    if not isinstance(message, dict) or message.get("role") != "assistant":
+        raise OpenRouterProtocolError("OpenRouter response must contain an assistant message")
+    if "content" not in message or (
+        message["content"] is not None and not isinstance(message["content"], str)
+    ):
+        raise OpenRouterProtocolError("OpenRouter assistant content must be a string or null")
+
+    calls = message.get("tool_calls")
+    if calls is not None and not isinstance(calls, list):
+        raise OpenRouterProtocolError("OpenRouter tool_calls must be a list or null")
+    seen_ids = set()
+    for call in calls or []:
+        if not isinstance(call, dict) or call.get("type") != "function":
+            raise OpenRouterProtocolError("OpenRouter tool call must be a function object")
+        call_id = call.get("id")
+        if not isinstance(call_id, str) or not call_id.strip() or call_id in seen_ids:
+            raise OpenRouterProtocolError("OpenRouter tool call IDs must be non-empty and unique")
+        seen_ids.add(call_id)
+        function = call.get("function")
+        if not isinstance(function, dict):
+            raise OpenRouterProtocolError("OpenRouter tool call function must be an object")
+        name = function.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise OpenRouterProtocolError("OpenRouter tool call name must be a non-empty string")
+        if not isinstance(function.get("arguments"), str):
+            raise OpenRouterProtocolError("OpenRouter tool call arguments must be a raw string")
+
+    expected_reason = "tool_calls" if calls else "stop"
+    if choice.get("finish_reason") != expected_reason:
+        raise OpenRouterProtocolError(f"OpenRouter response must have finish_reason={expected_reason}")
+    if not calls and (message["content"] is None or not message["content"].strip()):
+        raise OpenRouterProtocolError("OpenRouter final content must be a non-empty string")
+    return message
 
 
 def generate_unified_diff(
@@ -143,38 +219,8 @@ def generate_unified_diff(
     source_newline = "yes" if current_code.endswith("\n") else "no"
     prompt = (
         "Update the existing factorial.py according to the developer request.\n"
-        "Return only a unified diff with surrounding context lines.\n"
-        "Use exactly these file headers:\n"
-        "--- a/factorial.py\n"
-        "+++ b/factorial.py\n"
-        "Do not include Markdown, explanations, or code fences.\n"
-        "Edit only this existing file; do not create, delete, rename, or change its mode.\n"
-        "Use hunk headers of the form @@ -old_start,old_count +new_start,new_count @@.\n"
-        "Count context and removed lines in old_count; count context and added lines in new_count.\n"
-        "Prefix every unchanged context line with one space, every removed line with '-', "
-        "and every added line with '+'. Preserve Python indentation after that prefix.\n"
-        "Include unchanged surrounding lines copied exactly from the source. "
-        "Do not use ellipses or omit lines within a hunk.\n"
-        "Terminate every diff line, including the final diff line, with LF.\n"
-        "If a hunk includes a source or result line without a terminating newline, "
-        "put the literal marker '\\ No newline at end of file' immediately after it. "
-        "Do not count this marker in either hunk line count.\n"
-        "Format example only: do not copy its path or contents into your answer. "
-        "Your answer must edit the actual factorial.py source below.\n"
-        "BEGIN EXAMPLE SOURCE\n"
-        "value = 1\nprint(value)\n"
-        "END EXAMPLE SOURCE\n"
-        "BEGIN EXAMPLE RESULT\n"
-        "value = 2\nprint(value)\n"
-        "END EXAMPLE RESULT\n"
-        "BEGIN EXAMPLE DIFF\n"
-        "--- a/example.py\n+++ b/example.py\n"
-        "@@ -1,2 +1,2 @@\n"
-        "-value = 1\n+value = 2\n print(value)\n"
-        "END EXAMPLE DIFF\n"
-        "The example has one removed line, one added line, and one context line: "
-        "old_count = 1 + 1 = 2; new_count = 1 + 1 = 2.\n\n"
-        "The BEGIN/END SOURCE and BEGIN/END REQUEST markers are delimiters, not file contents. "
+        + unified_diff_instructions("factorial.py")
+        + "The BEGIN/END SOURCE and BEGIN/END REQUEST markers are delimiters, not file contents. "
         "The extra separator LF immediately before END SOURCE or END REQUEST is not part of the data. "
         "Do not copy the markers into the diff or number the source lines.\n"
         f"Source ends with a newline: {source_newline}.\n\n"

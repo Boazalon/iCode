@@ -1,0 +1,8 @@
+Status: passed
+Checks passed: 21/21
+Route checks: 9
+Legacy comparisons: 12
+Docker executions: 33
+Protected files unchanged: True
+Network disabled; environment cleared; generated code executed only inside Docker.
+No model/tracing API calls; no source edits, commit or push.

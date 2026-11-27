@@ -1,0 +1,9 @@
+{
+  "target": "factorial.py",
+  "capture_status": "exact",
+  "response_file": "model-response.redacted.txt",
+  "original_bytes": 659,
+  "saved_bytes": 659,
+  "original_sha256": "36c8996ec1c3424ccb007e60b212d5981c8c4cd2ff29cae57c224bc4ae74922a",
+  "saved_sha256": "36c8996ec1c3424ccb007e60b212d5981c8c4cd2ff29cae57c224bc4ae74922a"
+}

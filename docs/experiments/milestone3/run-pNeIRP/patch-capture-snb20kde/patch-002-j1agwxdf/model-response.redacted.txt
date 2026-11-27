@@ -1,0 +1,70 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -6,19 +6,31 @@ def factorial(n):
+     return result
+ 
+ def main():
+-    # Parse arguments
++    # Parse command and arguments
+     argv = sys.argv[1:]  # skip script name
+-    verbose = False
+-    if '--verbose' in argv:
+-        verbose = True
+-        argv.remove('--verbose')
+-    if len(argv) != 1:
+-        sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+-    try:
+-        n = int(argv[0])
+-    except ValueError:
+-        sys.exit("Argument must be an integer")
+-    if n < 0:
+-        sys.exit("Argument must be non-negative")
++    if len(argv) < 1:
++        sys.exit("Usage: factorial.py <command> [args...] [--verbose]")
++    
++    command = argv[0]
++    argv = argv[1:]  # skip command
++    
++    verbose = False
++    if '--verbose' in argv:
++        verbose = True
++        argv.remove('--verbose')
++    
++    if command == 'route-count':
++        if len(argv) != 1:
++            sys.exit("Usage: factorial.py route-count <non-negative integer> [--verbose]")
++        n_str = argv[0]
++    elif len(argv) == 0:
++        # Backward compatibility: direct number argument
++        n_str = command
++    else:
++        sys.exit(f"Unknown command: {command}")
++    
++    try:
++        n = int(n_str)
++    except ValueError:
++        sys.exit("Argument must be an integer")
++    if n < 0:
++        sys.exit("Argument must be non-negative")
++    
++    result = factorial(n)
++    if command == 'route-count':
++        if verbose:
++            product = 1
++            for i in range(2, n + 1):
++                product *= i
++                print(f"{product // i} * {i} = {product}")
++            print(result)
++        else:
++            print(f"Possible routes: {result}")
++    else:
++        if verbose:
++            product = 1
++            for i in range(2, n + 1):
++                product *= i
++                print(f"{product // i} * {i} = {product}")
++            print(result)
++        else:
++            print(result)
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,1 @@
+feat(harness): add bounded native tool editing and Respan tracing

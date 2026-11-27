@@ -1,0 +1,13 @@
+{
+  "status": "promoted_verified_bytes",
+  "original_sha256": "e4ec8c53b9bea06a2f85105f7a85f6aa9fd184a44b4119755765d932b6810883",
+  "candidate_sha256": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+  "promoted_sha256": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+  "source": "../full/factorial.py",
+  "target": "demo_workspace/factorial.py",
+  "original_backup": "original-main.factorial.txt",
+  "candidate_backup": "verified-candidate.factorial.txt",
+  "permissions_preserved": true,
+  "limit_copy_unchanged": true,
+  "approval": "Explicit student instruction in closure request; no regeneration or hand editing."
+}

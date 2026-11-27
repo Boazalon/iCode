@@ -6,9 +6,59 @@ from harness.llm_client import ModelMetrics, generate_python_code, generate_unif
 from harness.patch_editor import FilePatch
 from harness.workspace import Workspace
 from harness.diagnostics import redact_secrets, save_model_response, save_edit_diagnostics
+from harness.tool_loop import run_tool_loop
 
 
 APP_NAME = "iCode"
+
+
+def _positive_int(value: str) -> int:
+    try:
+        limit = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("must be a positive integer") from None
+    if limit < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return limit
+
+
+def _show_tool_event(event: dict) -> None:
+    if event["event"] == "requested":
+        print(f"Tool requested: {event['tool']}")
+    else:
+        detail = f" ({event['code']})" if "code" in event else ""
+        print(f"Tool result: {event['tool']} -> {event['status']}{detail}")
+        if "stage" in event:
+            print(f"Patch failure stage: {event['stage']}")
+            print(f"Patch failure reason: {event['message']}")
+
+
+def _tools_mode(args, prompt: str) -> None:
+    print(f"Model call limit: {args.max_model_calls}")
+    try:
+        workspace = Workspace(args.workspace)
+    except (ValueError, OSError):
+        print("iCode failed: Workspace is unavailable.")
+        print("Model calls made: 0")
+        print("Stop reason: workspace_error")
+        print("Patch applied: no")
+        print("Patch cancelled: no")
+        return
+    result = run_tool_loop(args.model, prompt, workspace,
+                           max_model_calls=args.max_model_calls, on_tool_event=_show_tool_event)
+    print(f"Model calls made: {result.model_calls}")
+    print(f"Stop reason: {result.stop_reason}")
+    print(f"Patch applied: {'yes' if result.patch_applied else 'no'}")
+    print(f"Patch cancelled: {'yes' if result.patch_cancelled else 'no'}")
+    if result.stop_reason == "call_limit":
+        print("Call limit reached; final tool results were retained locally, not sent in another model call.")
+    if result.patch_applied:
+        print("Edit applied; program behavior has not been tested.")
+    if result.tracing is not None:
+        if result.tracing.status == "accepted":
+            print(f"Trace accepted by Respan: {result.tracing.trace_id} (dashboard verification pending)")
+        else:
+            print(f"Tracing warning: {result.tracing.code}; edit outcome is unchanged.")
 
 
 def main():
@@ -25,9 +75,16 @@ def main():
 
     parser.add_argument(
         "--mode",
-        choices=("whole-file", "diff"),
+        choices=("whole-file", "diff", "tools"),
         default="whole-file",
         help="Edit mode (default: whole-file)"
+    )
+
+    parser.add_argument(
+        "--max-model-calls",
+        type=_positive_int,
+        default=5,
+        help="Maximum HTTP attempts in tools mode, including failures (default: 5)"
     )
 
     parser.add_argument(
@@ -45,9 +102,17 @@ def main():
 
     args = parser.parse_args()
 
+    if args.mode == "tools" and args.diagnostics:
+        parser.error("--diagnostics is supported only in whole-file and diff modes")
+
     print(f"Welcome to {APP_NAME}!")
-    print(f"Selected model: {args.model or 'Not configured'}")
-    print(f"Workspace: {args.workspace}")
+    if args.mode == "tools":
+        # Escape terminal control characters and redact credentials in labels.
+        print(f"Selected model: {redact_secrets(args.model or 'Not configured')!r}")
+        print(f"Workspace: {redact_secrets(args.workspace)!r}")
+    else:
+        print(f"Selected model: {args.model or 'Not configured'}")
+        print(f"Workspace: {args.workspace}")
 
     if not args.model:
         parser.error("--model is required to contact OpenRouter")
@@ -56,6 +121,10 @@ def main():
 
     if not prompt:
         print("No request entered.")
+        return
+
+    if args.mode == "tools":
+        _tools_mode(args, prompt)
         return
 
     diagnostics_directory = None

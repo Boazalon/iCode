@@ -1,0 +1,29 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -8,12 +8,14 @@ def factorial(n):
+ 
+ def main():
+     # Parse arguments
+     argv = sys.argv[1:]  # skip script name
+     verbose = False
++    route_count = False
+     if '--verbose' in argv:
++        verbose = True
++        argv.remove('--verbose')
++    elif '-n' in argv:
+         verbose = True
+         argv.remove('--verbose')
+     if len(argv) != 1:
+         sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+@@ -24,5 +26,5 @@ def main():
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+-    else:
+-        print(factorial(n))
++    elif route_count:
++        print(f"Possible routes: {factorial(n)}")
++    else:
++        print(factorial(n))
+ 
+ if __name__ == "__main__":
+     main()

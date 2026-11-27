@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "scope": "Proposed changed/untracked Git paths in git-candidates.txt; no .env contents or process credentials read.",
+  "files_considered": 96,
+  "checks": [
+    "credential_like",
+    "private_key",
+    "credential_in_url",
+    "personal_path"
+  ],
+  "findings": [],
+  "synthetic_test_fixtures": [
+    {
+      "path": "tests/test_patch_failure_diagnostics.py",
+      "category": "personal_path",
+      "lines": [
+        101,
+        106,
+        137,
+        138,
+        144
+      ]
+    },
+    {
+      "path": "tests/test_patch_structure_diagnostics.py",
+      "category": "personal_path",
+      "lines": [
+        112,
+        116
+      ]
+    }
+  ],
+  "env_example_keys_empty": true,
+  "local_env_ignored": true,
+  "original_terminal_logs_ignored": true,
+  "original_terminal_logs_preserved": true,
+  "publication_copies_path_redacted": true,
+  "excluded_preexisting_unrelated_files": [
+    "demo_workspace/.gitkeep",
+    "docs/experiments/milestone1/factorial.incomplete.txt",
+    "harness/test_runner.py",
+    "tests/.gitkeep"
+  ],
+  "agents_md": "Existing local/ignored policy retained; not included in this proposed commit.",
+  "limitations": "Pattern-based scan and review; not a proof that arbitrary unknown secrets cannot exist. No history rewrite or external scanner/API was used."
+}

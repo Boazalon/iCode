@@ -1,8 +1,12 @@
 # iCode
 
 Educational Python coding harness for Assignment 2, Exercise 1. Current scope:
-Milestones 1–2. iCode calls OpenRouter directly and supports whole-file generation
-and approved single-file Unified Diff edits. Milestone 3 is not implemented.
+Milestones 1–3 have verified functionality. iCode calls OpenRouter directly and
+supports whole-file generation, approved single-file Unified Diff edits, a bounded
+tool loop and minimal Respan tracing. The native-tools live edit, isolated behavior
+checks, low-call-limit run and student-observed Respan trace are recorded in the
+[Milestone 3 closure](docs/experiments/milestone3/README.md). Commit/push remain
+pending explicit approval; later milestones are not implemented.
 
 ## Setup and use
 
@@ -20,6 +24,107 @@ The CLI command makes a real API call; use it only with an approved model/budget
 `whole-file` is the default mode and supports creating or replacing `factorial.py`.
 `diff` requires an existing `factorial.py`; a missing file stops before an API call.
 Keep experiments on separate copies to preserve the main demo.
+
+## Native tools mode (Milestone 3)
+
+With `OPENROUTER_MODEL` set to your chosen tool-capable model ID, run:
+
+```sh
+.venv/bin/python -B -m harness.cli --mode tools --model "$OPENROUTER_MODEL" --workspace demo_workspace --max-model-calls 3
+```
+
+This command contacts OpenRouter when a non-empty request is entered at `You >`.
+It is a usage example, not an offline test command. Enter a small change request
+for the existing `factorial.py`, such as including the negative input value in
+its error message. No file content is automatically placed in the initial prompt.
+The model must request `read_file` before `apply_diff`. Read results preserve
+source text exactly and include `ends_with_newline`; tools instructions explain
+the corresponding EOF marker. The workspace is chosen
+by the user; the model cannot override it or bypass patch approval.
+
+The CLI prints each tool request/result, while FilePatch retains Preview and
+explicit `y`/`yes` approval. Results distinguish success, cancellation and error.
+At completion, it prints the configured limit, actual HTTP attempt count, stop
+reason and whether any patch was applied or cancelled. Applied and cancelled
+can both be true when different attempts had different outcomes.
+
+`--max-model-calls` is a positive integer, defaults to 5 and affects only tools
+mode. Failed HTTP attempts count; failures before sending count zero. There are
+no automatic retries. Tools-mode output is limited to 6000 tokens per model
+request; whole-file and diff requests retain their 3000-token limit. The verified
+route-count experiment used a 4-call full-run ceiling and a 1-call limit run.
+The larger [RoutePlanner procedure](docs/experiments/milestone3/routeplanner-integration-plan.md)
+remains a plan, not a delivered feature.
+A last-call tool batch is processed and its results stay
+in local history without an extra request. A final answer on the last permitted
+call stops as `model_finished`, rather than `call_limit`. Other loop stop reasons
+include `api_error`, `protocol_error` and `user_interrupted`; invalid workspace
+setup is reported separately as `workspace_error` with zero calls.
+
+Tools mode shows controlled progress and summaries instead of raw conversation,
+file-read results, provider errors or final model prose. Patch Preview uses the
+existing credential redactor; it is still a code review display, so use only a
+non-sensitive demo workspace. An applied edit has not been behaviorally tested.
+Patch failures retain `patch_failed` and report their stage and a safe reason to
+both the model and terminal. Recognized Git diagnostics retain error categories
+and line numbers; paths, source context, arbitrary exception text and environment
+details are omitted. A bounded diagnostic can explain several missing headers
+and line prefixes at once. Tools alone may append one terminal LF to a recognized
+diff line, with a console notice; the same processed diff is checked, previewed
+and applied. No headers, prefixes, EOF markers or source content are repaired.
+The harness creates no permanent diff/error archive. The experiment-only wrapper
+captures original arguments separately; it does not send them to Respan.
+This mode does not run generated code or tests. It exports minimal Respan traces
+when a separate Respan key is configured, as described below.
+`--diagnostics` remains limited to `whole-file` and `diff`; combining it with
+`tools` is explicitly rejected. The older modes retain their prior behavior.
+
+## Respan tracing (tools mode only)
+
+Use a separate free Respan account as required by the assignment. Create its own
+API key and configure `RESPAN_API_KEY` in the process environment or your ignored
+local `.env`. `.env.example` contains empty settings only. Keep the OpenRouter
+key in `OPENROUTER_API_KEY`; never paste either key into requests, code, videos,
+traces or Git. No Respan gateway/provider-key configuration is used: model calls
+still go directly to OpenRouter with only the OpenRouter credential.
+
+Run the same tools-mode command above. Each valid loop run collects a workflow
+root, model-attempt spans and tool spans, then exports them in one HTTP request
+to `https://api.respan.ai/api/request-logs/bulk/`, authenticated only with the
+Respan key. Each span shares the run's trace ID; `metadata.model_span_id` links
+a tool to the model span that requested it, and `metadata.tool_call_id` records
+the original call ID when safe to export. All operations are children of the
+workflow root, so their real start/end times remain accurate. Durations include
+time waiting for patch approval.
+
+Only generated IDs, model/tool labels, round numbers, timestamps/durations,
+controlled outcomes, final limit/count/stop reason and reported prompt/completion
+token counts are exported. Missing token counts are omitted. Unsupported tool
+names are labeled `unknown_tool`. Unsafe labels/IDs are replaced with omission
+markers, and both configured keys are redacted recursively in exported values.
+Prompts, file contents, diffs, arguments, raw tool results, conversation history,
+paths, headers, environment dumps and exception text are excluded from the JSON
+payload. Authentication headers are used only for their respective destinations.
+Live model messages and patch bytes are not changed by export redaction.
+
+With no Respan key, the loop continues and prints `Tracing warning: missing_key`.
+Timeout, network/HTTP failure, invalid acknowledgement and partial rejection are
+also reported separately from editing. There are no export retries or repeated
+model/tool actions. Export uses a five-second requests timeout and disables
+redirects. At most 500 spans fit the documented single-batch API; an oversized
+trace is not uploaded and reports `too_many_spans`. A recording failure reports
+`recording_error`. Abrupt process termination can lose in-memory trace data.
+
+An accepted acknowledgement prints the trace ID with `dashboard verification
+pending`. It confirms ingestion acceptance, not successful dashboard rendering.
+The student confirmed the successful trace in the dashboard: three model calls
+and two tools in order, displayed status 200. See the closure evidence for the
+trace ID and attribution; this is distinct from the CLI acknowledgement alone. Respan may compute its own
+cost estimates from the supplied model/token information; iCode does not claim
+those are provider-reported charges. Legacy modes do not export traces.
+
+Official format references: [Create a span](https://www.respan.ai/docs/apis/spans/create-span),
+[Create spans in bulk](https://www.respan.ai/docs/apis/spans/create-spans-in-bulk).
 
 ## Milestone 2 edit flow
 
@@ -55,7 +160,13 @@ display/documentation redaction does not alter the patch used for application.
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-Current verification: 109 unit tests passed. Tests mock OpenRouter and Docker;
+Current verification: 255 harness tests and 14 experiment-wrapper tests passed.
+The approved demo additionally passed 21 Docker behavior checks/comparisons
+(33 executions) and four smoke checks of the exact promoted main copy.
+Tests mock OpenRouter, Respan and Docker;
 real Git is used only on temporary fixtures. Live generated-code checks run in
 disposable Docker containers with no network or secrets and bounded resources.
-Video recording and saving the approved final version in Git remain pending.
+The existing factorial commands remain available; `route-count N` prints the
+number of visiting orders using factorial(N). The full JSON RoutePlanner in
+ADR 008 remains planned. Video preparation and saving the approved version in
+Git still require their separate steps.

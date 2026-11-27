@@ -1,0 +1,34 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -13,9 +13,15 @@ def main():
+     if len(argv) != 1:
+         sys.exit("Usage: factorial.py <non-negative integer> [--verbose]")
+     try:
+-        n = int(argv[0])
++        arg = argv[0]
++        if arg == 'N':
++            n = 4  # Default for route-count command
++        else:
++            n = int(arg)
+     except ValueError:
+-        sys.exit("Argument must be an integer")
++        if arg == 'N':
++            pass  # N is valid for route-count
++        else:
++            sys.exit("Argument must be an integer")
+     if n < 0:
+         sys.exit("Argument must be non-negative")
+     if verbose:
+@@ -24,7 +30,11 @@ def main():
+             product *= i
+             print(f"{product // i} * {i} = {product}")
+         print(product)
+     else:
+-        print(factorial(n))
++        if arg == 'N':
++            print(f"Possible routes: {factorial(n)}")
++        else:
++            print(factorial(n))
+ 
+ if __name__ == "__main__":
+     main()

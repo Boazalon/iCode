@@ -1,0 +1,156 @@
+"""Content-free Respan logging, independent of model transport and tool execution."""
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import os
+import re
+from time import monotonic
+from uuid import uuid4
+
+import requests
+
+from harness.diagnostics import redact_secrets
+
+
+RESPAN_URL = "https://api.respan.ai/api/request-logs/bulk/"
+TRACE_TIMEOUT = 5
+MAX_SPANS = 500
+
+
+@dataclass(frozen=True)
+class TraceExportResult:
+    trace_id: str
+    status: str
+    code: str | None = None
+
+
+def _redact(value):
+    if isinstance(value, str):
+        return redact_secrets(value)
+    if isinstance(value, dict):
+        return {key: _redact(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_redact(item) for item in value]
+    return value
+
+
+def _label(value: str, fallback: str) -> str:
+    # Names/IDs cannot become a back door for exporting code or free-form prose.
+    if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./:-]{0,199}", value):
+        return redact_secrets(value)
+    return fallback
+
+
+class RunTrace:
+    """Collect allowlisted lifecycle fields; never receive prompts or arguments.
+
+    Model/tool spans are siblings under the run. model_span_id records causal
+    linkage without claiming a tool ran inside an already-finished HTTP span.
+    """
+
+    def __init__(self, model: str, max_model_calls: int):
+        self.trace_id = uuid4().hex
+        self.model = _label(model, "unknown_model")
+        self.limit = max_model_calls
+        self.logs: list[dict] = []
+        self._started: dict[str, float] = {}
+        self._models: dict[int, str] = {}
+        self._active_tools: dict[tuple[int, str], str] = {}
+        self._overflow = False
+        self.root_id = self._start("workflow", "icode.tools", None, {})
+
+    def _start(self, kind: str, name: str, parent: str | None, metadata: dict) -> str:
+        span_id = uuid4().hex
+        if len(self.logs) >= MAX_SPANS:
+            self._overflow = True
+            return span_id
+        now = datetime.now(timezone.utc).isoformat()
+        row = {"unique_id": span_id, "span_unique_id": span_id,
+               "trace_unique_id": self.trace_id, "span_name": name,
+               "span_workflow_name": "icode.tools", "log_type": kind,
+               "model": self.model, "start_time": now, "metadata": metadata}
+        if parent is not None:
+            row["span_parent_id"] = parent
+        self.logs.append(row)
+        self._started[span_id] = monotonic()
+        return span_id
+
+    def _end(self, span_id: str, outcome: str) -> dict | None:
+        if outcome not in ("success", "cancelled", "error", "api_error", "protocol_error",
+                           "model_finished", "call_limit", "user_interrupted"):
+            outcome = "error"
+        row = next((item for item in self.logs if item["span_unique_id"] == span_id), None)
+        if row is not None:
+            row["timestamp"] = datetime.now(timezone.utc).isoformat()
+            row["latency"] = max(0.0, monotonic() - self._started[span_id])
+            row["metadata"]["outcome"] = outcome
+            row["status_code"] = 500 if outcome in ("api_error", "protocol_error", "error") else 200
+        return row
+
+    def record(self, event: dict) -> None:
+        """Ignore unknown fields instead of copying event/request dictionaries."""
+        kind = event["event"]
+        round_number = event["round"]
+        if kind == "model_start":
+            self._models[round_number] = self._start(
+                "chat", "openrouter.chat", self.root_id, {"round": round_number})
+        elif kind == "model_end":
+            span_id = self._models[round_number]
+            if not event["attempted"]:
+                self.logs[:] = [row for row in self.logs if row["span_unique_id"] != span_id]
+                self._started.pop(span_id, None)
+                return
+            row = self._end(span_id, event["outcome"])
+            if row is not None:
+                for key in ("prompt_tokens", "completion_tokens"):
+                    value = event.get(key)
+                    if type(value) is int and value >= 0:
+                        row[key] = value
+        elif kind == "tool_start":
+            name = event["tool"] if event["tool"] in ("read_file", "apply_diff") else "unknown_tool"
+            call_id = _label(event["tool_call_id"], "omitted_id")
+            self._active_tools[(round_number, event["tool_call_id"])] = self._start(
+                "tool", name, self.root_id, {"round": round_number,
+                    "model_span_id": self._models[round_number], "tool_call_id": call_id})
+        elif kind == "tool_end":
+            self._end(self._active_tools[(round_number, event["tool_call_id"])], event["outcome"])
+
+    def finish(self, *, stop_reason: str, model_calls: int, recording_failed: bool = False) -> TraceExportResult:
+        """Export once; an export failure never changes model/tool behavior."""
+        # An interrupt can leave one operation open; close its timing explicitly.
+        for row in self.logs:
+            if row["span_unique_id"] != self.root_id and "timestamp" not in row:
+                self._end(row["span_unique_id"], "user_interrupted")
+        root = self._end(self.root_id, stop_reason)
+        root["metadata"].update(max_model_calls=self.limit, model_calls=model_calls)
+        if recording_failed:
+            return TraceExportResult(self.trace_id, "error", "recording_error")
+        if self._overflow:
+            return TraceExportResult(self.trace_id, "error", "too_many_spans")
+        key = os.getenv("RESPAN_API_KEY")
+        if not key:
+            return TraceExportResult(self.trace_id, "disabled", "missing_key")
+        try:
+            response = requests.post(RESPAN_URL, json={"logs": _redact(self.logs)},
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                                     timeout=TRACE_TIMEOUT, allow_redirects=False)
+            if not 200 <= response.status_code < 300:
+                return TraceExportResult(self.trace_id, "error", "http_error")
+            data = response.json()
+            if not isinstance(data, dict):
+                return TraceExportResult(self.trace_id, "error", "invalid_response")
+            success, errors, details = data.get("success_count"), data.get("error_count"), data.get("errors")
+            if (type(success) is not int or type(errors) is not int or success < 0 or errors < 0
+                    or success + errors != len(self.logs) or not isinstance(details, list)
+                    or len(details) != errors):
+                return TraceExportResult(self.trace_id, "error", "invalid_response")
+            if errors:
+                return TraceExportResult(self.trace_id, "error", "partial_failure")
+            return TraceExportResult(self.trace_id, "accepted")
+        except requests.Timeout:
+            return TraceExportResult(self.trace_id, "error", "timeout")
+        except ValueError:
+            # requests.JSONDecodeError is both ValueError and RequestException.
+            return TraceExportResult(self.trace_id, "error", "invalid_response")
+        except requests.RequestException:
+            return TraceExportResult(self.trace_id, "error", "network_error")
