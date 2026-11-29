@@ -9,10 +9,12 @@ import requests
 from harness.llm_client import (
     ModelMetrics, OpenRouterAPIError, OpenRouterProtocolError, ask_model_with_tools,
 )
-from harness.tools import TOOL_DEFINITIONS, WorkspaceTools
+from harness.tools import TOOL_DEFINITIONS, TOOL_NAMES, WorkspaceTools
 from harness.diff_instructions import unified_diff_instructions
 from harness.workspace import Workspace
 from harness.tracing import RunTrace, TraceExportResult
+from harness.test_integrity import TestBaseline, TestIntegrityError
+from harness.docker_test_runner import TEST_COMMAND, DEFAULT_TIMEOUT, workspace_matches
 
 
 SYSTEM_PROMPT = (
@@ -21,7 +23,15 @@ SYSTEM_PROMPT = (
     "Every patch requires "
     "user approval. After an applied patch, read again before another edit. "
     "Use tool results to guide your next action; do not claim a failed or cancelled "
-    "patch was applied. You cannot run tests; an edit does not verify behavior.\n\n"
+    "patch was applied. Use run_tests with an empty argument object to run the full "
+    "demo suite. It returns passed, failed or unverified, test details, stdout, stderr "
+    "and exit status. Tests are read-only. A failed test may guide a source-code "
+    "repair; infrastructure failures are not proof of a source defect. "
+    "After every applied diff the harness automatically runs the full suite and "
+    "includes its result in that apply_diff result; do not repeat run_tests merely "
+    "to obtain the same immediate feedback. If tests fail, read the updated source, "
+    "propose a source repair and use the next automatic result. Approved edits remain "
+    "on disk after failures. A final reply or an applied edit alone is not verification.\n\n"
     + unified_diff_instructions("path", tools=True)
 )
 
@@ -36,6 +46,9 @@ class ToolLoopResult:
     # Contains source/arguments in memory for the next turn, never a safe log.
     messages: list[dict] = field(repr=False)
     tracing: TraceExportResult | None = None
+    test_baseline_error: str | None = None
+    verification_status: str = "unverified"
+    verification_reason: str | None = "not_run"
 
 
 def _reject_constant(value: str):
@@ -45,9 +58,9 @@ def _reject_constant(value: str):
 def _execute_call(call: dict, tools: WorkspaceTools) -> dict:
     function = call["function"]
     name = function["name"]
-    if name not in ("read_file", "apply_diff"):
+    if name not in TOOL_NAMES:
         return {"status": "error", "code": "unknown_tool",
-                "message": "Only read_file and apply_diff are supported."}
+                "message": "Only read_file, apply_diff and run_tests are supported."}
     try:
         arguments = json.loads(function["arguments"], parse_constant=_reject_constant)
     except (ValueError, TypeError, RecursionError):
@@ -67,8 +80,8 @@ def run_tool_loop(
 
     Count actual HTTP attempts via client metrics, including failed attempts.
     Preflight failures count zero. The observer receives tool names/status/error
-    codes and sanitized patch failure stage/reason, never raw diagnostics,
-    arguments, source or conversation messages. Trace events remain metadata-only.
+    codes, sanitized patch failure reasons and redacted test feedback, never
+    arguments, source reads or conversation messages. Trace events remain metadata-only.
     Approved changes are retained if a later request fails or hits the limit.
     """
     if type(max_model_calls) is not int or max_model_calls < 1:
@@ -77,7 +90,11 @@ def run_tool_loop(
         raise ValueError("request must be a non-empty string")
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": request}]
-    tools = WorkspaceTools(workspace)
+    baseline = None
+    baseline_error = None
+    verification_status = "unverified"
+    verification_reason = "not_run"
+    tested_source_hash = None
     metrics = ModelMetrics()
     patch_applied = patch_cancelled = False
     trace = trace if trace is not None else RunTrace(model, max_model_calls)
@@ -92,16 +109,43 @@ def run_tool_loop(
             recording_failed = True
 
     def finish(reason: str) -> ToolLoopResult:
+        nonlocal baseline_error, verification_status, verification_reason
+        if baseline is not None:
+            try:
+                baseline.verify(workspace.root)
+            except TestIntegrityError:
+                baseline_error = "tests_changed"
+            if baseline_error is not None:
+                reason = "test_integrity_error"
+        if baseline_error is not None:
+            verification_status, verification_reason = "unverified", baseline_error
+        elif verification_status in ("passed", "failed") and not workspace_matches(workspace, tested_source_hash):
+            verification_status, verification_reason = "unverified", "workspace_changed_since_tests"
+        trace_event({"event": "verification", "round": metrics.calls,
+                     "verification_status": verification_status})
         try:
             exported = trace.finish(stop_reason=reason, model_calls=metrics.calls,
                                     recording_failed=recording_failed)
         except Exception:
             exported = TraceExportResult(trace.trace_id, "error", "recording_error")
         return ToolLoopResult(max_model_calls, metrics.calls, reason,
-                              patch_applied, patch_cancelled, messages, exported)
+                              patch_applied, patch_cancelled, messages, exported, baseline_error,
+                              verification_status, verification_reason)
 
     try:
+        try:
+            baseline = TestBaseline.capture(workspace)
+        except TestIntegrityError as error:
+            baseline_error = str(error)
+            return finish("test_baseline_error")
+        tools = WorkspaceTools(workspace, test_baseline=baseline)
         while metrics.calls < max_model_calls:
+            if baseline_error is not None:
+                return finish("test_integrity_error")
+            try:
+                baseline.verify(workspace.root)
+            except TestIntegrityError:
+                return finish("test_integrity_error")
             before_calls = metrics.calls
             round_number = before_calls + 1
             trace_event({"event": "model_start", "round": round_number})
@@ -133,14 +177,51 @@ def run_tool_loop(
                 return finish("model_finished")
             for call in calls:
                 name = call["function"]["name"]
-                safe_name = name if name in ("read_file", "apply_diff") else "unknown_tool"
+                safe_name = name if name in TOOL_NAMES else "unknown_tool"
                 trace_event({"event": "tool_start", "round": round_number,
                              "tool": safe_name, "tool_call_id": call["id"]})
                 if on_tool_event is not None:
-                    on_tool_event({"event": "requested", "tool": safe_name})
-                result = _execute_call(call, tools)
-                trace_event({"event": "tool_end", "round": round_number,
-                             "tool_call_id": call["id"], "outcome": result["status"]})
+                    requested = {"event": "requested", "tool": safe_name}
+                    if name == "run_tests":
+                        requested.update(test_command=TEST_COMMAND, test_timeout_seconds=DEFAULT_TIMEOUT)
+                    on_tool_event(requested)
+                try:
+                    if baseline_error is not None:
+                        raise TestIntegrityError("tests_changed")
+                    baseline.verify(workspace.root)
+                    result = _execute_call(call, tools)
+                except TestIntegrityError:
+                    baseline_error = "tests_changed"
+                    result = {"status": "error", "code": "tests_changed",
+                              "message": "Demo tests changed; this action was not executed."}
+                if name == "apply_diff" and result["status"] == "success":
+                    # Publication already happened. Record it before tests can fail
+                    # or be interrupted; never roll back an approved edit.
+                    patch_applied = True
+                    verification_status, verification_reason = "unverified", "tests_not_completed"
+                    tested_source_hash = None
+                    trace_event({"event": "test_start", "round": round_number,
+                                 "tool_call_id": call["id"], "test_trigger": "after_apply_diff"})
+                    if on_tool_event is not None:
+                        on_tool_event({"event": "tests_requested", "tool": "apply_diff",
+                                       "test_command": TEST_COMMAND, "test_timeout_seconds": DEFAULT_TIMEOUT})
+                    result["tests"] = tools.run_tests()["tests"]
+                if "tests" in result:
+                    tests = result["tests"]
+                    verification_status, verification_reason = tests["status"], tests["reason"]
+                    tested_source_hash = tests["source_hash"]
+                    if verification_status in ("passed", "failed") and not tested_source_hash:
+                        verification_status, verification_reason = "unverified", "missing_source_identity"
+                if result.get("code") == "tests_changed" or result.get("tests", {}).get("reason") == "tests_changed":
+                    baseline_error = "tests_changed"
+                ended = {"event": "tool_end", "round": round_number,
+                         "tool_call_id": call["id"], "outcome": result["status"]}
+                if "tests" in result:
+                    tests = result["tests"]
+                    ended.update(test_status=tests["status"], test_counts=tests["counts"],
+                                 test_exit_code=tests["exit_code"],
+                                 test_trigger="after_apply_diff" if name == "apply_diff" else "explicit")
+                trace_event(ended)
                 if call["function"]["name"] == "apply_diff":
                     patch_applied |= result["status"] == "success"
                     patch_cancelled |= result["status"] == "cancelled"
@@ -153,6 +234,8 @@ def run_tool_loop(
                     if result.get("code") in ("patch_failed", "source_changed"):
                         event["stage"] = result["stage"]
                         event["message"] = result["message"]
+                    if "tests" in result:
+                        event["tests"] = result["tests"]
                     on_tool_event(event)
         return finish("call_limit")
     except KeyboardInterrupt:

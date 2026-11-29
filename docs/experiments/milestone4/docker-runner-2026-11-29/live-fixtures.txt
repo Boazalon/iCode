@@ -1,0 +1,55 @@
+FILE multiple-sources/calculator.py
+from helper import multiply
+def double(n): return multiply(n, 2)
+
+FILE multiple-sources/helper.py
+def multiply(a, b): return a * b
+
+FILE multiple-sources/tests/__init__.py
+
+FILE multiple-sources/tests/test_case.py
+import unittest
+from calculator import double
+class TestCalculator(unittest.TestCase):
+    def test_three(self): self.assertEqual(double(3), 6)
+    def test_four(self): self.assertEqual(double(4), 8)
+
+FILE empty/tests/__init__.py
+
+FILE loading-error/tests/__init__.py
+
+FILE loading-error/tests/test_case.py
+raise ImportError('controlled loading failure')
+
+FILE timeout/tests/__init__.py
+
+FILE timeout/tests/test_case.py
+import time, unittest
+class TestSlow(unittest.TestCase):
+    def test_slow(self): time.sleep(30)
+
+FILE output-limit/tests/__init__.py
+
+FILE output-limit/tests/test_case.py
+import unittest
+class TestOutput(unittest.TestCase):
+    def test_output(self): print('x' * 1000000, flush=True)
+
+FILE invalid-report/tests/__init__.py
+
+FILE invalid-report/tests/test_case.py
+import os, unittest
+from pathlib import Path
+class TestInvalid(unittest.TestCase):
+    def test_invalid(self):
+        Path('/tmp/report.json').write_text('not JSON')
+        os._exit(0)
+
+FILE missing-report/tests/__init__.py
+
+FILE missing-report/tests/test_case.py
+import os, unittest
+class TestMissing(unittest.TestCase):
+    def test_missing(self):
+        os.unlink('/tmp/report.json')
+        os._exit(0)

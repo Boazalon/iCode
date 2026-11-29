@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "logs": [
+    {
+      "original_local_ignored": "logs/qwen-terminal-0qVM6g",
+      "published": "qwen-terminal-0qVM6g",
+      "original_sha256": "4d6fa31eba9c8118ba837ff626b99acedc6fccdbe0c9897a62a505a08f85375a",
+      "published_sha256": "04396fb90ddd5a116783e6bdc09d686d8e6de95ec4aba04da84bdcd3c9608994",
+      "redaction": "Replace the absolute repository root with <REPO_ROOT>; all other bytes, including terminal CRLF/backspace, preserved."
+    },
+    {
+      "original_local_ignored": "logs/qwen-terminal-4BeWD0",
+      "published": "qwen-terminal-4BeWD0",
+      "original_sha256": "6158d352b6aed07394aa1f6bdc95665321e09e8632ea1ccec132efc230e8ca87",
+      "published_sha256": "ac9b31e17e11a0c6d4f67d512b0c18af16f29d083dfc9a7fd1d6c2894a10bfa9",
+      "redaction": "Replace the absolute repository root with <REPO_ROOT>; all other bytes, including terminal CRLF/backspace, preserved."
+    },
+    {
+      "original_local_ignored": "logs/deepseek-terminal-1djXst",
+      "published": "deepseek-terminal-1djXst",
+      "original_sha256": "4f1b90d77323becd1b9a60e7883f5cc9c74ec2acf96ba7260fff7843c9b5854b",
+      "published_sha256": "45c9b92c9341702a89f052f020593a614eccbe3089d118b47d969e5260cb51c0",
+      "redaction": "Replace the absolute repository root with <REPO_ROOT>; all other bytes, including terminal CRLF/backspace, preserved."
+    }
+  ]
+}

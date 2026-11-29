@@ -8,14 +8,16 @@ from collections.abc import Callable
 
 from harness.workspace import Workspace
 from harness.diagnostics import redact_secrets
+from harness.test_integrity import TestWriteProtectedError, is_test_path
 
 
 class FilePatch:
     """Capture a source version, then preview and apply an approved single-file diff."""
 
-    def __init__(self, workspace: Workspace, filename: str):
+    def __init__(self, workspace: Workspace, filename: str, *, protect_tests: bool = False):
         self.workspace = workspace
         self.filename = filename
+        self.protect_tests = protect_tests
         self.stage = "source_capture"
         self.git_stderr: str | None = None
         target = self._target()
@@ -48,6 +50,11 @@ class FilePatch:
         if target.read_bytes() != self.original_content:
             raise ValueError("File changed since it was read; patch was not applied")
         return target
+
+    def _check_test_write(self) -> None:
+        if self.protect_tests and is_test_path(self.filename):
+            self.stage = "write_protection"
+            raise TestWriteProtectedError("Demo tests are read-only in tools mode.")
 
     def _validate_headers(self, diff: str) -> None:
         if any(not character.isprintable() and character not in "\n\t" for character in diff):
@@ -96,6 +103,7 @@ class FilePatch:
     def apply(self, diff: str, *, confirm: Callable[[str], str] | None = None) -> bool:
         """Show the diff, validate a temporary copy, and ask before replacing the source."""
         self.git_stderr = None
+        self._check_test_write()
         self.stage = "headers"
         self._validate_headers(diff)
         self.stage = "source_check"
@@ -135,6 +143,7 @@ class FilePatch:
             os.chmod(candidate, self._mode)
             self.stage = "source_recheck"
             target = self._check_current()
+            self._check_test_write()
             self.stage = "replace"
             try:
                 os.replace(candidate, target)

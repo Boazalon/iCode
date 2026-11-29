@@ -1,0 +1,18 @@
+Image: docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+Image ID: sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+Command: python -I -B /collector/test_runner.py --start-directory /demo/tests --top-level-directory /demo --report /tmp/report.json
+Execution timeout: 5 seconds
+CLI subprocess timeout: 2 seconds (unchanged demo tests)
+Isolation: network none, user 65534:65534, read-only root/source/tests/collector, cap-drop ALL, no-new-privileges, memory 128m/no extra swap, CPU 0.5, pids 16, clean env.
+Report storage: anonymous disposable Docker volume at /tmp; no writable host mount; volume removed with container.
+Collector SHA256: 1ab12fe6ff8bd42e83d46463ed7f431a95a82db779a7b100d2888d9d08447858
+Original demo SHA256: 5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb
+baseline tests SHA256 __init__.py: 47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948
+baseline tests SHA256 test_factorial.py: 7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0
+baseline: counts={'passed': 30}, complete=true, suite_issues=0, exit_code=0; isolation and snapshot integrity verified
+baseline: container and anonymous volume removed
+off-by-one tests SHA256 __init__.py: 47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948
+off-by-one tests SHA256 test_factorial.py: 7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0
+off-by-one: counts={'failed': 10, 'passed': 20}, complete=true, suite_issues=0, exit_code=1; isolation and snapshot integrity verified
+off-by-one: container and anonymous volume removed
+Original demo and its identical tests remained unchanged. Only the temporary mutant factorial loop was edited.

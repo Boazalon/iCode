@@ -1,11 +1,14 @@
 """Local, workspace-bound tools; no model calls or conversation management."""
 
 from pathlib import Path
+from dataclasses import asdict
 import re
 
 from harness.patch_editor import FilePatch
 from harness.workspace import Workspace
-from harness.diagnostics import patch_failure_reason
+from harness.diagnostics import patch_failure_reason, redact_secrets
+from harness.test_integrity import TestBaseline, TestWriteProtectedError
+from harness.docker_test_runner import DockerTestResult, run_demo_tests
 
 
 TOOL_DEFINITIONS = [
@@ -27,7 +30,25 @@ TOOL_DEFINITIONS = [
             }},
             "required": ["path", "diff"], "additionalProperties": False},
     }},
+    {"type": "function", "function": {
+        "name": "run_tests",
+        "description": "Run the fixed full demo unittest suite in isolated Docker and return its report, output and exit status.",
+        "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    }},
 ]
+
+TOOL_NAMES = ("read_file", "apply_diff", "run_tests")
+
+
+def _redact_test_feedback(value):
+    """Sanitize diagnostic results only, never source reads or patch bytes."""
+    if isinstance(value, str):
+        return redact_secrets(value)
+    if isinstance(value, dict):
+        return {key: _redact_test_feedback(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [_redact_test_feedback(item) for item in value]
+    return value
 
 
 def _error(code: str, message: str, **details) -> dict:
@@ -57,8 +78,9 @@ class WorkspaceTools:
     argument or public method option can supply an automatic approval callback.
     """
 
-    def __init__(self, workspace: Workspace):
+    def __init__(self, workspace: Workspace, *, test_baseline: TestBaseline | None = None):
         self.workspace = workspace
+        self.test_baseline = test_baseline
         self._snapshots: dict[str, FilePatch] = {}
 
     @staticmethod
@@ -79,7 +101,7 @@ class WorkspaceTools:
         # A failed re-read must not leave a previously captured version active.
         self._snapshots.pop(path, None)
         try:
-            editor = FilePatch(self.workspace, path)
+            editor = FilePatch(self.workspace, path, protect_tests=True)
             content = editor.original_content.decode("utf-8")
         except UnicodeError:
             return _error("read_failed", "File must contain UTF-8 text.")
@@ -105,6 +127,9 @@ class WorkspaceTools:
         diff = normalized
         try:
             applied = editor.apply(diff)
+        except TestWriteProtectedError:
+            return _error("tests_protected", "Demo tests are read-only in tools mode.",
+                          stage=editor.stage)
         except (ValueError, RuntimeError, OSError, EOFError) as error:
             if isinstance(error, ValueError) and str(error) == "File changed since it was read; patch was not applied":
                 return _error("source_changed", "File changed since it was read; read it again before editing.",
@@ -116,13 +141,31 @@ class WorkspaceTools:
         del self._snapshots[path]
         return {"status": "success", "path": path}
 
+    def run_tests(self) -> dict:
+        if self.test_baseline is None:
+            tests = DockerTestResult(reason="test_baseline_unavailable")
+        else:
+            try:
+                tests = run_demo_tests(self.workspace, test_baseline=self.test_baseline, announce=False)
+            except (OSError, RuntimeError, ValueError):
+                tests = DockerTestResult(reason="runner_error")
+        result = {"status": "error" if tests.status == "unverified" else "success",
+                  "tests": _redact_test_feedback(asdict(tests))}
+        if result["status"] == "error":
+            result["code"] = tests.reason or "tests_unverified"
+        return result
+
     def execute(self, name: str, arguments: dict) -> dict:
-        """Validate a decoded argument object and dispatch only these two tools.
+        """Validate a decoded argument object and dispatch only known tools.
 
         JSON decoding, tool_call_id correlation and history belong to the caller.
         """
-        if name not in ("read_file", "apply_diff"):
-            return _error("unknown_tool", "Only read_file and apply_diff are supported.")
+        if name not in TOOL_NAMES:
+            return _error("unknown_tool", "Only read_file, apply_diff and run_tests are supported.")
+        if name == "run_tests":
+            if not isinstance(arguments, dict) or arguments:
+                return _error("invalid_arguments", "run_tests requires an empty argument object.")
+            return self.run_tests()
         fields = {"path"} if name == "read_file" else {"path", "diff"}
         if (not isinstance(arguments, dict) or arguments.keys() != fields
                 or any(not isinstance(value, str) for value in arguments.values())):

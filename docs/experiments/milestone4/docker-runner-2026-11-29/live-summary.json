@@ -1,0 +1,92 @@
+[
+  {
+    "case": "baseline",
+    "status": "passed",
+    "reason": null,
+    "counts": {
+      "passed": 30
+    },
+    "exit_code": 0,
+    "cleanup_ok": true,
+    "duration_seconds": 3.241203374986071
+  },
+  {
+    "case": "off-by-one",
+    "status": "failed",
+    "reason": null,
+    "counts": {
+      "failed": 10,
+      "passed": 20
+    },
+    "exit_code": 1,
+    "cleanup_ok": true,
+    "duration_seconds": 1.1800433329772204
+  },
+  {
+    "case": "multiple-sources",
+    "status": "passed",
+    "reason": null,
+    "counts": {
+      "passed": 2
+    },
+    "exit_code": 0,
+    "cleanup_ok": true,
+    "duration_seconds": 0.6709154580021277
+  },
+  {
+    "case": "empty",
+    "status": "unverified",
+    "reason": "no_tests",
+    "counts": {},
+    "exit_code": 2,
+    "cleanup_ok": true,
+    "duration_seconds": 0.6268989590462297
+  },
+  {
+    "case": "loading-error",
+    "status": "unverified",
+    "reason": "load_error",
+    "counts": {
+      "error": 1
+    },
+    "exit_code": 2,
+    "cleanup_ok": true,
+    "duration_seconds": 0.6414333750144579
+  },
+  {
+    "case": "timeout",
+    "status": "unverified",
+    "reason": "timeout",
+    "counts": {},
+    "exit_code": null,
+    "cleanup_ok": true,
+    "duration_seconds": 0.7511914999922737
+  },
+  {
+    "case": "output-limit",
+    "status": "unverified",
+    "reason": "output_limit",
+    "counts": {},
+    "exit_code": null,
+    "cleanup_ok": true,
+    "duration_seconds": 0.5711920839967206
+  },
+  {
+    "case": "invalid-report",
+    "status": "unverified",
+    "reason": "invalid_report",
+    "counts": {},
+    "exit_code": 0,
+    "cleanup_ok": true,
+    "duration_seconds": 0.6241749579785392
+  },
+  {
+    "case": "missing-report",
+    "status": "unverified",
+    "reason": "missing_report",
+    "counts": {},
+    "exit_code": 0,
+    "cleanup_ok": true,
+    "duration_seconds": 0.6319392920122482
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "role": "tool",
+  "tool_call_id": "test_1",
+  "content": "{\"status\": \"success\", \"tests\": {\"status\": \"failed\", \"reason\": null, \"command\": [\"python\", \"-I\", \"-B\", \"/collector/test_runner.py\", \"--start-directory\", \"/demo/tests\", \"--top-level-directory\", \"/demo\", \"--report\", \"/tmp/report.json\"], \"timeout_seconds\": 5, \"stdout\": \"private stdout sentinel [REDACTED]\", \"stderr\": \"private stderr sentinel [REDACTED]\", \"exit_code\": 1, \"report\": {\"schema_version\": 1, \"complete\": true, \"subtests\": [], \"suite_issues\": [], \"tests\": [{\"id\": \"tests.test_visible.Example.test_value\", \"outcome\": \"failed\", \"issues\": [{\"kind\": \"failure\", \"exception_type\": \"AssertionError\", \"message\": \"wrong result [REDACTED] [REDACTED]\", \"traceback\": \"private traceback sentinel /private/example\"}]}]}, \"counts\": {\"passed\": 0, \"failed\": 1}, \"output_truncated\": false, \"cleanup_ok\": true, \"execution_reason\": null, \"source_hash\": null, \"tests_hash\": null, \"duration_seconds\": 0}}"
+}

@@ -1,0 +1,12 @@
+Step 3 isolated Docker runner verification; 2026-11-29 Asia/Jerusalem.
+API: run_demo_tests(Workspace(path), timeout_seconds=5, output_limit=65536)
+All nine live cases used the actual permanent runner; no mocked Docker calls.
+Baseline: original demo. Mutant: replace only the first factorial range(2, n + 1) with range(2, n).
+Execution controls: local pinned image, pull never, network none, user 65534:65534, read-only inputs/root, no writable host mount, bounded resources, clean env.
+No matching containers or report volumes remained after verification.
+60ccadc44de32635db4c360542175b49d8dc98277720a0a53018362ab8499660  harness/docker_test_runner.py
+8f2cdbb29d86ef756a98c7d4448be9734ed34145cda39532d2748de0aa7f9d1f  tests/test_docker_test_runner.py
+1ab12fe6ff8bd42e83d46463ed7f431a95a82db779a7b100d2888d9d08447858  harness/test_runner.py
+5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb  demo_workspace/factorial.py
+47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948  demo_workspace/tests/__init__.py
+7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0  demo_workspace/tests/test_factorial.py

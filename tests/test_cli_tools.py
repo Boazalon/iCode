@@ -12,6 +12,7 @@ with patch("dotenv.load_dotenv"):
     from harness.cli import main
 
 from test_tool_loop import BEFORE, AFTER, assistant, call, patch_call
+from runner_fixtures import passed_test_run
 
 
 class TestCLITools(unittest.TestCase):
@@ -21,8 +22,12 @@ class TestCLITools(unittest.TestCase):
         self.root = Path(temporary.name).resolve()
         self.demo = self.root / "demo"
         self.demo.mkdir()
+        (self.demo / "tests").mkdir()
         self.target = self.demo / "factorial.py"
         self.target.write_bytes(BEFORE)
+        runner = patch("harness.tools.run_demo_tests", side_effect=passed_test_run)
+        runner.start()
+        self.addCleanup(runner.stop)
         env = patch.dict("os.environ", {"OPENROUTER_API_KEY": "test-key"}, clear=True)
         env.start()
         self.addCleanup(env.stop)
@@ -73,9 +78,9 @@ class TestCLITools(unittest.TestCase):
         self.assertEqual(self.target.read_bytes(), AFTER)
         self.assertEqual(user_input.call_count, 2)
         for line in ("Welcome to iCode!", "Tool requested: read_file", "Tool result: read_file -> success",
-                     "Tool result: apply_diff -> success", "Model call limit: 5", "Model calls made: 3",
+                     "Tool result: apply_diff -> applied", "Model call limit: 5", "Model calls made: 3",
                      "Stop reason: model_finished", "Patch applied: yes", "Patch cancelled: no",
-                     "program behavior has not been tested"):
+                     "Verification: passed"):
             self.assertIn(line, output)
 
     def test_cancellation_is_visible_and_file_unchanged(self):

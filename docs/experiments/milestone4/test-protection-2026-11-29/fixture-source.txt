@@ -1,0 +1,7 @@
+from pathlib import Path
+import unittest
+class TestFixture(unittest.TestCase):
+    def test_binary_input(self):
+        self.assertEqual((Path(__file__).parent / 'input.bin').read_bytes(), bytes([0,255,1]))
+
+Binary fixture bytes: 00 ff 01

@@ -1,0 +1,10 @@
+{
+  "command": ".venv/bin/python -B -m unittest discover -s tests -v",
+  "network_guard": "requests.sessions.Session.send raises on real HTTP; dotenv.load_dotenv patched",
+  "tests_run": 371,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "duration_seconds": 4.414348584017716
+}

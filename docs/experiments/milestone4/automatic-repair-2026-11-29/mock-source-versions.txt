@@ -1,0 +1,3 @@
+Authored temporary fixture bytes observed by the fake runner:
+value = 2
+value = 3

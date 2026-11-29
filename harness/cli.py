@@ -23,14 +23,41 @@ def _positive_int(value: str) -> int:
 
 
 def _show_tool_event(event: dict) -> None:
-    if event["event"] == "requested":
-        print(f"Tool requested: {event['tool']}")
+    if event["event"] in ("requested", "tests_requested"):
+        if event["event"] == "tests_requested":
+            print("Automatic tests after applied diff")
+        else:
+            print(f"Tool requested: {event['tool']}")
+        if "test_command" in event:
+            print("Test command: " + " ".join(event["test_command"]))
+            print(f"Test suite timeout: {event['test_timeout_seconds']} seconds")
     else:
         detail = f" ({event['code']})" if "code" in event else ""
-        print(f"Tool result: {event['tool']} -> {event['status']}{detail}")
+        displayed = event["status"]
+        if displayed == "success":
+            displayed = {"apply_diff": "applied", "run_tests": "completed"}.get(event["tool"], displayed)
+        print(f"Tool result: {event['tool']} -> {displayed}{detail}")
         if "stage" in event:
             print(f"Patch failure stage: {event['stage']}")
             print(f"Patch failure reason: {event['message']}")
+        if "tests" in event:
+            tests = event["tests"]
+            print(f"Test result: {tests['status']}" + (f" ({tests['reason']})" if tests["reason"] else ""))
+            if tests["report"] is None:
+                print("Tests passed: unavailable; failed: unavailable")
+            else:
+                counts = tests["counts"]
+                failed = sum(counts.get(key, 0) for key in ("failed", "error", "unexpected_success"))
+                print(f"Tests passed: {counts.get('passed', 0)}; failed: {failed}; skipped: {counts.get('skipped', 0)}")
+                report = tests["report"]
+                for row in report["tests"] + report["subtests"]:
+                    if row["outcome"] in ("failed", "error", "unexpected_success"):
+                        print(f"Failing test: {row['id']!r} ({row['outcome']})")
+                        for issue in row["issues"]:
+                            print(f"Test error: {issue.get('message', issue['kind'])!r}")
+                for issue in report["suite_issues"]:
+                    print(f"Test suite issue: {issue.get('message', issue.get('reason', issue['kind']))!r}")
+            print(f"Test exit code: {tests['exit_code'] if tests['exit_code'] is not None else 'unavailable'}")
 
 
 def _tools_mode(args, prompt: str) -> None:
@@ -43,6 +70,7 @@ def _tools_mode(args, prompt: str) -> None:
         print("Stop reason: workspace_error")
         print("Patch applied: no")
         print("Patch cancelled: no")
+        print("Verification: unverified (workspace_error)")
         return
     result = run_tool_loop(args.model, prompt, workspace,
                            max_model_calls=args.max_model_calls, on_tool_event=_show_tool_event)
@@ -50,10 +78,12 @@ def _tools_mode(args, prompt: str) -> None:
     print(f"Stop reason: {result.stop_reason}")
     print(f"Patch applied: {'yes' if result.patch_applied else 'no'}")
     print(f"Patch cancelled: {'yes' if result.patch_cancelled else 'no'}")
+    print(f"Verification: {result.verification_status}" +
+          (f" ({result.verification_reason})" if result.verification_reason else ""))
+    if result.test_baseline_error:
+        print(f"Test integrity: unverified ({result.test_baseline_error})")
     if result.stop_reason == "call_limit":
         print("Call limit reached; final tool results were retained locally, not sent in another model call.")
-    if result.patch_applied:
-        print("Edit applied; program behavior has not been tested.")
     if result.tracing is not None:
         if result.tracing.status == "accepted":
             print(f"Trace accepted by Respan: {result.tracing.trace_id} (dashboard verification pending)")

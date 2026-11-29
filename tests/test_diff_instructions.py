@@ -2,6 +2,7 @@
 
 import copy
 import hashlib
+from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -32,6 +33,7 @@ class TestSharedDiffInstructions(unittest.TestCase):
         generate_unified_diff("test/model", "Change actual", source)
         diff_request = copy.deepcopy(self.post.call_args.kwargs["json"])
         with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "tests").mkdir()
             # No demo file exists: tools mode must obtain source through a tool.
             run = run_tool_loop("test/model", "Change actual", Workspace(directory), max_model_calls=4)
         self.assertEqual(run.stop_reason, "model_finished")

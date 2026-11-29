@@ -1,0 +1,15 @@
+Step 5 explicit native run_tests integration; mocked verification only.
+Full suite: .venv/bin/python -B -m unittest discover -s tests -v
+351 harness tests passed: 331 previous plus 20 native-tool integration tests.
+One separate mocked CLI failure demonstration passed and supplied the example artifacts.
+Model and Respan requests are mocked; the runner is mocked; a guard rejects accidental Docker calls.
+No actual API or Docker calls, demo/test edits, automatic post-apply tests, commit or push.
+96 protected files retained their hashes, including demo/tests and M1/M2 evidence.
+CLI main and _positive_int ASTs equal the committed versions; tools display helpers intentionally changed.
+835c3620386ef606c3450036154f1776d3b0e3568c257de426f00f72de2780c3  harness/tools.py
+3dcfa353594ca5ae29d7a2594efc9145a09a8251fb4a37622213a7a502274798  harness/tool_loop.py
+3ec2ab12c37db0db880e12bb5b1ba5aaf2ba14423b38b707eec043afc49727f0  harness/cli.py
+462573710fabc7b2584414b12f45bfd6d05da513b26ce71cb9658a4d15fd0d32  harness/tracing.py
+09798afca44fe37f23404d9740a1571224e6c1e3768a937f9d420910a2b92f8c  harness/docker_test_runner.py
+0730055b38f55a6996afa4c4db9f794d3189d221dbb6c2f36ad0eeecdd9ac552  tests/test_run_tests_tool.py
+The mock console copy replaces its temporary host workspace path with <temporary-demo-workspace>.

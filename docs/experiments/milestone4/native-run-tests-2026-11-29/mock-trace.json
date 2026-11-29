@@ -1,0 +1,82 @@
+{
+  "logs": [
+    {
+      "unique_id": "a0316de65dd5446998b7fd5f3936de2b",
+      "span_unique_id": "a0316de65dd5446998b7fd5f3936de2b",
+      "trace_unique_id": "c4d649a0576443eabb7c2c08593c9484",
+      "span_name": "icode.tools",
+      "span_workflow_name": "icode.tools",
+      "log_type": "workflow",
+      "model": "test/model",
+      "start_time": "2026-11-29T12:41:34.969199+00:00",
+      "metadata": {
+        "outcome": "model_finished",
+        "max_model_calls": 5,
+        "model_calls": 2
+      },
+      "timestamp": "2026-11-29T12:41:34.970528+00:00",
+      "latency": 0.0011120840208604932,
+      "status_code": 200
+    },
+    {
+      "unique_id": "f6ff6190dc0c498599d3a2d00c0faf09",
+      "span_unique_id": "f6ff6190dc0c498599d3a2d00c0faf09",
+      "trace_unique_id": "c4d649a0576443eabb7c2c08593c9484",
+      "span_name": "openrouter.chat",
+      "span_workflow_name": "icode.tools",
+      "log_type": "chat",
+      "model": "test/model",
+      "start_time": "2026-11-29T12:41:34.969727+00:00",
+      "metadata": {
+        "round": 1,
+        "outcome": "success"
+      },
+      "span_parent_id": "a0316de65dd5446998b7fd5f3936de2b",
+      "timestamp": "2026-11-29T12:41:34.969834+00:00",
+      "latency": 0.00010624999413266778,
+      "status_code": 200
+    },
+    {
+      "unique_id": "f5fb8920798444498f72cdc20f2f9a69",
+      "span_unique_id": "f5fb8920798444498f72cdc20f2f9a69",
+      "trace_unique_id": "c4d649a0576443eabb7c2c08593c9484",
+      "span_name": "run_tests",
+      "span_workflow_name": "icode.tools",
+      "log_type": "tool",
+      "model": "test/model",
+      "start_time": "2026-11-29T12:41:34.969848+00:00",
+      "metadata": {
+        "round": 1,
+        "model_span_id": "f6ff6190dc0c498599d3a2d00c0faf09",
+        "tool_call_id": "test_1",
+        "outcome": "success",
+        "test_status": "failed",
+        "tests_passed": 0,
+        "tests_failed": 1,
+        "test_exit_code": 1
+      },
+      "span_parent_id": "a0316de65dd5446998b7fd5f3936de2b",
+      "timestamp": "2026-11-29T12:41:34.970187+00:00",
+      "latency": 0.0003386249882169068,
+      "status_code": 200
+    },
+    {
+      "unique_id": "df8f122fc2044d57a61fbedc1a9a972e",
+      "span_unique_id": "df8f122fc2044d57a61fbedc1a9a972e",
+      "trace_unique_id": "c4d649a0576443eabb7c2c08593c9484",
+      "span_name": "openrouter.chat",
+      "span_workflow_name": "icode.tools",
+      "log_type": "chat",
+      "model": "test/model",
+      "start_time": "2026-11-29T12:41:34.970327+00:00",
+      "metadata": {
+        "round": 2,
+        "outcome": "success"
+      },
+      "span_parent_id": "a0316de65dd5446998b7fd5f3936de2b",
+      "timestamp": "2026-11-29T12:41:34.970414+00:00",
+      "latency": 8.583301678299904e-05,
+      "status_code": 200
+    }
+  ]
+}

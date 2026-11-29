@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "reason": null,
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "/collector/test_runner.py",
+    "--start-directory",
+    "/demo/tests",
+    "--top-level-directory",
+    "/demo",
+    "--report",
+    "/tmp/report.json"
+  ],
+  "timeout_seconds": 5,
+  "stdout": "",
+  "stderr": "test_binary_input (tests.test_fixture.TestFixture.test_binary_input) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+  "exit_code": 0,
+  "report": {
+    "schema_version": 1,
+    "complete": true,
+    "tests": [
+      {
+        "id": "tests.test_fixture.TestFixture.test_binary_input",
+        "outcome": "passed",
+        "issues": []
+      }
+    ],
+    "subtests": [],
+    "suite_issues": []
+  },
+  "counts": {
+    "passed": 1
+  },
+  "output_truncated": false,
+  "cleanup_ok": true,
+  "execution_reason": null,
+  "source_hash": "634fc3a898143b787eb6218957bb8f3fdbd3c87704c722560058c580777af883",
+  "tests_hash": "64199499eeae69edacf8675c971f7fcfa88505171060fe294dfc77ba95ac4e45",
+  "duration_seconds": 0.6597800420131534
+}

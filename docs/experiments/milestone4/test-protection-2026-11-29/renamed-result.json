@@ -1,0 +1,28 @@
+{
+  "status": "unverified",
+  "reason": "tests_changed",
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "/collector/test_runner.py",
+    "--start-directory",
+    "/demo/tests",
+    "--top-level-directory",
+    "/demo",
+    "--report",
+    "/tmp/report.json"
+  ],
+  "timeout_seconds": 5,
+  "stdout": "",
+  "stderr": "",
+  "exit_code": null,
+  "report": null,
+  "counts": {},
+  "output_truncated": false,
+  "cleanup_ok": true,
+  "execution_reason": null,
+  "source_hash": null,
+  "tests_hash": null,
+  "duration_seconds": 0.0005355830071493983
+}

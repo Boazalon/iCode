@@ -48,9 +48,9 @@ class TestWorkspaceTools(unittest.TestCase):
     def apply(self, diff=None):
         return self.tools.apply_diff("factorial.py", make_diff() if diff is None else diff)
 
-    def test_exactly_two_native_definitions_with_strict_schemas(self):
+    def test_three_native_definitions_with_strict_schemas(self):
         self.assertEqual([tool["function"]["name"] for tool in TOOL_DEFINITIONS],
-                         ["read_file", "apply_diff"])
+                         ["read_file", "apply_diff", "run_tests"])
         for tool in TOOL_DEFINITIONS:
             self.assertEqual(tool["type"], "function")
             schema = tool["function"]["parameters"]
@@ -73,7 +73,7 @@ class TestWorkspaceTools(unittest.TestCase):
         with patch("harness.tools.FilePatch", return_value=editor) as constructor:
             with patch.object(self.tools.workspace, "read_file", side_effect=AssertionError("second read")):
                 self.assertEqual(self.read()["content"], BEFORE.decode())
-        constructor.assert_called_once_with(self.tools.workspace, "factorial.py")
+        constructor.assert_called_once_with(self.tools.workspace, "factorial.py", protect_tests=True)
         editor.apply.return_value = True
         self.assertEqual(self.apply()["status"], "success")
         editor.apply.assert_called_once_with(make_diff())  # No approval callback override.
@@ -224,7 +224,7 @@ class TestWorkspaceTools(unittest.TestCase):
         self.approval.assert_not_called()
 
     def test_unknown_tools_do_not_dispatch(self):
-        for name in ("run_tests", "search", None, [], {}):
+        for name in ("delete_file", "search", None, [], {}):
             self.assertEqual(self.tools.execute(name, {})["code"], "unknown_tool")
         self.approval.assert_not_called()
 

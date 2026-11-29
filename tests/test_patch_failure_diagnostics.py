@@ -29,6 +29,11 @@ class TestPatchFailureDiagnostics(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
+        from runner_fixtures import passed_test_run
+        runner = patch("harness.tools.run_demo_tests", side_effect=passed_test_run)
+        runner.start()
+        self.addCleanup(runner.stop)
+        (self.root / "tests").mkdir()
         self.target = self.root / "factorial.py"
         self.target.write_bytes(BEFORE)
         self.tools = WorkspaceTools(Workspace(str(self.root)))

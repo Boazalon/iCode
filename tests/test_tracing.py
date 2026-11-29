@@ -17,6 +17,7 @@ from harness.diagnostics import redact_secrets
 from harness.tracing import MAX_SPANS, RESPAN_URL, TRACE_TIMEOUT, RunTrace
 from harness.workspace import Workspace
 from test_tool_loop import BEFORE, AFTER, assistant, call, patch_call
+from runner_fixtures import passed_test_run
 
 
 class TestRespanTracing(unittest.TestCase):
@@ -24,9 +25,13 @@ class TestRespanTracing(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
+        (self.root / "tests").mkdir()
         self.target = self.root / "factorial.py"
         self.target.write_bytes(BEFORE)
         self.workspace = Workspace(str(self.root))
+        runner = patch("harness.tools.run_demo_tests", side_effect=passed_test_run)
+        runner.start()
+        self.addCleanup(runner.stop)
         env = patch.dict("os.environ", {"OPENROUTER_API_KEY": "router-fake-secret",
                                         "RESPAN_API_KEY": "respan-fake-secret"}, clear=True)
         env.start()

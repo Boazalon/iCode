@@ -1,0 +1,12 @@
+[
+  {
+    "role": "tool",
+    "tool_call_id": "edit_1",
+    "content": "{\"status\": \"success\", \"path\": \"factorial.py\", \"tests\": {\"status\": \"failed\", \"reason\": null, \"command\": [\"python\", \"-I\", \"-B\", \"/collector/test_runner.py\", \"--start-directory\", \"/demo/tests\", \"--top-level-directory\", \"/demo\", \"--report\", \"/tmp/report.json\"], \"timeout_seconds\": 5, \"stdout\": \"private stdout sentinel [REDACTED]\", \"stderr\": \"private stderr sentinel [REDACTED]\", \"exit_code\": 1, \"report\": {\"schema_version\": 1, \"complete\": true, \"subtests\": [], \"suite_issues\": [], \"tests\": [{\"id\": \"tests.test_visible.Example.test_value\", \"outcome\": \"failed\", \"issues\": [{\"kind\": \"failure\", \"exception_type\": \"AssertionError\", \"message\": \"wrong result [REDACTED] [REDACTED]\", \"traceback\": \"private traceback sentinel /private/example\"}]}]}, \"counts\": {\"passed\": 0, \"failed\": 1}, \"output_truncated\": false, \"cleanup_ok\": true, \"execution_reason\": null, \"source_hash\": \"5c281c9e9f359ea08b05a0bf47fe7743379238d9ff694988094f95d259b81494\", \"tests_hash\": \"690131bec22ed33f2f22285997919c647a214344ef2f953c5cacd3b4ad18ff75\", \"duration_seconds\": 0}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "edit_2",
+    "content": "{\"status\": \"success\", \"path\": \"factorial.py\", \"tests\": {\"status\": \"passed\", \"reason\": null, \"command\": [\"python\", \"-I\", \"-B\", \"/collector/test_runner.py\", \"--start-directory\", \"/demo/tests\", \"--top-level-directory\", \"/demo\", \"--report\", \"/tmp/report.json\"], \"timeout_seconds\": 5, \"stdout\": \"private stdout sentinel [REDACTED]\", \"stderr\": \"private stderr sentinel [REDACTED]\", \"exit_code\": 0, \"report\": {\"schema_version\": 1, \"complete\": true, \"subtests\": [], \"suite_issues\": [], \"tests\": [{\"id\": \"tests.test_visible.Example.test_value\", \"outcome\": \"passed\", \"issues\": []}]}, \"counts\": {\"passed\": 1, \"failed\": 0}, \"output_truncated\": false, \"cleanup_ok\": true, \"execution_reason\": null, \"source_hash\": \"77e77ff1fb688fe67560b61bb36d8d0f47f4729040a073980bcfa6bbe1176bb8\", \"tests_hash\": \"690131bec22ed33f2f22285997919c647a214344ef2f953c5cacd3b4ad18ff75\", \"duration_seconds\": 0}}"
+  }
+]

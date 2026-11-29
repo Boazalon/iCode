@@ -1,0 +1,25 @@
+{
+  "status": "prepared_not_run_with_model",
+  "model": "qwen/qwen3-coder-next",
+  "max_model_calls": 6,
+  "created_utc": "2026-11-29T13:29:18.279797+00:00",
+  "baseline_sha256": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+  "seeded_sha256": "6c5059a4e0d5ff5d10ecff731751ca0201a2d65c270f11028a1fab89a92bfcf7",
+  "tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "tests": {
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "request": "request.txt",
+  "model_calls_made_by_assistant": 0,
+  "preflight": {
+    "status": "verified_expected_failure",
+    "passed": 20,
+    "failed": 10,
+    "total": 30,
+    "exit_code": 1,
+    "cleanup_ok": true,
+    "result_file": "evidence/preflight-result.json"
+  },
+  "mutation": "Only factorial loop upper bound; verbose loop and EOF bytes preserved."
+}

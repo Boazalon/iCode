@@ -1,12 +1,19 @@
 # iCode
 
 Educational Python coding harness for Assignment 2, Exercise 1. Current scope:
-Milestones 1–3 have verified functionality. iCode calls OpenRouter directly and
+Milestones 1–4 have verified functionality. M4 includes demo tests, structured
+results, isolated Docker execution, test protection, explicit run_tests and
+automatic full-suite verification after approved tools-mode diffs. Iterative
+repair is verified with mocked integration and a successful live DeepSeek V3.2
+run: 20 passed/10 failed before repair, 30 passed/0 failed afterward with unchanged
+tests. See the [M4 closure and retained failures](docs/experiments/milestone4/README.md).
+iCode calls OpenRouter directly and
 supports whole-file generation, approved single-file Unified Diff edits, a bounded
 tool loop and minimal Respan tracing. The native-tools live edit, isolated behavior
 checks, low-call-limit run and student-observed Respan trace are recorded in the
 [Milestone 3 closure](docs/experiments/milestone3/README.md). Commit/push remain
-pending explicit approval; later milestones are not implemented.
+pending explicit approval in that historical closure record. Saving the M4 version
+in Git also awaits explicit approval; final video/submission work remains separate.
 
 ## Setup and use
 
@@ -37,7 +44,8 @@ This command contacts OpenRouter when a non-empty request is entered at `You >`.
 It is a usage example, not an offline test command. Enter a small change request
 for the existing `factorial.py`, such as including the negative input value in
 its error message. No file content is automatically placed in the initial prompt.
-The model must request `read_file` before `apply_diff`. Read results preserve
+The model can call `read_file`, `apply_diff` and the argument-free `run_tests`.
+It must request `read_file` before `apply_diff`. Read results preserve
 source text exactly and include `ends_with_newline`; tools instructions explain
 the corresponding EOF marker. The workspace is chosen
 by the user; the model cannot override it or bypass patch approval.
@@ -60,11 +68,15 @@ in local history without an extra request. A final answer on the last permitted
 call stops as `model_finished`, rather than `call_limit`. Other loop stop reasons
 include `api_error`, `protocol_error` and `user_interrupted`; invalid workspace
 setup is reported separately as `workspace_error` with zero calls.
+Tools mode captures a fixed `tests` manifest before its first model request.
+An unavailable/unsafe test tree stops as `test_baseline_error` with zero model
+calls; detected changes stop as `test_integrity_error`. Test files remain readable
+but cannot be patched in tools mode. Older edit modes retain their behavior.
 
 Tools mode shows controlled progress and summaries instead of raw conversation,
 file-read results, provider errors or final model prose. Patch Preview uses the
 existing credential redactor; it is still a code review display, so use only a
-non-sensitive demo workspace. An applied edit has not been behaviorally tested.
+non-sensitive demo workspace. An applied edit alone does not verify behavior.
 Patch failures retain `patch_failed` and report their stage and a safe reason to
 both the model and terminal. Recognized Git diagnostics retain error categories
 and line numbers; paths, source context, arbitrary exception text and environment
@@ -74,7 +86,25 @@ diff line, with a console notice; the same processed diff is checked, previewed
 and applied. No headers, prefixes, EOF markers or source content are repaired.
 The harness creates no permanent diff/error archive. The experiment-only wrapper
 captures original arguments separately; it does not send them to Respan.
-This mode does not run generated code or tests. It exports minimal Respan traces
+`run_tests` invokes the fixed full unittest suite through the isolated Docker
+runner, returning a separate structured report, stdout/stderr and exit code with
+the original tool-call ID. The CLI shows the command, five-second suite timeout,
+counts, failing names/errors and passed/failed/unverified classification. Missing
+reports have unavailable counts. Configured credentials are redacted from test
+feedback. Only the test state, numeric counts/exit code and existing timing/link
+metadata enter Respan, never output, names, reports or tracebacks. Every applied
+tools-mode diff automatically runs that same suite and attaches its feedback to
+the original apply_diff result. Cancelled/rejected edits do not trigger tests.
+Failures retain approved edits for a later model repair with another source read
+and manual approval. Last-budget edits still run tests without another model call.
+The final summary separates publication, current-code verification and stop reason.
+Verification applies only while the selected workspace fingerprint still matches
+the tested copy; external changes invalidate it. There is no extra repair loop,
+automatic rollback or redundant end-of-loop test run. The live repair used the
+ordinary CLI, retained a cancelled incorrect proposal, then applied a separately
+approved correct patch and finished passed in 6/6 calls. Legacy whole-file/diff
+modes retain their historical behavior.
+It exports minimal Respan traces
 when a separate Respan key is configured, as described below.
 `--diagnostics` remains limited to `whole-file` and `diff`; combining it with
 `tools` is explicitly rejected. The older modes retain their prior behavior.
@@ -160,8 +190,8 @@ display/documentation redaction does not alter the patch used for application.
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-Current verification: 255 harness tests and 14 experiment-wrapper tests passed.
-The approved demo additionally passed 21 Docker behavior checks/comparisons
+Current verification: 371 harness tests passed. The recorded M3 verification
+includes 14 experiment-wrapper tests and 21 Docker behavior checks/comparisons
 (33 executions) and four smoke checks of the exact promoted main copy.
 Tests mock OpenRouter, Respan and Docker;
 real Git is used only on temporary fixtures. Live generated-code checks run in

@@ -1,0 +1,11 @@
+Welcome to iCode!
+Selected model: 'qwen/qwen3-coder-next'
+Workspace: '<REPO_ROOT>/docs/experiments/milestone4/live-repair-2026-11-29-nw_1ri86/workspace'
+You > Start by running the existing tests. Find and fix the bug in factorial.py while preserving all existing behavior, including the CLI and verbose output. Keep all tests and their fixtures unchanged. Show me the proposed change for approval, and finish only after the full test suite passes. After the first test run, call read_file with {"path":"factorial.py"} before requesting any more tests.
+Model call limit: 6
+Model calls made: 1
+Stop reason: api_error
+Patch applied: no
+Patch cancelled: no
+Verification: unverified (not_run)
+Trace accepted by Respan: c5e5fe3f1b2f486dbf6d051d738742e8 (dashboard verification pending)

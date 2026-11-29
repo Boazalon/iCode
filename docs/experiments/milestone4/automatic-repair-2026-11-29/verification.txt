@@ -1,0 +1,15 @@
+Step 6 automatic verification and iterative repair; local mocked verification only.
+Full suite: .venv/bin/python -B -m unittest discover -s tests -v
+371 tests passed (351 previous plus 20 repair tests).
+Two separately recorded mock examples passed: explicit failure -> repair -> automatic pass, and automatic failure -> reread -> repair -> automatic pass.
+Mock approvals are fixture input, not a production approval bypass. Original test bytes/baseline identity were preserved.
+No actual API calls, Docker calls, generated-demo execution on the host, commit or push.
+Console workspace path replaced with <temporary-demo-workspace>.
+96 protected hashes unchanged, including demo/tests and M1/M2 experiment evidence.
+Legacy CLI main/_positive_int ASTs match the committed version. Automatic testing is confined to tools mode.
+b0507009e2b2c8d6f83c0c308b5313c19f4986c6a1c83e926f496c0ca2645f47  harness/tool_loop.py
+92fe1b08462cf2e305dd4226217f4cf372b979d713bdc05f30d2c71b0653e4b1  harness/cli.py
+7d6224fc123859a81c42cacf0c84dca1804ed89412495ae863e75a2cbf90a7ba  harness/tracing.py
+5616bb9bfc35cdf5c22be7db1c0b20e2a896a528125e8d7f59bab3a36ef74ef4  harness/docker_test_runner.py
+edb390edd3e2789828e8d1f05b763c1fe94ea8cfec41e9f8832f0c55e068bb4f  tests/test_automatic_repair.py
+ae79c44fbf823999bbf2a08bd38c6739b324aa384d340deaa00ade2435f9b08a  tests/runner_fixtures.py

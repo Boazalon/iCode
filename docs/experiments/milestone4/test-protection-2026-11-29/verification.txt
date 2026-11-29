@@ -1,0 +1,13 @@
+Step 4: tools-only test write protection and fixed SHA-256 manifests.
+Full regression command: .venv/bin/python -B -m unittest discover -s tests -v
+Result: 331 tests passed (302 existing + 25 integrity/guard + 4 runner integration).
+Docker: original demo 30 passed; binary-fixture suite 1 passed; renamed test rejected with same baseline.
+API: baseline = TestBaseline.capture(workspace); run_demo_tests(workspace, test_baseline=baseline).
+Baseline is reused, never automatically refreshed when supplied. Loop-wide capture/check hooks are not yet integrated.
+Normal Docker cleanup removed containers and report volumes. All 95 protected hashes match.
+72e079d91057000612d70b0692f274483b98c09577b9728d7c267d07d970f8bb  harness/test_integrity.py
+942a7af44c562d63922b0b32e066e231521ca3861ca6682f14866acd56845df3  harness/patch_editor.py
+10f9119faf1c407160f2b9c513ee24dab69ad26727360dc2cdc161cb962db432  harness/tools.py
+5a55ed3ca16996900c10f48ec1954822ca84f8193225bd418b25c97b82d11c40  harness/docker_test_runner.py
+b55ce7b297dc1fbcbbb979cf6fdd58de22b9d005a020d3af3ec867283ee9e36b  tests/test_test_integrity.py
+6f4d2f78e163402672d7355a65ee1311fa83e1ee795c9e5f4ae4cd621cde0983  tests/test_docker_test_runner.py

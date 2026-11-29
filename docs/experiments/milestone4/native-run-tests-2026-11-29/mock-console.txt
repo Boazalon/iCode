@@ -1,0 +1,19 @@
+MOCKED MODEL, DOCKER AND RESPAN ONLY; no live API/dashboard evidence.
+Welcome to iCode!
+Selected model: 'test/model'
+Workspace: '<temporary-demo-workspace>'
+Model call limit: 5
+Tool requested: run_tests
+Test command: python -I -B /collector/test_runner.py --start-directory /demo/tests --top-level-directory /demo --report /tmp/report.json
+Test suite timeout: 5 seconds
+Tool result: run_tests -> success
+Test result: failed
+Tests passed: 0; failed: 1; skipped: 0
+Failing test: 'tests.test_visible.Example.test_value' (failed)
+Test error: 'wrong result [REDACTED] [REDACTED]'
+Test exit code: 1
+Model calls made: 2
+Stop reason: model_finished
+Patch applied: no
+Patch cancelled: no
+Trace accepted by Respan: c4d649a0576443eabb7c2c08593c9484 (dashboard verification pending)

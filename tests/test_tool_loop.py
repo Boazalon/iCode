@@ -12,6 +12,7 @@ with patch("dotenv.load_dotenv"):
     from harness.tool_loop import run_tool_loop
 
 from harness.workspace import Workspace
+from runner_fixtures import passed_test_run
 
 
 BEFORE = b"value = 1\nprint(value)\n"
@@ -43,9 +44,13 @@ class TestToolLoop(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
+        (self.root / "tests").mkdir()
         self.target = self.root / "factorial.py"
         self.target.write_bytes(BEFORE)
         self.workspace = Workspace(str(self.root))
+        runner = patch("harness.tools.run_demo_tests", side_effect=passed_test_run)
+        runner.start()
+        self.addCleanup(runner.stop)
         env = patch.dict("os.environ", {"OPENROUTER_API_KEY": "test-key"}, clear=True)
         env.start()
         self.addCleanup(env.stop)
@@ -110,14 +115,14 @@ class TestToolLoop(unittest.TestCase):
         self.assertEqual([m["role"] for m in run.messages],
                          ["system", "user", "assistant", "tool", "assistant", "tool", "assistant"])
 
-    def test_every_request_contains_exactly_two_tools_without_initial_source(self):
+    def test_every_request_contains_three_tools_without_initial_source(self):
         self.queue(assistant(call()), assistant())
         self.run_loop()
         self.assertEqual([m["role"] for m in self.sent[0]["messages"]], ["system", "user"])
         self.assertNotIn(BEFORE.decode(), json.dumps(self.sent[0]))
         for payload in self.sent:
             self.assertEqual(payload["max_tokens"], 6000)
-            self.assertEqual([t["function"]["name"] for t in payload["tools"]], ["read_file", "apply_diff"])
+            self.assertEqual([t["function"]["name"] for t in payload["tools"]], ["read_file", "apply_diff", "run_tests"])
 
     def test_read_newline_metadata_and_exact_source_reach_next_http_request(self):
         for content in (b"", b"value = 1", b"value = 1\n", "# שלום\r\n".encode()):
@@ -143,7 +148,7 @@ class TestToolLoop(unittest.TestCase):
     def test_bad_json_and_unknown_tool_return_errors_then_model_can_continue(self):
         bad = call("bad_json")
         bad["function"]["arguments"] = "{broken"
-        self.queue(assistant(call("unknown", "run_tests"), bad, call("missing", arguments={"path": "missing.py"})),
+        self.queue(assistant(call("unknown", "delete_file"), bad, call("missing", arguments={"path": "missing.py"})),
                    assistant(call()), assistant())
         run = self.run_loop()
         self.assertEqual([r.get("code") for r in self.results(run)],

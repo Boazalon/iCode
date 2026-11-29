@@ -1,0 +1,91 @@
+{
+  "analysis_date": "2026-11-29",
+  "outcome": "repair_failed_without_edit",
+  "trace_id": "6ca761824ecf4fc28d8d910d457bb231",
+  "trace_verification": "ingestion acceptance reported by terminal; dashboard not accessed",
+  "raw_log": "logs/qwen-terminal-0qVM6g",
+  "raw_log_sha256": "4d6fa31eba9c8118ba837ff626b99acedc6fccdbe0c9897a62a505a08f85375a",
+  "model": "qwen/qwen3-coder-next",
+  "max_model_calls": 6,
+  "model_calls_reported": 6,
+  "tool_sequence": [
+    "run_tests",
+    "read_file",
+    "run_tests",
+    "run_tests",
+    "run_tests",
+    "run_tests"
+  ],
+  "test_executions": 5,
+  "each_test_result": {
+    "status": "failed",
+    "passed": 20,
+    "failed": 10,
+    "exit_code": 1
+  },
+  "read_result": "invalid_path",
+  "actual_read_argument": null,
+  "patch_applied": false,
+  "patch_cancelled": false,
+  "stop_reason": "call_limit",
+  "verification_status": "failed",
+  "last_tool_feedback": "retained locally at call limit; not sent in an additional model request",
+  "preservation": {
+    "protected_files_checked": 104,
+    "changed": [],
+    "seeded_source_unchanged": true,
+    "seeded_source_sha256": "6c5059a4e0d5ff5d10ecff731751ca0201a2d65c270f11028a1fab89a92bfcf7",
+    "tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a"
+  },
+  "offline_read_probes": [
+    {
+      "path": "factorial.py",
+      "status": "success",
+      "code": null,
+      "message": null
+    },
+    {
+      "path": "tests/test_factorial.py",
+      "status": "success",
+      "code": null,
+      "message": null
+    },
+    {
+      "path": "/demo/factorial.py",
+      "status": "error",
+      "code": "invalid_path",
+      "message": "A canonical relative workspace path is required."
+    },
+    {
+      "path": "demo_workspace/factorial.py",
+      "status": "error",
+      "code": "invalid_path",
+      "message": "Target must be an existing permitted workspace Python file without symlinks."
+    },
+    {
+      "path": "./factorial.py",
+      "status": "error",
+      "code": "invalid_path",
+      "message": "A canonical relative workspace path is required."
+    }
+  ],
+  "probe_limitation": "Candidate paths demonstrate current behavior only; none reconstructs the missing live argument.",
+  "feedback_measurement": {
+    "source": "evidence/preflight-result.json (proxy, not captured live model payload)",
+    "serialized_tool_result_characters": 23695,
+    "stderr_characters": 10057,
+    "stderr_tracebacks": 10,
+    "report_tracebacks": 10,
+    "stderr_demo_path_occurrences": 16,
+    "report_demo_path_occurrences": 16,
+    "exact_live_token_count": null
+  },
+  "causal_assessment": "No proven read_file defect. Absolute/noncanonical/missing paths can produce the observed code. Container-path confusion and duplicated feedback are plausible contributors, not demonstrated causes. Repeated explicit run_tests requests were model actions.",
+  "recommended_next_experiment": "Same model and 6-call ceiling, separate log, add: After the first test run, call read_file with {\"path\":\"factorial.py\"} before requesting any more tests.",
+  "assistant_actions": {
+    "model_or_tracing_api_calls": 0,
+    "docker_runs": 0,
+    "source_or_test_edits": 0,
+    "consulted": "Astra (independent local read-only review)"
+  }
+}

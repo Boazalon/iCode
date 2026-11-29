@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-29",
+  "source": "Saved regular-CLI terminal logs and student report; not a controlled model comparison.",
+  "runs": [
+    {
+      "log": "../live-repair-2026-11-29-nw_1ri86/published-logs/qwen-terminal-0qVM6g",
+      "model": "qwen/qwen3-coder-next",
+      "call_limit": 6,
+      "model_calls": 6,
+      "stop_reason": "call_limit",
+      "patch_applied": false,
+      "patch_cancelled": false,
+      "verification": "failed",
+      "trace_id": "6ca761824ecf4fc28d8d910d457bb231",
+      "trace_dashboard_verified": false,
+      "tool_sequence": [
+        "run_tests",
+        "read_file",
+        "run_tests",
+        "run_tests",
+        "run_tests",
+        "run_tests"
+      ],
+      "visible_test_results": [
+        "Tests passed: 20; failed: 10; skipped: 0",
+        "Tests passed: 20; failed: 10; skipped: 0",
+        "Tests passed: 20; failed: 10; skipped: 0",
+        "Tests passed: 20; failed: 10; skipped: 0",
+        "Tests passed: 20; failed: 10; skipped: 0"
+      ],
+      "elapsed_seconds": null,
+      "tokens": null,
+      "cost_usd": null
+    },
+    {
+      "log": "../live-repair-2026-11-29-nw_1ri86/published-logs/qwen-terminal-4BeWD0",
+      "model": "qwen/qwen3-coder-next",
+      "call_limit": 6,
+      "model_calls": 1,
+      "stop_reason": "api_error",
+      "patch_applied": false,
+      "patch_cancelled": false,
+      "verification": "unverified (not_run)",
+      "trace_id": "c5e5fe3f1b2f486dbf6d051d738742e8",
+      "trace_dashboard_verified": false,
+      "tool_sequence": [],
+      "visible_test_results": [],
+      "elapsed_seconds": null,
+      "tokens": null,
+      "cost_usd": null
+    },
+    {
+      "log": "../live-repair-2026-11-29-nw_1ri86/published-logs/deepseek-terminal-1djXst",
+      "model": "deepseek/deepseek-v3.2",
+      "call_limit": 6,
+      "model_calls": 6,
+      "stop_reason": "model_finished",
+      "patch_applied": false,
+      "patch_cancelled": true,
+      "verification": "passed",
+      "trace_id": "0d6afa0206dd4ade9c6e3590622327ce",
+      "trace_dashboard_verified": false,
+      "tool_sequence": [
+        "run_tests",
+        "read_file",
+        "apply_diff",
+        "apply_diff",
+        "read_file"
+      ],
+      "visible_test_results": [
+        "Tests passed: 20; failed: 10; skipped: 0",
+        "Tests passed: 30; failed: 0; skipped: 0"
+      ],
+      "elapsed_seconds": null,
+      "tokens": null,
+      "cost_usd": null
+    }
+  ],
+  "api_failure_diagnosis": "Exact HTTP status/provider error/network exception not retained; budget, availability, rate limit, communication and invalid-request causes remain unresolved.",
+  "measurements": "Elapsed time, tokens, cost and course balance before/after unavailable in these terminal records."
+}

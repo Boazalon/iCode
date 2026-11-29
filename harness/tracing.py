@@ -77,21 +77,25 @@ class RunTrace:
 
     def _end(self, span_id: str, outcome: str) -> dict | None:
         if outcome not in ("success", "cancelled", "error", "api_error", "protocol_error",
-                           "model_finished", "call_limit", "user_interrupted"):
+                           "model_finished", "call_limit", "user_interrupted", "test_baseline_error", "test_integrity_error"):
             outcome = "error"
         row = next((item for item in self.logs if item["span_unique_id"] == span_id), None)
         if row is not None:
             row["timestamp"] = datetime.now(timezone.utc).isoformat()
             row["latency"] = max(0.0, monotonic() - self._started[span_id])
             row["metadata"]["outcome"] = outcome
-            row["status_code"] = 500 if outcome in ("api_error", "protocol_error", "error") else 200
+            row["status_code"] = 500 if outcome in ("api_error", "protocol_error", "error", "test_baseline_error", "test_integrity_error") else 200
         return row
 
     def record(self, event: dict) -> None:
         """Ignore unknown fields instead of copying event/request dictionaries."""
         kind = event["event"]
         round_number = event["round"]
-        if kind == "model_start":
+        if kind == "verification":
+            value = event.get("verification_status")
+            if value in ("passed", "failed", "unverified"):
+                self.logs[0]["metadata"]["verification_status"] = value
+        elif kind == "model_start":
             self._models[round_number] = self._start(
                 "chat", "openrouter.chat", self.root_id, {"round": round_number})
         elif kind == "model_end":
@@ -107,13 +111,32 @@ class RunTrace:
                     if type(value) is int and value >= 0:
                         row[key] = value
         elif kind == "tool_start":
-            name = event["tool"] if event["tool"] in ("read_file", "apply_diff") else "unknown_tool"
+            name = event["tool"] if event["tool"] in ("read_file", "apply_diff", "run_tests") else "unknown_tool"
             call_id = _label(event["tool_call_id"], "omitted_id")
             self._active_tools[(round_number, event["tool_call_id"])] = self._start(
                 "tool", name, self.root_id, {"round": round_number,
                     "model_span_id": self._models[round_number], "tool_call_id": call_id})
+        elif kind == "test_start":
+            span_id = self._active_tools[(round_number, event["tool_call_id"])]
+            row = next((item for item in self.logs if item["span_unique_id"] == span_id), None)
+            if row is not None and row["span_name"] == "apply_diff" and event.get("test_trigger") == "after_apply_diff":
+                row["metadata"].update(test_trigger="after_apply_diff", test_status="unverified")
         elif kind == "tool_end":
-            self._end(self._active_tools[(round_number, event["tool_call_id"])], event["outcome"])
+            row = self._end(self._active_tools[(round_number, event["tool_call_id"])], event["outcome"])
+            if row is not None and row["span_name"] in ("run_tests", "apply_diff"):
+                if event.get("test_trigger") in ("explicit", "after_apply_diff"):
+                    row["metadata"]["test_trigger"] = event["test_trigger"]
+                if event.get("test_status") in ("passed", "failed", "unverified"):
+                    row["metadata"]["test_status"] = event["test_status"]
+                counts = event.get("test_counts", {})
+                if isinstance(counts, dict):
+                    for key in ("passed", "failed", "error", "skipped", "expected_failure", "unexpected_success"):
+                        value = counts.get(key)
+                        if type(value) is int and value >= 0:
+                            row["metadata"]["tests_" + key] = value
+                value = event.get("test_exit_code")
+                if type(value) is int and 0 <= value <= 255:
+                    row["metadata"]["test_exit_code"] = value
 
     def finish(self, *, stop_reason: str, model_calls: int, recording_failed: bool = False) -> TraceExportResult:
         """Export once; an export failure never changes model/tool behavior."""
