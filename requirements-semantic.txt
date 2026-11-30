@@ -1,0 +1,4 @@
+# Optional local embedding dependencies, verified with CPython 3.14 on Mac ARM64.
+-r requirements.txt
+sentence-transformers==6.3.0
+torch==2.15.0

@@ -1,0 +1,14 @@
+{
+  "original_tests_demo_and_other_harness_sources_unchanged": true,
+  "protected_source_files": 49,
+  "prior_experiment_files_unchanged": 443,
+  "model_artifact_hashes_unchanged": 10,
+  "installed_versions_unchanged": 51,
+  "native_tools_loop_cli_tracing_unchanged": true,
+  "cache_paths_ignored": [
+    ".icode-cache/m6-stage2-tests.log",
+    "demo_workspace/.icode-cache/index.json"
+  ],
+  "no_tracked_cache_or_weights": true,
+  "base_commit": "3d0ec86ceb454096815dff55b158c1376dbe5c38"
+}

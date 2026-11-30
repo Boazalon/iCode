@@ -1,0 +1,44 @@
+{
+  "device": "cpu",
+  "download_seconds": null,
+  "dtype": "float32",
+  "encode_seconds": 0.2417441249708645,
+  "import_seconds": 4.484023624972906,
+  "inputs": [
+    "Calculate the number of ways to choose items without considering order.",
+    "def multiply(a, b):\n    return a * b\n"
+  ],
+  "load_seconds": 0.16439029201865196,
+  "machine": "arm64",
+  "macos": "27.0.1",
+  "matches_download_phase_vectors": true,
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "network_probe_errno": 1,
+  "norms": [
+    1.0000001192092896,
+    1.0
+  ],
+  "os_network_denied": true,
+  "phase": "offline",
+  "python": "3.14.7",
+  "python_network_attempts_during_inference": 0,
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "shape": [
+    2,
+    384
+  ],
+  "status": "passed",
+  "torch_threads": 4,
+  "vectors_sha256": "f15496f9456ed8d5b12dee6f2b8e6c2d9fab904e99869eca3ccca94f41391a80",
+  "versions": {
+    "huggingface-hub": "2.5.0",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "sentence-transformers": "6.3.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+  }
+}

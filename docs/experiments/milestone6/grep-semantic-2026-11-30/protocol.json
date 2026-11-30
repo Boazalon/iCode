@@ -1,0 +1,110 @@
+{
+  "corpus": "All currently permitted Python blocks, including visible tests, produced by the unchanged SemanticIndex; only filtered code spans are given to either search. Evidence, cache and M7 inputs are outside this workspace.",
+  "date": "2026-11-30",
+  "files_sha256": {
+    "calculator.py": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+    "factorial.py": "671ff5a7d538a20a9811fb02b3ca72a62176c61fd3635d45a6394906fffdabc7",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "grep_command": [
+    "/usr/bin/grep",
+    "-n",
+    "-F",
+    "-e",
+    "<fixed query>"
+  ],
+  "grep_order": "Source blocks sorted by relative path, start_line and end_line; grep stdin line order; deduplicate block IDs before taking three.",
+  "ground_truth_sites": {
+    "q1": {
+      "path": "calculator.py",
+      "reason": "Runtime definition of factorial, not an import, caller or test.",
+      "required_line_ranges": [
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    "q2": {
+      "path": "calculator.py",
+      "reason": "Runtime definition of combinations, not an import, caller or test.",
+      "required_line_ranges": [
+        [
+          20,
+          20
+        ]
+      ]
+    },
+    "q3": {
+      "path": "factorial.py",
+      "reason": "Actual below-zero condition and rejection in combinations, route-count or ordinary CLI dispatch; usage/docstrings/tests alone do not answer.",
+      "required_line_ranges": [
+        [
+          20,
+          21
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          44,
+          45
+        ]
+      ]
+    },
+    "q4": {
+      "path": "factorial.py",
+      "reason": "The verbose loop prints each intermediate multiplication step.",
+      "required_line_ranges": [
+        [
+          48,
+          50
+        ]
+      ]
+    }
+  },
+  "hit_rule": "One hit per question if any of the top three distinct block IDs equals a premarked answer; exact path/range IDs, no partial-overlap scoring.",
+  "questions": [
+    {
+      "grep_query": "def factorial",
+      "id": "q1",
+      "question": "Where is factorial defined?",
+      "semantic_query": "Where is factorial defined?"
+    },
+    {
+      "grep_query": "def combinations",
+      "id": "q2",
+      "question": "Where is combinations defined?",
+      "semantic_query": "Where is combinations defined?"
+    },
+    {
+      "grep_query": "negative",
+      "id": "q3",
+      "question": "Where does the program reject inputs below zero?",
+      "semantic_query": "Where does the program reject inputs below zero?"
+    },
+    {
+      "grep_query": "multiplication",
+      "id": "q4",
+      "question": "Where does the program display each intermediate multiplication step?",
+      "semantic_query": "Where does the program display each intermediate multiplication step?"
+    }
+  ],
+  "repeat": {
+    "edit": "Prepend exactly two LF bytes to the disposable workspace copy only.",
+    "edit_path": "calculator.py",
+    "question_id": "q1",
+    "run": "Refresh index explicitly, then repeat both fixed q1 queries; do not alter the frozen baseline/definition."
+  },
+  "timing": {
+    "grep_lookup": "perf_counter_ns around real grep subprocess, stdin transfer, output parsing, line-to-block mapping and top-three deduplication on the prepared filtered corpus.",
+    "runs": "One pass only; q1,q2,q3,q4; grep then semantic per question; no query warmup, tuning or retries.",
+    "semantic_lookup": "Wall time around unchanged SemanticIndex.search minus separately timed refresh; includes query tokenization/embedding, cosine ranking and result construction.",
+    "semantic_total": "Full engine search wall time, including refresh, also reported.",
+    "setup": "Initial model import/load and initial indexing timed separately; a fresh search-process model reload and cached refresh also reported separately."
+  },
+  "top_k": 3
+}

@@ -1,0 +1,17 @@
+{
+  "all_preexisting_protected_files_unchanged": 518,
+  "prior_experiment_files_unchanged": 463,
+  "harness_and_tests_unchanged": true,
+  "main_demo_unchanged": true,
+  "m7_baseline_and_manifest_unchanged": true,
+  "frozen_definition_and_queries_unchanged": true,
+  "same_filtered_corpus_blocks": 76,
+  "all_top_three_and_boolean_hit_checks_passed": true,
+  "all_timing_sums_verified": true,
+  "line_shift_matches_predeclared_expected_range": true,
+  "model_artifact_hashes_unchanged": 10,
+  "cache_and_weights_untracked": true,
+  "os_network_deny": "Both processes required EPERM/EACCES on loopback; audit hooks asserted zero subsequent Python network attempts.",
+  "base_commit": "3d0ec86ceb454096815dff55b158c1376dbe5c38",
+  "grep_version": "grep (BSD grep, GNU compatible) 2.6.0-FreeBSD"
+}

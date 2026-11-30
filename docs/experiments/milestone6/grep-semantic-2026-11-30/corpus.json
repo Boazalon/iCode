@@ -1,0 +1,686 @@
+[
+  {
+    "end_line": 3,
+    "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+    "id": "calculator.py:1-3",
+    "name": "module.Expr",
+    "path": "calculator.py",
+    "start_line": 1,
+    "text": "\"\"\"Mathematical calculation logic for the factorial and combinations calculator.\nThis module contains the core mathematical functions separated from\nthe command-line interface.\"\"\""
+  },
+  {
+    "end_line": 17,
+    "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+    "id": "calculator.py:5-17",
+    "name": "factorial",
+    "path": "calculator.py",
+    "start_line": 5,
+    "text": "def factorial(n):\n    \"\"\"Calculate the factorial of a non-negative integer n.\n    \n    Args:\n        n (int): A non-negative integer\n        \n    Returns:\n        int: n! (the factorial of n)\n    \"\"\"\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result"
+  },
+  {
+    "end_line": 42,
+    "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+    "id": "calculator.py:20-42",
+    "name": "combinations",
+    "path": "calculator.py",
+    "start_line": 20,
+    "text": "def combinations(n, k):\n    \"\"\"Calculate the number of ways to choose k items from n distinct items.\n    \n    Args:\n        n (int): Total number of items\n        k (int): Number of items to choose\n        \n    Returns:\n        int: C(n, k) = n! [REDACTED_PATH] (k! * (n-k)!)\n    \"\"\"\n    if k > n:\n        return 0\n    if k == 0 or k == n:\n        return 1\n    \n    # Use the smaller of k and n-k for efficiency\n    if k > n - k:\n        k = n - k\n    \n    result = 1\n    for i in range(1, k + 1):\n        result = result * (n - k + i) [REDACTED_PATH] i\n    return result"
+  },
+  {
+    "end_line": 1,
+    "hash": "9e77b3746ea081eb4c557e71cc84ca29dc66a89d18a07e85dba66a336e7310ae",
+    "id": "factorial.py:1-1",
+    "name": "module.Import",
+    "path": "factorial.py",
+    "start_line": 1,
+    "text": "import sys"
+  },
+  {
+    "end_line": 2,
+    "hash": "7c98fe3c8cc939938242455ca28b7d61e313653024a6c7f889d3eba1ef72533e",
+    "id": "factorial.py:2-2",
+    "name": "module.Import",
+    "path": "factorial.py",
+    "start_line": 2,
+    "text": "import pathlib"
+  },
+  {
+    "end_line": 5,
+    "hash": "bc3e5204ad75eafbcae3554f19b69a558dda991368a645e95002177a3c39cacc",
+    "id": "factorial.py:5-5",
+    "name": "module.Expr",
+    "path": "factorial.py",
+    "start_line": 5,
+    "text": "sys.path.insert(0, str(pathlib.Path(__file__).parent.resolve()))"
+  },
+  {
+    "end_line": 6,
+    "hash": "5dee85c7be0f80c47abfd2cd190caf4c8c6ed8c148f0ddca3ed26265e9ef87c4",
+    "id": "factorial.py:6-6",
+    "name": "module.ImportFrom",
+    "path": "factorial.py",
+    "start_line": 6,
+    "text": "from calculator import factorial, combinations"
+  },
+  {
+    "end_line": 30,
+    "hash": "b3b9a3813c4ee2c33ea700f52aff040859e4254b3160f23f2db7ce88d5c41530",
+    "id": "factorial.py:8-30",
+    "name": "main:8-30",
+    "path": "factorial.py",
+    "start_line": 8,
+    "text": "def main():\n    # Parse arguments\n    argv = sys.argv[1:]  # skip script name\n    verbose = False\n    if argv and argv[0] == 'combinations':\n        if len(argv) != 3:\n            sys.exit(\"Usage: factorial.py combinations <n> <k>\")\n        try:\n            n = int(argv[1])\n            k = int(argv[2])\n        except ValueError:\n            sys.exit(\"Argument must be an integer\")\n        if n < 0 or k < 0:\n            sys.exit(\"Argument must be non-negative\")\n        print(combinations(n, k))\n        return\n    if argv and argv[0] == 'route-count':\n        if len(argv) != 2:\n            sys.exit(\"Usage: factorial.py route-count <non-negative integer>\")\n        try:\n            n = int(argv[1])\n        except ValueError:\n            sys.exit(\"Argument must be an integer\")"
+  },
+  {
+    "end_line": 53,
+    "hash": "08f9686d1d131c942c90e3578dd12849a6e377bde625cfabc4e65b0532163485",
+    "id": "factorial.py:31-53",
+    "name": "main:31-53",
+    "path": "factorial.py",
+    "start_line": 31,
+    "text": "        if n < 0:\n            sys.exit(\"Argument must be non-negative\")\n        print(f\"Possible routes: {factorial(n)}\")\n        return\n    if '--verbose' in argv:\n        verbose = True\n        argv.remove('--verbose')\n    if len(argv) != 1:\n        sys.exit(\"Usage: factorial.py <non-negative integer> [--verbose]\")\n    try:\n        n = int(argv[0])\n    except ValueError:\n        sys.exit(\"Argument must be an integer\")\n    if n < 0:\n        sys.exit(\"Argument must be non-negative\")\n    if verbose:\n        product = 1\n        for i in range(2, n + 1):\n            product *= i\n            print(f\"{product [REDACTED_PATH] i} * {i} = {product}\")\n        print(product)\n    else:\n        print(factorial(n))"
+  },
+  {
+    "end_line": 56,
+    "hash": "12c5c4b0d7c69fa3b629575ac993b6e531614689f8359dae03394dcab8fbde8c",
+    "id": "factorial.py:55-56",
+    "name": "module.If",
+    "path": "factorial.py",
+    "start_line": 55,
+    "text": "if __name__ == \"__main__\":\n    main()"
+  },
+  {
+    "end_line": 1,
+    "hash": "8178973fb42bba8cad0b61bb8b608a580d8ed48a8492e40ef3d6635259839ed6",
+    "id": "tests/__init__.py:1-1",
+    "name": "module.Expr",
+    "path": "tests/__init__.py",
+    "start_line": 1,
+    "text": "\"\"\"Unit tests for the demo's existing factorial and route-count behavior.\"\"\""
+  },
+  {
+    "end_line": 5,
+    "hash": "33d2ce0ef1352ec3c696a368a5dd4a4952ca93e031b0cf9283849599ec082e6e",
+    "id": "tests/test_combinations.py:1-5",
+    "name": "module.Expr",
+    "path": "tests/test_combinations.py",
+    "start_line": 1,
+    "text": "\"\"\"Visible combinations behavior tests; execute only in the isolated runner.\n\nThe existing public module is tested directly to require reusable math behavior;\nCLI subprocesses require command dispatch too. No implementation is supplied.\n\"\"\""
+  },
+  {
+    "end_line": 7,
+    "hash": "6d69f2ac09017b8a49d050ab336e953b8fa02ae08c24396916ea7ea42418e627",
+    "id": "tests/test_combinations.py:7-7",
+    "name": "module.ImportFrom",
+    "path": "tests/test_combinations.py",
+    "start_line": 7,
+    "text": "from pathlib import Path"
+  },
+  {
+    "end_line": 8,
+    "hash": "7d8752c4c7ea34c2c6d04a15aa31a1f25f62848f8c3c82528fd62439c01a225b",
+    "id": "tests/test_combinations.py:8-8",
+    "name": "module.Import",
+    "path": "tests/test_combinations.py",
+    "start_line": 8,
+    "text": "import subprocess"
+  },
+  {
+    "end_line": 9,
+    "hash": "9e77b3746ea081eb4c557e71cc84ca29dc66a89d18a07e85dba66a336e7310ae",
+    "id": "tests/test_combinations.py:9-9",
+    "name": "module.Import",
+    "path": "tests/test_combinations.py",
+    "start_line": 9,
+    "text": "import sys"
+  },
+  {
+    "end_line": 10,
+    "hash": "a3133fe783a48c83eae67900c7bba9f417b6367ab7d4708836feaa3b2c88e60c",
+    "id": "tests/test_combinations.py:10-10",
+    "name": "module.Import",
+    "path": "tests/test_combinations.py",
+    "start_line": 10,
+    "text": "import unittest"
+  },
+  {
+    "end_line": 12,
+    "hash": "e06d9ecd3b0b32cf2936ac80c8b14c467d4ff265368eaac0be14d113415fd52a",
+    "id": "tests/test_combinations.py:12-12",
+    "name": "module.Import",
+    "path": "tests/test_combinations.py",
+    "start_line": 12,
+    "text": "import calculator"
+  },
+  {
+    "end_line": 15,
+    "hash": "63b1b38ce13584cd29a62abdf373b1185be5949f0db4ae3169f5affdbfe73f77",
+    "id": "tests/test_combinations.py:15-15",
+    "name": "module.Assign",
+    "path": "tests/test_combinations.py",
+    "start_line": 15,
+    "text": "DEMO_SCRIPT = Path(__file__).resolve().parents[1] [REDACTED_PATH] \"factorial.py\""
+  },
+  {
+    "end_line": 22,
+    "hash": "00d5cfe506f841fe42b6c534f703d02ee80e17dd6d1d9e4be800038205edb548",
+    "id": "tests/test_combinations.py:19-22",
+    "name": "TestCombinationsFunction.calculate",
+    "path": "tests/test_combinations.py",
+    "start_line": 19,
+    "text": "    def calculate(self, n, k):\n        operation = getattr(calculator, \"combinations\", None)\n        self.assertTrue(callable(operation), \"Expose a reusable combinations function in the math component.\")\n        return operation(n, k)"
+  },
+  {
+    "end_line": 25,
+    "hash": "0327b48fb0c09f74427035f1f4d5ac1c13351bcb57e595d89e6d7d2739a0e286",
+    "id": "tests/test_combinations.py:24-25",
+    "name": "TestCombinationsFunction.test_choose_nothing_from_empty_set",
+    "path": "tests/test_combinations.py",
+    "start_line": 24,
+    "text": "    def test_choose_nothing_from_empty_set(self):\n        self.assertEqual(self.calculate(0, 0), 1)"
+  },
+  {
+    "end_line": 28,
+    "hash": "cb42eacf8145218f237eb31f6b684b06fd3c658ad2e19257cf12c98eca6e3308",
+    "id": "tests/test_combinations.py:27-28",
+    "name": "TestCombinationsFunction.test_choose_nothing",
+    "path": "tests/test_combinations.py",
+    "start_line": 27,
+    "text": "    def test_choose_nothing(self):\n        self.assertEqual(self.calculate(8, 0), 1)"
+  },
+  {
+    "end_line": 31,
+    "hash": "de6ebd1c0c2ffb88d0e2936107e4c1e690ce4bf516f875071978a6b218abbc62",
+    "id": "tests/test_combinations.py:30-31",
+    "name": "TestCombinationsFunction.test_choose_everything",
+    "path": "tests/test_combinations.py",
+    "start_line": 30,
+    "text": "    def test_choose_everything(self):\n        self.assertEqual(self.calculate(8, 8), 1)"
+  },
+  {
+    "end_line": 34,
+    "hash": "0dd78f46f8009f260b706e56923e5261c8dd5040058c53f7a49f8eb4f3a1f1bc",
+    "id": "tests/test_combinations.py:33-34",
+    "name": "TestCombinationsFunction.test_choose_one_item",
+    "path": "tests/test_combinations.py",
+    "start_line": 33,
+    "text": "    def test_choose_one_item(self):\n        self.assertEqual(self.calculate(8, 1), 8)"
+  },
+  {
+    "end_line": 37,
+    "hash": "c44c73518552fda33fccbb047bc91d1ca2c5ad370c7eea3a17dacace490dab61",
+    "id": "tests/test_combinations.py:36-37",
+    "name": "TestCombinationsFunction.test_five_choose_two",
+    "path": "tests/test_combinations.py",
+    "start_line": 36,
+    "text": "    def test_five_choose_two(self):\n        self.assertEqual(self.calculate(5, 2), 10)"
+  },
+  {
+    "end_line": 40,
+    "hash": "4148a5dd2246ebff51a4f5d945442dd0382769dd8e16fe90f911696f73dd8d59",
+    "id": "tests/test_combinations.py:39-40",
+    "name": "TestCombinationsFunction.test_six_choose_three",
+    "path": "tests/test_combinations.py",
+    "start_line": 39,
+    "text": "    def test_six_choose_three(self):\n        self.assertEqual(self.calculate(6, 3), 20)"
+  },
+  {
+    "end_line": 44,
+    "hash": "b6b883c25ae76198e52e5210d2e3faa6c18f8a175c95aee9d06d1f9436bc97a5",
+    "id": "tests/test_combinations.py:42-44",
+    "name": "TestCombinationsFunction.test_complementary_choices_have_same_count",
+    "path": "tests/test_combinations.py",
+    "start_line": 42,
+    "text": "    def test_complementary_choices_have_same_count(self):\n        self.assertEqual(self.calculate(10, 3), 120)\n        self.assertEqual(self.calculate(10, 7), 120)"
+  },
+  {
+    "end_line": 49,
+    "hash": "e95710f3f916a40189519f7656e9086c5b6900759ce2bed2ad3a52f599bd47e4",
+    "id": "tests/test_combinations.py:46-49",
+    "name": "TestCombinationsFunction.test_large_result_is_an_exact_integer",
+    "path": "tests/test_combinations.py",
+    "start_line": 46,
+    "text": "    def test_large_result_is_an_exact_integer(self):\n        result = self.calculate(100, 50)\n        self.assertIs(type(result), int)\n        self.assertEqual(result, 100891344545564193334812497256)"
+  },
+  {
+    "end_line": 52,
+    "hash": "c39ce2b84b2c4ac8178a19631bc5fc3b37ac21bee3647aa5c5756159229ea484",
+    "id": "tests/test_combinations.py:51-52",
+    "name": "TestCombinationsFunction.test_more_items_than_available_has_no_selections",
+    "path": "tests/test_combinations.py",
+    "start_line": 51,
+    "text": "    def test_more_items_than_available_has_no_selections(self):\n        self.assertEqual(self.calculate(4, 5), 0)"
+  },
+  {
+    "end_line": 60,
+    "hash": "98e9c7424a0fc9ed77732aebcff295bf6914c143f3ab20d8221bb5e205103e07",
+    "id": "tests/test_combinations.py:56-60",
+    "name": "TestCombinationsCLI.invoke",
+    "path": "tests/test_combinations.py",
+    "start_line": 56,
+    "text": "    def invoke(self, *arguments):\n        return subprocess.run(\n            [sys.executable, \"-I\", \"-B\", str(DEMO_SCRIPT), \"combinations\", *arguments],\n            capture_output=True, text=True, timeout=2,\n        )"
+  },
+  {
+    "end_line": 66,
+    "hash": "006ca25fcdd46ad65e4ff66a58230c216f20b7503ee0965501127eccf8947533",
+    "id": "tests/test_combinations.py:62-66",
+    "name": "TestCombinationsCLI.assert_success",
+    "path": "tests/test_combinations.py",
+    "start_line": 62,
+    "text": "    def assert_success(self, arguments, expected):\n        result = self.invoke(*arguments)\n        self.assertEqual(result.returncode, 0, msg=result.stderr)\n        self.assertEqual(result.stdout, f\"{expected}\\n\")\n        self.assertEqual(result.stderr, \"\")"
+  },
+  {
+    "end_line": 72,
+    "hash": "dd733f43b6818cc26a4f30c5c6b64638e3e2261a2f0d285c76a3d00612962e8a",
+    "id": "tests/test_combinations.py:68-72",
+    "name": "TestCombinationsCLI.assert_rejected",
+    "path": "tests/test_combinations.py",
+    "start_line": 68,
+    "text": "    def assert_rejected(self, arguments, message):\n        result = self.invoke(*arguments)\n        self.assertEqual(result.returncode, 1)\n        self.assertEqual(result.stdout, \"\")\n        self.assertEqual(result.stderr, message + \"\\n\")"
+  },
+  {
+    "end_line": 78,
+    "hash": "befbc3de4cbd9a19efc09bff876822963ffb97f97f4ea5d127a5cdd44cf23614",
+    "id": "tests/test_combinations.py:74-78",
+    "name": "TestCombinationsCLI.assert_usage",
+    "path": "tests/test_combinations.py",
+    "start_line": 74,
+    "text": "    def assert_usage(self, arguments):\n        result = self.invoke(*arguments)\n        self.assertEqual(result.returncode, 1)\n        self.assertEqual(result.stdout, \"\")\n        self.assertIn(\"usage:\", result.stderr.lower())"
+  },
+  {
+    "end_line": 81,
+    "hash": "3eab4da43ac67377d1487046a2b156ed7a094bc0115308950775f01fb67324a5",
+    "id": "tests/test_combinations.py:80-81",
+    "name": "TestCombinationsCLI.test_five_choose_two",
+    "path": "tests/test_combinations.py",
+    "start_line": 80,
+    "text": "    def test_five_choose_two(self):\n        self.assert_success([\"5\", \"2\"], 10)"
+  },
+  {
+    "end_line": 88,
+    "hash": "c99ef42bc8028240d81c6c50313f5c0ce2415a1952f520af770075807dd493a7",
+    "id": "tests/test_combinations.py:87-88",
+    "name": "TestCombinationsCLI.test_more_items_than_available",
+    "path": "tests/test_combinations.py",
+    "start_line": 87,
+    "text": "    def test_more_items_than_available(self):\n        self.assert_success([\"4\", \"5\"], 0)"
+  },
+  {
+    "end_line": 94,
+    "hash": "c45c4d387febb4b8701f5f779ab5f0055e38d69b363598a2e81305a6d3da28e3",
+    "id": "tests/test_combinations.py:93-94",
+    "name": "TestCombinationsCLI.test_negative_selection_is_rejected",
+    "path": "tests/test_combinations.py",
+    "start_line": 93,
+    "text": "    def test_negative_selection_is_rejected(self):\n        self.assert_rejected([\"5\", \"-1\"], \"Argument must be non-negative\")"
+  },
+  {
+    "end_line": 97,
+    "hash": "9bbb76f3f8516ca448b52b24c3792e63b6d24cd7cea02421a82f7d5bad23091e",
+    "id": "tests/test_combinations.py:96-97",
+    "name": "TestCombinationsCLI.test_text_total_is_rejected",
+    "path": "tests/test_combinations.py",
+    "start_line": 96,
+    "text": "    def test_text_total_is_rejected(self):\n        self.assert_rejected([\"abc\", \"2\"], \"Argument must be an integer\")"
+  },
+  {
+    "end_line": 105,
+    "hash": "8b82d2f739f96e1851114c40facd023e4a890bb73675b59131dae198ec583429",
+    "id": "tests/test_combinations.py:104-105",
+    "name": "TestCombinationsCLI.test_extra_argument_has_usage",
+    "path": "tests/test_combinations.py",
+    "start_line": 104,
+    "text": "    def test_extra_argument_has_usage(self):\n        self.assert_usage([\"5\", \"2\", \"extra\"])"
+  },
+  {
+    "end_line": 109,
+    "hash": "ee4848c946f97c4dc124e8bbfd356d047947069402ef8566849629ab30ed3295",
+    "id": "tests/test_combinations.py:108-109",
+    "name": "module.If",
+    "path": "tests/test_combinations.py",
+    "start_line": 108,
+    "text": "if __name__ == \"__main__\":\n    unittest.main()"
+  },
+  {
+    "end_line": 6,
+    "hash": "cbc79f75292a88ee3f8c02871c21dbc6fdf565a7731f116eec88a9b90ab69f1d",
+    "id": "tests/test_factorial.py:1-6",
+    "name": "module.Expr",
+    "path": "tests/test_factorial.py",
+    "start_line": 1,
+    "text": "\"\"\"Regression tests for the behavior preserved and verified in M3.\n\nRun this suite only in the isolated demo container: importing factorial and\nlaunching its CLI execute model-generated code. Input validation belongs to\nthe CLI; these tests do not introduce a new validation contract for factorial().\n\"\"\""
+  },
+  {
+    "end_line": 8,
+    "hash": "6d69f2ac09017b8a49d050ab336e953b8fa02ae08c24396916ea7ea42418e627",
+    "id": "tests/test_factorial.py:8-8",
+    "name": "module.ImportFrom",
+    "path": "tests/test_factorial.py",
+    "start_line": 8,
+    "text": "from pathlib import Path"
+  },
+  {
+    "end_line": 9,
+    "hash": "7d8752c4c7ea34c2c6d04a15aa31a1f25f62848f8c3c82528fd62439c01a225b",
+    "id": "tests/test_factorial.py:9-9",
+    "name": "module.Import",
+    "path": "tests/test_factorial.py",
+    "start_line": 9,
+    "text": "import subprocess"
+  },
+  {
+    "end_line": 10,
+    "hash": "9e77b3746ea081eb4c557e71cc84ca29dc66a89d18a07e85dba66a336e7310ae",
+    "id": "tests/test_factorial.py:10-10",
+    "name": "module.Import",
+    "path": "tests/test_factorial.py",
+    "start_line": 10,
+    "text": "import sys"
+  },
+  {
+    "end_line": 11,
+    "hash": "a3133fe783a48c83eae67900c7bba9f417b6367ab7d4708836feaa3b2c88e60c",
+    "id": "tests/test_factorial.py:11-11",
+    "name": "module.Import",
+    "path": "tests/test_factorial.py",
+    "start_line": 11,
+    "text": "import unittest"
+  },
+  {
+    "end_line": 13,
+    "hash": "8f3c88b81ce2d9d8738fa644fcbe9a3bcf29122c68c7992b38623a73254dea92",
+    "id": "tests/test_factorial.py:13-13",
+    "name": "module.ImportFrom",
+    "path": "tests/test_factorial.py",
+    "start_line": 13,
+    "text": "from factorial import factorial"
+  },
+  {
+    "end_line": 16,
+    "hash": "63b1b38ce13584cd29a62abdf373b1185be5949f0db4ae3169f5affdbfe73f77",
+    "id": "tests/test_factorial.py:16-16",
+    "name": "module.Assign",
+    "path": "tests/test_factorial.py",
+    "start_line": 16,
+    "text": "DEMO_SCRIPT = Path(__file__).resolve().parents[1] [REDACTED_PATH] \"factorial.py\""
+  },
+  {
+    "end_line": 21,
+    "hash": "ae208dc0080b38324fdac87c72cff5e16ac70368c0dabd5ec232df67eea34adc",
+    "id": "tests/test_factorial.py:20-21",
+    "name": "TestFactorialFunction.test_zero_returns_one",
+    "path": "tests/test_factorial.py",
+    "start_line": 20,
+    "text": "    def test_zero_returns_one(self):\n        self.assertEqual(factorial(0), 1)"
+  },
+  {
+    "end_line": 24,
+    "hash": "77c3e6734899fce91ebba0462f6061b639cd219c36bf434541468447abc729f4",
+    "id": "tests/test_factorial.py:23-24",
+    "name": "TestFactorialFunction.test_one_returns_one",
+    "path": "tests/test_factorial.py",
+    "start_line": 23,
+    "text": "    def test_one_returns_one(self):\n        self.assertEqual(factorial(1), 1)"
+  },
+  {
+    "end_line": 27,
+    "hash": "e1869c4b88613a738f24b17ea7aae131e0a996a094db2893c396915dfc42959f",
+    "id": "tests/test_factorial.py:26-27",
+    "name": "TestFactorialFunction.test_two_includes_the_upper_bound",
+    "path": "tests/test_factorial.py",
+    "start_line": 26,
+    "text": "    def test_two_includes_the_upper_bound(self):\n        self.assertEqual(factorial(2), 2)"
+  },
+  {
+    "end_line": 30,
+    "hash": "e126fba6f850a989780dd93388c57fa0bbff460c01771e965fbf46e5448431c4",
+    "id": "tests/test_factorial.py:29-30",
+    "name": "TestFactorialFunction.test_five_returns_120",
+    "path": "tests/test_factorial.py",
+    "start_line": 29,
+    "text": "    def test_five_returns_120(self):\n        self.assertEqual(factorial(5), 120)"
+  },
+  {
+    "end_line": 33,
+    "hash": "40b1d8d85662c88ae8dc783c4b4189a6fbc9f5f5ef5f9e0a07eb9de812b48bae",
+    "id": "tests/test_factorial.py:32-33",
+    "name": "TestFactorialFunction.test_six_returns_720",
+    "path": "tests/test_factorial.py",
+    "start_line": 32,
+    "text": "    def test_six_returns_720(self):\n        self.assertEqual(factorial(6), 720)"
+  },
+  {
+    "end_line": 36,
+    "hash": "e2913dbe090fdac04cfbd3550dd39ea627c49b4d8aaaf5c508bb86aefbcf9f1a",
+    "id": "tests/test_factorial.py:35-36",
+    "name": "TestFactorialFunction.test_ten_returns_3628800",
+    "path": "tests/test_factorial.py",
+    "start_line": 35,
+    "text": "    def test_ten_returns_3628800(self):\n        self.assertEqual(factorial(10), 3628800)"
+  },
+  {
+    "end_line": 49,
+    "hash": "710607172e3f7311b2bc4ec47c84f470eda8a575de432db14e4ec74b8bc0ff3a",
+    "id": "tests/test_factorial.py:40-49",
+    "name": "DemoCLITestCase.assert_cli_result",
+    "path": "tests/test_factorial.py",
+    "start_line": 40,
+    "text": "    def assert_cli_result(self, arguments, *, stdout, stderr=\"\", exit_code=0):\n        result = subprocess.run(\n            [sys.executable, \"-I\", \"-B\", str(DEMO_SCRIPT), *arguments],\n            capture_output=True,\n            text=True,\n            timeout=2,\n        )\n        self.assertEqual(result.returncode, exit_code, msg=result.stderr)\n        self.assertEqual(result.stdout, stdout)\n        self.assertEqual(result.stderr, stderr)"
+  },
+  {
+    "end_line": 54,
+    "hash": "b21e4c92f45085ef80562a0871601c3e95bf44ee87a22204a3ec6da3b643c031",
+    "id": "tests/test_factorial.py:53-54",
+    "name": "TestFactorialCLI.test_five_prints_only_120",
+    "path": "tests/test_factorial.py",
+    "start_line": 53,
+    "text": "    def test_five_prints_only_120(self):\n        self.assert_cli_result([\"5\"], stdout=\"120\\n\")"
+  },
+  {
+    "end_line": 57,
+    "hash": "afc74b9e99934a8adbee0195706e11e3a1005dd40d41957ec11f33f95a2579d3",
+    "id": "tests/test_factorial.py:56-57",
+    "name": "TestFactorialCLI.test_zero_prints_one",
+    "path": "tests/test_factorial.py",
+    "start_line": 56,
+    "text": "    def test_zero_prints_one(self):\n        self.assert_cli_result([\"0\"], stdout=\"1\\n\")"
+  },
+  {
+    "end_line": 60,
+    "hash": "7de85faa66beaa34e82dbe12cb6a776f1e26a7faa30b5898aa99553a9fb47857",
+    "id": "tests/test_factorial.py:59-60",
+    "name": "TestFactorialCLI.test_six_prints_720",
+    "path": "tests/test_factorial.py",
+    "start_line": 59,
+    "text": "    def test_six_prints_720(self):\n        self.assert_cli_result([\"6\"], stdout=\"720\\n\")"
+  },
+  {
+    "end_line": 63,
+    "hash": "1a7227c2db09185195c3cc58c1086f29b6e29ead731a26ce50de7b0ecf7f8e19",
+    "id": "tests/test_factorial.py:62-63",
+    "name": "TestFactorialCLI.test_explicit_plus_sign_is_preserved",
+    "path": "tests/test_factorial.py",
+    "start_line": 62,
+    "text": "    def test_explicit_plus_sign_is_preserved(self):\n        self.assert_cli_result([\"+5\"], stdout=\"120\\n\")"
+  },
+  {
+    "end_line": 69,
+    "hash": "a2e4ff8875f05333d2bf0f5871643e20858f6f625e7a46cf0c5048ca7ee8da59",
+    "id": "tests/test_factorial.py:65-69",
+    "name": "TestFactorialCLI.test_verbose_after_number_prints_steps_then_result",
+    "path": "tests/test_factorial.py",
+    "start_line": 65,
+    "text": "    def test_verbose_after_number_prints_steps_then_result(self):\n        self.assert_cli_result(\n            [\"5\", \"--verbose\"],\n            stdout=\"1 * 2 = 2\\n2 * 3 = 6\\n6 * 4 = 24\\n24 * 5 = 120\\n120\\n\",\n        )"
+  },
+  {
+    "end_line": 75,
+    "hash": "daa8a1e2ff8e98cf84c2be604a7c9ae7f52dd3b645ccfdba169a381fa1a45dbe",
+    "id": "tests/test_factorial.py:71-75",
+    "name": "TestFactorialCLI.test_verbose_before_number_prints_steps_then_result",
+    "path": "tests/test_factorial.py",
+    "start_line": 71,
+    "text": "    def test_verbose_before_number_prints_steps_then_result(self):\n        self.assert_cli_result(\n            [\"--verbose\", \"5\"],\n            stdout=\"1 * 2 = 2\\n2 * 3 = 6\\n6 * 4 = 24\\n24 * 5 = 120\\n120\\n\",\n        )"
+  },
+  {
+    "end_line": 78,
+    "hash": "3570749219d8993409ad3d05b1f93644d316a41a8230937d23a79523ddcecb48",
+    "id": "tests/test_factorial.py:77-78",
+    "name": "TestFactorialCLI.test_verbose_zero_prints_one_without_steps",
+    "path": "tests/test_factorial.py",
+    "start_line": 77,
+    "text": "    def test_verbose_zero_prints_one_without_steps(self):\n        self.assert_cli_result([\"0\", \"--verbose\"], stdout=\"1\\n\")"
+  },
+  {
+    "end_line": 81,
+    "hash": "49ef9e5985630a2e1fa319713fc0d5856f8be0717ccafaa2a46351cbbb99bfaf",
+    "id": "tests/test_factorial.py:80-81",
+    "name": "TestFactorialCLI.test_verbose_one_prints_one_without_steps",
+    "path": "tests/test_factorial.py",
+    "start_line": 80,
+    "text": "    def test_verbose_one_prints_one_without_steps(self):\n        self.assert_cli_result([\"1\", \"--verbose\"], stdout=\"1\\n\")"
+  },
+  {
+    "end_line": 86,
+    "hash": "176acb6f1eb4b459e8a8380f6888d58b49c1d33de7f2773a6dca0332bfdb3b04",
+    "id": "tests/test_factorial.py:83-86",
+    "name": "TestFactorialCLI.test_negative_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 83,
+    "text": "    def test_negative_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"-3\"], stdout=\"\", stderr=\"Argument must be non-negative\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 91,
+    "hash": "2732cc1868d3b89b140bcce2137d05fcfbf027211d388e9feac1a82bb0108b62",
+    "id": "tests/test_factorial.py:88-91",
+    "name": "TestFactorialCLI.test_text_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 88,
+    "text": "    def test_text_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"abc\"], stdout=\"\", stderr=\"Argument must be an integer\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 96,
+    "hash": "ff141f5c2ae63bb643c56c6764fcdad1cbe207adf409cb149af9d699817eb177",
+    "id": "tests/test_factorial.py:93-96",
+    "name": "TestFactorialCLI.test_fractional_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 93,
+    "text": "    def test_fractional_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"3.5\"], stdout=\"\", stderr=\"Argument must be an integer\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 103,
+    "hash": "ff8a21a3c2311ef8b0e8afa9f58a272532e77ea2079c328e2b7807130aeea2e1",
+    "id": "tests/test_factorial.py:98-103",
+    "name": "TestFactorialCLI.test_missing_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 98,
+    "text": "    def test_missing_input_is_rejected(self):\n        self.assert_cli_result(\n            [], stdout=\"\",\n            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n            exit_code=1,\n        )"
+  },
+  {
+    "end_line": 110,
+    "hash": "71316c74dd33830d81b903dcecab2935a0dfc62470837cdfded6e15cd9a0a4b9",
+    "id": "tests/test_factorial.py:105-110",
+    "name": "TestFactorialCLI.test_extra_argument_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 105,
+    "text": "    def test_extra_argument_is_rejected(self):\n        self.assert_cli_result(\n            [\"5\", \"extra\"], stdout=\"\",\n            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n            exit_code=1,\n        )"
+  },
+  {
+    "end_line": 117,
+    "hash": "447acb922dcf2525f237bd008c2f03e1a143149a548d52fb7c63c5df091c1638",
+    "id": "tests/test_factorial.py:112-117",
+    "name": "TestFactorialCLI.test_verbose_without_number_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 112,
+    "text": "    def test_verbose_without_number_is_rejected(self):\n        self.assert_cli_result(\n            [\"--verbose\"], stdout=\"\",\n            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n            exit_code=1,\n        )"
+  },
+  {
+    "end_line": 122,
+    "hash": "0ea5f8b715f9389ff0745677824f413321e8e1ed6b5896940169cd9c94738cb0",
+    "id": "tests/test_factorial.py:121-122",
+    "name": "TestRouteCountCLI.test_zero_destinations_prints_one_route",
+    "path": "tests/test_factorial.py",
+    "start_line": 121,
+    "text": "    def test_zero_destinations_prints_one_route(self):\n        self.assert_cli_result([\"route-count\", \"0\"], stdout=\"Possible routes: 1\\n\")"
+  },
+  {
+    "end_line": 125,
+    "hash": "61d64e22e92da7d0a7d6ce18812e2454bd18e027a2b4b39a219d2d9de5bc91d2",
+    "id": "tests/test_factorial.py:124-125",
+    "name": "TestRouteCountCLI.test_one_destination_prints_one_route",
+    "path": "tests/test_factorial.py",
+    "start_line": 124,
+    "text": "    def test_one_destination_prints_one_route(self):\n        self.assert_cli_result([\"route-count\", \"1\"], stdout=\"Possible routes: 1\\n\")"
+  },
+  {
+    "end_line": 128,
+    "hash": "6caf0da195bd3a9875e2eabfcbcc3ddb9e1107dc7fb60fa9d300b52b4ce68501",
+    "id": "tests/test_factorial.py:127-128",
+    "name": "TestRouteCountCLI.test_three_destinations_prints_six_routes",
+    "path": "tests/test_factorial.py",
+    "start_line": 127,
+    "text": "    def test_three_destinations_prints_six_routes(self):\n        self.assert_cli_result([\"route-count\", \"3\"], stdout=\"Possible routes: 6\\n\")"
+  },
+  {
+    "end_line": 131,
+    "hash": "41a9b399f0c9def1dfee85174640eeb843130d7d2d3c40043fb77fb1d157d8c0",
+    "id": "tests/test_factorial.py:130-131",
+    "name": "TestRouteCountCLI.test_four_destinations_prints_24_routes",
+    "path": "tests/test_factorial.py",
+    "start_line": 130,
+    "text": "    def test_four_destinations_prints_24_routes(self):\n        self.assert_cli_result([\"route-count\", \"4\"], stdout=\"Possible routes: 24\\n\")"
+  },
+  {
+    "end_line": 134,
+    "hash": "52c867437fd790645fc879bdff4e81f5f100dd6e9352b36b3dc6400e37357159",
+    "id": "tests/test_factorial.py:133-134",
+    "name": "TestRouteCountCLI.test_six_destinations_prints_720_routes",
+    "path": "tests/test_factorial.py",
+    "start_line": 133,
+    "text": "    def test_six_destinations_prints_720_routes(self):\n        self.assert_cli_result([\"route-count\", \"6\"], stdout=\"Possible routes: 720\\n\")"
+  },
+  {
+    "end_line": 140,
+    "hash": "611d0335a509f9caebb340b7144baa8bf88f6dab37a172f5248f0ef4ee350af2",
+    "id": "tests/test_factorial.py:136-140",
+    "name": "TestRouteCountCLI.test_negative_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 136,
+    "text": "    def test_negative_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"route-count\", \"-1\"], stdout=\"\",\n            stderr=\"Argument must be non-negative\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 146,
+    "hash": "d675fe12630d5e0ad9f104daf11fd25c5c6df23f25ea39c373cbf4e7b54d19a0",
+    "id": "tests/test_factorial.py:142-146",
+    "name": "TestRouteCountCLI.test_text_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 142,
+    "text": "    def test_text_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"route-count\", \"abc\"], stdout=\"\",\n            stderr=\"Argument must be an integer\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 152,
+    "hash": "a2ca7db30468238b768f961e88d322099b7698c92f348712d1274ba83207e687",
+    "id": "tests/test_factorial.py:148-152",
+    "name": "TestRouteCountCLI.test_fractional_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 148,
+    "text": "    def test_fractional_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"route-count\", \"3.5\"], stdout=\"\",\n            stderr=\"Argument must be an integer\\n\", exit_code=1,\n        )"
+  },
+  {
+    "end_line": 159,
+    "hash": "cbf1b8d09ccf4f4a604bb24cc735604dacc0f37dfadec5f724c19fe1f9fc2dfb",
+    "id": "tests/test_factorial.py:154-159",
+    "name": "TestRouteCountCLI.test_missing_input_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 154,
+    "text": "    def test_missing_input_is_rejected(self):\n        self.assert_cli_result(\n            [\"route-count\"], stdout=\"\",\n            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n            exit_code=1,\n        )"
+  },
+  {
+    "end_line": 166,
+    "hash": "aec75f2bb70d7f5c493d26ce006852eff8e2b0a4507182eff98fe624eba54219",
+    "id": "tests/test_factorial.py:161-166",
+    "name": "TestRouteCountCLI.test_extra_argument_is_rejected",
+    "path": "tests/test_factorial.py",
+    "start_line": 161,
+    "text": "    def test_extra_argument_is_rejected(self):\n        self.assert_cli_result(\n            [\"route-count\", \"4\", \"extra\"], stdout=\"\",\n            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n            exit_code=1,\n        )"
+  }
+]

@@ -31,6 +31,7 @@ EXCLUDED_DIRS = {
     "generated", "htmlcov", "coverage", "logs", "cache", "tmp", "temp",
     "eggs", "__pypackages__",
     "users", "home", "documents", "downloads", "desktop",
+    "experiments", "evidence", "baseline", "baselines",
 }
 _SENSITIVE_NAME = re.compile(
     r"(?:^|[._-])(?:secrets?|credentials?|passwords?|tokens?|private|personal|"
@@ -50,6 +51,12 @@ def filtered_line(text: str) -> str:
         return "[REDACTED_SENSITIVE_LINE]"
     text = _LOCAL_PATH.sub("[REDACTED_PATH]", redact_secrets(text))
     return "".join(char if char.isprintable() or char == "\t" else "?" for char in text)
+
+
+def source_lines(text: str) -> list[str]:
+    """Physical Python lines: Unicode separators inside literals are not EOLs."""
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return lines[:-1] if lines[-1] == "" else lines
 
 
 def permitted_path(path: str, *, directory: bool = False) -> bool:
@@ -87,6 +94,15 @@ class _Scan:
     remaining_bytes: int = field(default_factory=lambda: MAX_SCAN_BYTES)
     truncated: bool = False
     skipped_files: int = 0
+
+
+@dataclass
+class SourceSnapshot:
+    """Bounded raw source for local parsing only; never expose in tools/traces."""
+
+    sources: dict[str, str] = field(repr=False)
+    truncated: bool
+    skipped_files: int
 
 
 class CodeDiscovery:
@@ -177,6 +193,23 @@ class CodeDiscovery:
         result["skipped_files"] = scan.skipped_files
         return result
 
+    def python_sources(self) -> SourceSnapshot:
+        """Reuse safe M5 reads without the clipping intended for model feedback."""
+        scan = _Scan()
+        sources = {}
+        for path in self._files(scan):
+            if Path(path).suffix.casefold() != ".py":
+                continue
+            if len(sources) >= MAX_FILES or scan.remaining_bytes <= 0:
+                scan.truncated = True
+                break
+            try:
+                sources[path] = self._text(path, scan)
+            except (DiscoveryError, OSError, ValueError, RuntimeError):
+                scan.skipped_files += 1
+                scan.truncated = True
+        return SourceSnapshot(sources, scan.truncated, scan.skipped_files)
+
     def read_lines(self, path: str, start_line: int, end_line: int) -> dict:
         if (type(start_line) is not int or type(end_line) is not int
                 or start_line < 1 or end_line < start_line or end_line - start_line >= MAX_LINES):
@@ -189,7 +222,7 @@ class CodeDiscovery:
         except (OSError, ValueError, RuntimeError):
             return self._read_error("read_failed")
         result = {"status": "success", "path": path, "lines": [], "truncated": False}
-        for number, line in enumerate(content.splitlines(), 1):
+        for number, line in enumerate(source_lines(content), 1):
             if number < start_line:
                 continue
             if number > end_line:
@@ -222,7 +255,7 @@ class CodeDiscovery:
                 scan.skipped_files += 1
                 scan.truncated = True
                 continue
-            for number, line in enumerate(content.splitlines(), 1):
+            for number, line in enumerate(source_lines(content), 1):
                 if query not in line:
                     continue
                 text = filtered_line(line)

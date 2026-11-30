@@ -1,0 +1,95 @@
+{
+  "actual_http": "blocked",
+  "model_calls": 3,
+  "provider_and_respan": "mocked",
+  "read_lines_feedback": {
+    "lines": [
+      {
+        "line_number": 1,
+        "text": "def multiply(a, b):"
+      },
+      {
+        "line_number": 2,
+        "text": "    return a * b"
+      }
+    ],
+    "path": "factorial.py",
+    "status": "success",
+    "truncated": false
+  },
+  "read_lines_tool_call_id": "lines_1",
+  "search_feedback": {
+    "matches": [
+      {
+        "end_line": 2,
+        "hash": "4a8e5142ec1d9d3347c211bce4c19773827b84ed041f1dd05410dc63541e5c93",
+        "name": "multiply",
+        "path": "factorial.py",
+        "score": 1.0,
+        "start_line": 1
+      },
+      {
+        "end_line": 11,
+        "hash": "24f0a579e36aeac27d193a910d38b9c99a9954b02556b2e5e1a2ee2aa7e80fef",
+        "name": "other",
+        "path": "factorial.py",
+        "score": 0.9428090415820636,
+        "start_line": 10
+      },
+      {
+        "end_line": 5,
+        "hash": "31534fde15258c05cb4eaa3c9a1256d0c3733857235f622f26f74e939a88198f",
+        "name": "apple",
+        "path": "factorial.py",
+        "score": 0.7385489458759965,
+        "start_line": 4
+      }
+    ],
+    "refresh": {
+      "embedded_blocks": 4,
+      "indexed_blocks": 4,
+      "indexed_files": 2,
+      "reused_blocks": 0,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "status": "success"
+  },
+  "search_tool_call_id": "semantic_1",
+  "semantic_trace_span": {
+    "latency": 0.0008896660292521119,
+    "log_type": "tool",
+    "metadata": {
+      "feedback_in_model_request": true,
+      "model_span_id": "5a3c20f3486a44f5a1ac8228fb4594b6",
+      "outcome": "success",
+      "round": 1,
+      "semantic_search": {
+        "result_count": 3,
+        "skipped_blocks": 0,
+        "skipped_files": 0,
+        "truncated": false
+      },
+      "tool_call_id": "semantic_1"
+    },
+    "model": "test/model",
+    "span_name": "search_semantic",
+    "span_parent_id": "a393b39d54894fe685979befb79fc291",
+    "span_unique_id": "71cdf5e347bc451fb02416c1a161709c",
+    "span_workflow_name": "icode.tools",
+    "start_time": "2026-11-30T12:34:00.436274+00:00",
+    "status_code": 200,
+    "timestamp": "2026-11-30T12:34:00.437164+00:00",
+    "trace_unique_id": "98ad0bc68f6a4978b39953c9c6bf6e3e",
+    "unique_id": "71cdf5e347bc451fb02416c1a161709c"
+  },
+  "subsequent_arguments": {
+    "end_line": 2,
+    "path": "factorial.py",
+    "start_line": 1
+  },
+  "subsequent_tool": "read_lines",
+  "test": "test_semantic_integration.TestSemanticIntegration.test_native_search_feedback_drives_next_read_lines_with_matching_ids"
+}

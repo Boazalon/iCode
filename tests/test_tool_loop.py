@@ -123,7 +123,7 @@ class TestToolLoop(unittest.TestCase):
         for payload in self.sent:
             self.assertEqual(payload["max_tokens"], 6000)
             self.assertEqual([t["function"]["name"] for t in payload["tools"]],
-                             ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file"])
+                             ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "search_semantic", "create_file"])
 
     def test_read_newline_metadata_and_exact_source_reach_next_http_request(self):
         for content in (b"", b"value = 1", b"value = 1\n", "# שלום\r\n".encode()):

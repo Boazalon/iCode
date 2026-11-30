@@ -1,0 +1,175 @@
+{
+  "after_answers": [
+    {
+      "end_line": 19,
+      "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+      "id": "calculator.py:7-19",
+      "name": "factorial",
+      "path": "calculator.py",
+      "start_line": 7
+    }
+  ],
+  "after_sha256": "cd7eed6933407f31b6d2e7fc07e526d3aa63e83adfe5696f4faa05ed779661f5",
+  "before_answers": [
+    {
+      "end_line": 17,
+      "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+      "id": "calculator.py:5-17",
+      "name": "factorial",
+      "path": "calculator.py",
+      "start_line": 5
+    }
+  ],
+  "before_sha256": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+  "content_unchanged": true,
+  "edit": "prepend two LF bytes in disposable copy only",
+  "explicit_refresh": {
+    "embedded_blocks": 3,
+    "indexed_blocks": 76,
+    "indexed_files": 5,
+    "reused_blocks": 73,
+    "skipped_blocks": 0,
+    "skipped_files": 0,
+    "status": "success",
+    "truncated": false
+  },
+  "explicit_refresh_ns": 121851834,
+  "path": "calculator.py",
+  "read_lines": {
+    "lines": [
+      {
+        "line_number": 7,
+        "text": "def factorial(n):"
+      },
+      {
+        "line_number": 8,
+        "text": "    \"\"\"Calculate the factorial of a non-negative integer n."
+      },
+      {
+        "line_number": 9,
+        "text": "    "
+      },
+      {
+        "line_number": 10,
+        "text": "    Args:"
+      },
+      {
+        "line_number": 11,
+        "text": "        n (int): A non-negative integer"
+      },
+      {
+        "line_number": 12,
+        "text": "        "
+      },
+      {
+        "line_number": 13,
+        "text": "    Returns:"
+      },
+      {
+        "line_number": 14,
+        "text": "        int: n! (the factorial of n)"
+      },
+      {
+        "line_number": 15,
+        "text": "    \"\"\""
+      },
+      {
+        "line_number": 16,
+        "text": "    result = 1"
+      },
+      {
+        "line_number": 17,
+        "text": "    for i in range(2, n + 1):"
+      },
+      {
+        "line_number": 18,
+        "text": "        result *= i"
+      },
+      {
+        "line_number": 19,
+        "text": "    return result"
+      }
+    ],
+    "path": "calculator.py",
+    "status": "success",
+    "truncated": false
+  },
+  "repeated_question": {
+    "accepted_block_ids": [
+      "calculator.py:7-19"
+    ],
+    "grep": {
+      "distinct_matching_blocks": 1,
+      "exit_code": 0,
+      "hit": true,
+      "lookup_ns": 10346625,
+      "matched_lines": 1,
+      "matches": [
+        {
+          "correct": true,
+          "end_line": 19,
+          "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+          "id": "calculator.py:7-19",
+          "line_number": 7,
+          "matching_line": "def factorial(n):",
+          "name": "factorial",
+          "path": "calculator.py",
+          "start_line": 7
+        }
+      ],
+      "raw_stdout": "4:def factorial(n):\n"
+    },
+    "grep_query": "def factorial",
+    "id": "q1",
+    "question": "Where is factorial defined?",
+    "semantic": {
+      "hit": true,
+      "lookup_ns": 8196750,
+      "matches": [
+        {
+          "correct": true,
+          "end_line": 19,
+          "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+          "id": "calculator.py:7-19",
+          "name": "factorial",
+          "path": "calculator.py",
+          "score": 0.7078977326226594,
+          "start_line": 7
+        },
+        {
+          "correct": false,
+          "end_line": 13,
+          "hash": "8f3c88b81ce2d9d8738fa644fcbe9a3bcf29122c68c7992b38623a73254dea92",
+          "id": "tests/test_factorial.py:13-13",
+          "name": "module.ImportFrom",
+          "path": "tests/test_factorial.py",
+          "score": 0.6374990106809855,
+          "start_line": 13
+        },
+        {
+          "correct": false,
+          "end_line": 5,
+          "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+          "id": "calculator.py:3-5",
+          "name": "module.Expr",
+          "path": "calculator.py",
+          "score": 0.5545271623328025,
+          "start_line": 3
+        }
+      ],
+      "refresh": {
+        "embedded_blocks": 0,
+        "indexed_blocks": 76,
+        "indexed_files": 5,
+        "reused_blocks": 76,
+        "skipped_blocks": 0,
+        "skipped_files": 0,
+        "status": "success",
+        "truncated": false
+      },
+      "refresh_ns": 16621041,
+      "total_ns": 24817791
+    },
+    "semantic_query": "Where is factorial defined?"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "accepted_block_ids": [
+    "calculator.py:20-42"
+  ],
+  "grep": {
+    "distinct_matching_blocks": 1,
+    "exit_code": 0,
+    "hit": true,
+    "lookup_ns": 12026584,
+    "matched_lines": 1,
+    "matches": [
+      {
+        "correct": true,
+        "end_line": 42,
+        "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+        "id": "calculator.py:20-42",
+        "line_number": 20,
+        "matching_line": "def combinations(n, k):",
+        "name": "combinations",
+        "path": "calculator.py",
+        "start_line": 20
+      }
+    ],
+    "raw_stdout": "17:def combinations(n, k):\n"
+  },
+  "grep_query": "def combinations",
+  "id": "q2",
+  "question": "Where is combinations defined?",
+  "semantic": {
+    "hit": true,
+    "lookup_ns": 8644709,
+    "matches": [
+      {
+        "correct": false,
+        "end_line": 3,
+        "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+        "id": "calculator.py:1-3",
+        "name": "module.Expr",
+        "path": "calculator.py",
+        "score": 0.5129300206275919,
+        "start_line": 1
+      },
+      {
+        "correct": true,
+        "end_line": 42,
+        "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+        "id": "calculator.py:20-42",
+        "name": "combinations",
+        "path": "calculator.py",
+        "score": 0.5126436220788924,
+        "start_line": 20
+      },
+      {
+        "correct": false,
+        "end_line": 22,
+        "hash": "00d5cfe506f841fe42b6c534f703d02ee80e17dd6d1d9e4be800038205edb548",
+        "id": "tests/test_combinations.py:19-22",
+        "name": "TestCombinationsFunction.calculate",
+        "path": "tests/test_combinations.py",
+        "score": 0.4732421729620585,
+        "start_line": 19
+      }
+    ],
+    "refresh": {
+      "embedded_blocks": 0,
+      "indexed_blocks": 76,
+      "indexed_files": 5,
+      "reused_blocks": 76,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "refresh_ns": 16461750,
+    "total_ns": 25106459
+  },
+  "semantic_query": "Where is combinations defined?"
+}

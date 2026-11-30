@@ -12,6 +12,7 @@ from harness.docker_test_runner import DockerTestResult, run_demo_tests
 from harness.discovery import CodeDiscovery
 from harness.file_creator import create_file as create_source_file
 from harness.patch_recovery import rejection_feedback
+from harness.semantic import SemanticIndex
 
 
 TOOL_DEFINITIONS = [
@@ -54,6 +55,13 @@ TOOL_DEFINITIONS = [
     {"type": "function", "function": {
         "name": "search_text",
         "description": "Search permitted workspace text for a case-sensitive literal; return relative path, line number and filtered matching line. No regex.",
+        "parameters": {"type": "object", "properties": {
+            "query": {"type": "string", "minLength": 1, "maxLength": 200}},
+            "required": ["query"], "additionalProperties": False},
+    }},
+    {"type": "function", "function": {
+        "name": "search_semantic",
+        "description": "Find Python code by meaning using a local CPU model. Refresh the index and return up to three distinct blocks with relative path, name, inclusive line range and cosine score; use read_lines to inspect them. No edit snapshot.",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string", "minLength": 1, "maxLength": 200}},
             "required": ["query"], "additionalProperties": False},
@@ -115,6 +123,7 @@ class WorkspaceTools:
         self.test_baseline = test_baseline
         self._snapshots: dict[str, FilePatch] = {}
         self.discovery = CodeDiscovery(workspace)
+        self.semantic = SemanticIndex(workspace)
 
     @staticmethod
     def _relative_path(path) -> bool:
@@ -227,6 +236,32 @@ class WorkspaceTools:
             if not isinstance(arguments, dict) or arguments.keys() != {"query"}:
                 return _error("invalid_arguments", "Provide query only.")
             return self.discovery.search_text(arguments["query"])
+        if name == "search_semantic":
+            if not isinstance(arguments, dict) or arguments.keys() != {"query"}:
+                return _error("invalid_arguments", "Provide query only.")
+            try:
+                result = self.semantic.search(arguments["query"])
+            except Exception:
+                return _error("semantic_failed", "Semantic search failed; no search matches are available.", matches=[])
+            if result["status"] == "error":
+                messages = {
+                    "invalid_arguments": "Provide a non-empty single-line query of at most 200 characters.",
+                    "query_too_long": "The query exceeds the local model token limit; shorten it.",
+                    "model_unavailable": "Local embedding model unavailable. Install optional semantic dependencies and prepare the pinned local snapshot; no download was attempted.",
+                    "model_mismatch": "The local embedding model does not match the pinned configuration.",
+                    "cache_unavailable": "Could not safely read or write the workspace semantic cache.",
+                    "unsafe_cache": "The workspace semantic cache contains an unsafe filesystem object.",
+                    "index_limit": "The semantic index exceeds its storage limit.",
+                    "embedding_failed": "Local embedding computation failed; no search matches are available.",
+                    "text_too_long": "An embedding input exceeds the local model token limit.",
+                    "semantic_failed": "Semantic search failed; no search matches are available.",
+                }
+                code = result.get("code")
+                code = code if code in messages else "semantic_failed"
+                return _error(code, messages[code], matches=[])
+            if result["refresh"]["indexed_blocks"] == 0:
+                result.update(code="index_empty", message="No searchable blocks were indexed. Check refresh coverage, or use list_files and search_text.")
+            return result
         fields = {"read_file": {"path"}, "apply_diff": {"path", "diff"},
                   "create_file": {"path", "content"}}[name]
         if (not isinstance(arguments, dict) or arguments.keys() != fields

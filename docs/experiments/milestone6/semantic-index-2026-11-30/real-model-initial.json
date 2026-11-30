@@ -1,0 +1,96 @@
+{
+  "add_edit_refresh": {
+    "embedded_blocks": 7,
+    "indexed_blocks": 9,
+    "indexed_files": 4,
+    "reused_blocks": 2,
+    "skipped_blocks": 0,
+    "skipped_files": 0,
+    "status": "success",
+    "truncated": false
+  },
+  "all_vectors_dimension": 384,
+  "all_vectors_normalized": true,
+  "delete_refresh": {
+    "embedded_blocks": 0,
+    "indexed_blocks": 8,
+    "indexed_files": 3,
+    "reused_blocks": 8,
+    "skipped_blocks": 0,
+    "skipped_files": 0,
+    "status": "success",
+    "truncated": false
+  },
+  "device": "cpu",
+  "exact_cached_vectors_preserved": true,
+  "initial_refresh": {
+    "embedded_blocks": 8,
+    "indexed_blocks": 8,
+    "indexed_files": 4,
+    "reused_blocks": 0,
+    "skipped_blocks": 1,
+    "skipped_files": 0,
+    "status": "success",
+    "truncated": true
+  },
+  "lazy_construction": true,
+  "model": {
+    "dimension": 384,
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_tokens": 256,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "network_attempts_after_probe": 0,
+  "os_network_denied": true,
+  "probe_errno": 1,
+  "python": "3.14.7",
+  "seconds": 6.738591542001814,
+  "single_synthetic_lookup": {
+    "matches": [
+      {
+        "end_line": 5,
+        "hash": "c33a908fac6bbc68bbc4ef6d0992214dbc03135d204f12be4ce6d890e897f288",
+        "path": "math.py",
+        "score": 0.7896246471047933,
+        "start_line": 3
+      },
+      {
+        "end_line": 8,
+        "hash": "58503bef65c62ed04279dcca0a154139c1e574aea5c321413eec60cab10e3e76",
+        "path": "math.py",
+        "score": 0.5210881731233546,
+        "start_line": 7
+      },
+      {
+        "end_line": 100,
+        "hash": "5f993f728c349ed6bd49fcea32dd0724576011390563430be6bdb08a87659733",
+        "path": "math.py",
+        "score": 0.3217893550768527,
+        "start_line": 78
+      }
+    ],
+    "refresh": {
+      "embedded_blocks": 0,
+      "indexed_blocks": 9,
+      "indexed_files": 4,
+      "reused_blocks": 9,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "status": "success"
+  },
+  "status": "passed",
+  "unchanged_refresh": {
+    "embedded_blocks": 0,
+    "indexed_blocks": 8,
+    "indexed_files": 4,
+    "reused_blocks": 8,
+    "skipped_blocks": 1,
+    "skipped_files": 0,
+    "status": "success",
+    "truncated": true
+  },
+  "unchanged_refresh_without_loading_model": true
+}

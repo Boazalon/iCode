@@ -1,0 +1,72 @@
+W1130 18:04:24.294000 87873 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6443.54it/s]
+iCode M6: frozen grep vs local semantic lookup
+Model: sentence-transformers/all-MiniLM-L6-v2
+Questions, answer blocks and timing rules were frozen before search.
+Corpus: 76 filtered blocks; visible tests included.
+Initial model load: 5.622330 s
+Initial indexing: 0.599893 s
+Search-process model reload: 5.061196 s
+Cached refresh before questions: 0.021131 s
+
+q1: Where is factorial defined?
+  Premarked answers: calculator.py:5-17
+  grep query: def factorial
+  grep: hit=True; lookup=13.596875 ms
+    1. calculator.py:5-17 factorial; correct=True
+  semantic query: Where is factorial defined?
+  semantic: hit=True; lookup=331.171417 ms
+    refresh=16.417250 ms; full call=347.588667 ms
+    1. calculator.py:5-17 factorial cosine=0.707898; correct=True
+    2. tests/test_factorial.py:13-13 module.ImportFrom cosine=0.637499; correct=False
+    3. calculator.py:1-3 module.Expr cosine=0.554527; correct=False
+
+q2: Where is combinations defined?
+  Premarked answers: calculator.py:20-42
+  grep query: def combinations
+  grep: hit=True; lookup=12.026584 ms
+    1. calculator.py:20-42 combinations; correct=True
+  semantic query: Where is combinations defined?
+  semantic: hit=True; lookup=8.644709 ms
+    refresh=16.461750 ms; full call=25.106459 ms
+    1. calculator.py:1-3 module.Expr cosine=0.512930; correct=False
+    2. calculator.py:20-42 combinations cosine=0.512644; correct=True
+    3. tests/test_combinations.py:19-22 TestCombinationsFunction.calculate cosine=0.473242; correct=False
+
+q3: Where does the program reject inputs below zero?
+  Premarked answers: factorial.py:8-30, factorial.py:31-53
+  grep query: negative
+  grep: hit=True; lookup=9.218917 ms
+    1. calculator.py:5-17 factorial; correct=False
+    2. factorial.py:8-30 main:8-30; correct=True
+    3. factorial.py:31-53 main:31-53; correct=True
+  semantic query: Where does the program reject inputs below zero?
+  semantic: hit=False; lookup=10.527376 ms
+    refresh=17.933333 ms; full call=28.460709 ms
+    1. tests/test_factorial.py:83-86 TestFactorialCLI.test_negative_input_is_rejected cosine=0.537067; correct=False
+    2. tests/test_factorial.py:136-140 TestRouteCountCLI.test_negative_input_is_rejected cosine=0.484055; correct=False
+    3. tests/test_factorial.py:98-103 TestFactorialCLI.test_missing_input_is_rejected cosine=0.470808; correct=False
+
+q4: Where does the program display each intermediate multiplication step?
+  Premarked answers: factorial.py:31-53
+  grep query: multiplication
+  grep: hit=False; lookup=11.715625 ms
+    (no matching blocks)
+  semantic query: Where does the program display each intermediate multiplication step?
+  semantic: hit=False; lookup=10.187707 ms
+    refresh=143.488084 ms; full call=153.675791 ms
+    1. calculator.py:1-3 module.Expr cosine=0.518232; correct=False
+    2. tests/test_factorial.py:71-75 TestFactorialCLI.test_verbose_before_number_prints_steps_then_result cosine=0.388882; correct=False
+    3. tests/test_factorial.py:65-69 TestFactorialCLI.test_verbose_after_number_prints_steps_then_result cosine=0.386498; correct=False
+
+grep: 3/4; total lookup=46.558001 ms; mean=11.639500 ms
+semantic: 2/4; total lookup=360.531209 ms; mean=90.132802 ms
+
+Line-shift check (same q1 queries):
+  calculator.py:5-17 -> calculator.py:7-19
+  same block content/hash: True
+  grep hit=True; semantic hit=True
+No provider calls; OS network denied. Single-pass measurements, no tuning.
+

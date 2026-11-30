@@ -1,0 +1,6 @@
+{
+  "docs/experiments/milestone6/semantic-index-2026-11-30/check_index.py": "49113cf56e87b350c8b5560877fcd8bb7ca6d10a798079bc03c3114d4db04272",
+  "harness/discovery.py": "33fcee46be4dbe4b30cf774a5e2fdbe07b56dbfb2896419d630b7d2f590b905a",
+  "harness/semantic.py": "254d9e91f433255e6eb953d98427f1daad45d4b65234b96e99215faddac8be82",
+  "tests/test_semantic.py": "d88777c477f87efb04f3281817badf94e0a625747833eec4abc639628174daac"
+}

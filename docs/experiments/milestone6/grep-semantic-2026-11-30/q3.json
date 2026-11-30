@@ -1,0 +1,101 @@
+{
+  "accepted_block_ids": [
+    "factorial.py:8-30",
+    "factorial.py:31-53"
+  ],
+  "grep": {
+    "distinct_matching_blocks": 11,
+    "exit_code": 0,
+    "hit": true,
+    "lookup_ns": 9218917,
+    "matched_lines": 18,
+    "matches": [
+      {
+        "correct": false,
+        "end_line": 17,
+        "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+        "id": "calculator.py:5-17",
+        "line_number": 6,
+        "matching_line": "    \"\"\"Calculate the factorial of a non-negative integer n.",
+        "name": "factorial",
+        "path": "calculator.py",
+        "start_line": 5
+      },
+      {
+        "correct": true,
+        "end_line": 30,
+        "hash": "b3b9a3813c4ee2c33ea700f52aff040859e4254b3160f23f2db7ce88d5c41530",
+        "id": "factorial.py:8-30",
+        "line_number": 21,
+        "matching_line": "            sys.exit(\"Argument must be non-negative\")",
+        "name": "main:8-30",
+        "path": "factorial.py",
+        "start_line": 8
+      },
+      {
+        "correct": true,
+        "end_line": 53,
+        "hash": "08f9686d1d131c942c90e3578dd12849a6e377bde625cfabc4e65b0532163485",
+        "id": "factorial.py:31-53",
+        "line_number": 32,
+        "matching_line": "            sys.exit(\"Argument must be non-negative\")",
+        "name": "main:31-53",
+        "path": "factorial.py",
+        "start_line": 31
+      }
+    ],
+    "raw_stdout": "5:    \"\"\"Calculate the factorial of a non-negative integer n.\n8:        n (int): A non-negative integer\n57:            sys.exit(\"Argument must be non-negative\")\n62:            sys.exit(\"Usage: factorial.py route-count <non-negative integer>\")\n68:            sys.exit(\"Argument must be non-negative\")\n75:        sys.exit(\"Usage: factorial.py <non-negative integer> [--verbose]\")\n81:        sys.exit(\"Argument must be non-negative\")\n153:    def test_negative_selection_is_rejected(self):\n154:        self.assert_rejected([\"5\", \"-1\"], \"Argument must be non-negative\")\n217:    def test_negative_input_is_rejected(self):\n219:            [\"-3\"], stdout=\"\", stderr=\"Argument must be non-negative\\n\", exit_code=1,\n232:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n238:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n244:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n257:    def test_negative_input_is_rejected(self):\n260:            stderr=\"Argument must be non-negative\\n\", exit_code=1,\n275:            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n281:            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n"
+  },
+  "grep_query": "negative",
+  "id": "q3",
+  "question": "Where does the program reject inputs below zero?",
+  "semantic": {
+    "hit": false,
+    "lookup_ns": 10527376,
+    "matches": [
+      {
+        "correct": false,
+        "end_line": 86,
+        "hash": "176acb6f1eb4b459e8a8380f6888d58b49c1d33de7f2773a6dca0332bfdb3b04",
+        "id": "tests/test_factorial.py:83-86",
+        "name": "TestFactorialCLI.test_negative_input_is_rejected",
+        "path": "tests/test_factorial.py",
+        "score": 0.5370671718623178,
+        "start_line": 83
+      },
+      {
+        "correct": false,
+        "end_line": 140,
+        "hash": "611d0335a509f9caebb340b7144baa8bf88f6dab37a172f5248f0ef4ee350af2",
+        "id": "tests/test_factorial.py:136-140",
+        "name": "TestRouteCountCLI.test_negative_input_is_rejected",
+        "path": "tests/test_factorial.py",
+        "score": 0.48405489618130804,
+        "start_line": 136
+      },
+      {
+        "correct": false,
+        "end_line": 103,
+        "hash": "ff8a21a3c2311ef8b0e8afa9f58a272532e77ea2079c328e2b7807130aeea2e1",
+        "id": "tests/test_factorial.py:98-103",
+        "name": "TestFactorialCLI.test_missing_input_is_rejected",
+        "path": "tests/test_factorial.py",
+        "score": 0.47080809989099054,
+        "start_line": 98
+      }
+    ],
+    "refresh": {
+      "embedded_blocks": 0,
+      "indexed_blocks": 76,
+      "indexed_files": 5,
+      "reused_blocks": 76,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "refresh_ns": 17933333,
+    "total_ns": 28460709
+  },
+  "semantic_query": "Where does the program reject inputs below zero?"
+}

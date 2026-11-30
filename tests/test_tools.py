@@ -50,7 +50,7 @@ class TestWorkspaceTools(unittest.TestCase):
 
     def test_native_definitions_with_strict_schemas(self):
         self.assertEqual([tool["function"]["name"] for tool in TOOL_DEFINITIONS],
-                         ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file"])
+                         ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "search_semantic", "create_file"])
         for tool in TOOL_DEFINITIONS:
             self.assertEqual(tool["type"], "function")
             schema = tool["function"]["parameters"]

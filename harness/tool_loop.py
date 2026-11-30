@@ -21,7 +21,14 @@ SYSTEM_PROMPT = (
     "You are a Python coding assistant working in a user-selected demo workspace. "
     "Discover paths using list_files with an empty argument object and search_text "
     "with a case-sensitive literal query. Use read_lines with path, start_line and "
-    "end_line for a one-based inclusive range. Discovery excludes sensitive/generated "
+    "end_line for a one-based inclusive range. Use search_semantic with a natural-language "
+    "query to find code by meaning. It refreshes a local index and returns up to three "
+    "distinct blocks with path, name, inclusive start_line/end_line and similarity score. "
+    "Read a returned range using read_lines before deciding what to inspect further. "
+    "Check semantic refresh.truncated, skipped_files and skipped_blocks for incomplete "
+    "coverage. index_empty means no blocks were indexed; model/cache/search errors "
+    "are local failures, not proof that code is absent. Use list_files/search_text "
+    "when semantic search is unavailable. Discovery excludes sensitive/generated "
     "files, filters sensitive content and bounds results; check truncated and "
     "skipped_files before assuming a search was exhaustive. Discovery does not "
     "capture a version for editing. "
@@ -243,6 +250,15 @@ def run_tool_loop(
                     # Explicit projection, never the query or raw result object.
                     ended["search_result"] = {key: result[key] for key in
                                               ("matches", "truncated", "skipped_files")}
+                if name == "search_semantic":
+                    coverage = result.get("refresh", {})
+                    ended["semantic_search"] = {
+                        "result_count": len(result.get("matches", [])),
+                        "code": result.get("code"),
+                    }
+                    for key in ("truncated", "skipped_files", "skipped_blocks"):
+                        if key in coverage:
+                            ended["semantic_search"][key] = coverage[key]
                 if "tests" in result:
                     tests = result["tests"]
                     ended.update(test_status=tests["status"], test_counts=tests["counts"],

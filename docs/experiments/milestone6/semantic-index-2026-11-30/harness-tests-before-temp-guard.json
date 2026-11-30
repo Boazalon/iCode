@@ -1,0 +1,11 @@
+{
+  "tests_run": 493,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 6.54280325002037,
+  "real_http": "blocked",
+  "dotenv": "disabled",
+  "docker": "mocked"
+}

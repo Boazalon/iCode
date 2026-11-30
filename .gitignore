@@ -1,6 +1,9 @@
 # Python virtual environment
 .venv/
 
+# Local embedding model, package caches and smoke-test scratch files
+.icode-cache/
+
 # Secrets
 .env
 .env.*

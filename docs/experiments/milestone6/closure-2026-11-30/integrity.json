@@ -1,0 +1,19 @@
+{
+  "protected_existing_files_unchanged": 549,
+  "all_harness_and_test_sources_unchanged_during_closure": true,
+  "prior_experiment_files_byte_preserved": 494,
+  "main_demo_byte_preserved": true,
+  "m7_manifest_sha256": "c9f3ba2536c45b1e5f698f22b298f72ccffa6e145020d43624a1dffebd87b41e",
+  "m7_frozen_files_verified": 5,
+  "m7_request_sha256_verified": true,
+  "comparison_definitions_and_results_preserved": true,
+  "comparison_not_rerun": true,
+  "accepted_hits": {
+    "grep": 3,
+    "semantic": 2
+  },
+  "model_artifacts_verified": 10,
+  "existing_package_versions_unchanged": 51,
+  "cache_weights_secrets_private_evidence_ignored": true,
+  "parent_commit": "3d0ec86ceb454096815dff55b158c1376dbe5c38"
+}

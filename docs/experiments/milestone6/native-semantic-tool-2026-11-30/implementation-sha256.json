@@ -1,0 +1,10 @@
+{
+  "harness/discovery.py": "3e7a2ed848bf7258282586151dd656a7d976177aca97d06f182f01992a04ba98",
+  "harness/semantic.py": "a803bbf09ecaccf5231704c34f30747a63406d0ef0d7522881a24549ffaef458",
+  "harness/tool_loop.py": "c8f204b6857c823579751ba746a1af370a5c946b22bbf3a7d190aa1f91e627be",
+  "harness/tools.py": "c8087a0e5e73a24cc4c7c19417c0f448c909d15d0c57e7667181cedb87012262",
+  "harness/tracing.py": "002213934797aae9917953f230255282bae62406e2767ddb9b5dc22c37972a90",
+  "tests/test_semantic_integration.py": "25eeb12225b02c90ed1de70e0aa0b891be2a946335e29eb9d8e4818d4d58923f",
+  "tests/test_tool_loop.py": "7d30bf562973b18317e0fe87ef8f28c253fd889a771c416cfcefe492ea544d71",
+  "tests/test_tools.py": "89b335ac24b271aa100f2badae4ea1064b72db25b1b067e07c608f9703e3f7f6"
+}

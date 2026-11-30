@@ -1,7 +1,13 @@
 # iCode
 
-Educational Python coding harness for Assignment 2, Exercise 1. Current scope:
-Milestones 1–4 have verified functionality. M4 includes demo tests, structured
+Educational Python coding harness for Assignment 2, Exercise 1. Verified scope
+now includes M6: local CPU embeddings, a refreshed JSON index and the native
+`search_semantic` tool. The accepted comparison remains grep **3/4** versus
+semantic **2/4**. Final closure passed **515 Harness tests** and **44 isolated
+demo tests**; see the [M6 release verification](docs/experiments/milestone6/closure-2026-11-30/README.md).
+M7 has not started, and its frozen baseline is preserved.
+
+Earlier milestone history: M4 includes demo tests, structured
 results, isolated Docker execution, test protection, explicit run_tests and
 automatic full-suite verification after approved tools-mode diffs. Iterative
 repair is verified with mocked integration and a successful live DeepSeek V3.2
@@ -12,7 +18,7 @@ supports whole-file generation, approved single-file Unified Diff edits, a bound
 tool loop and minimal Respan tracing. The native-tools live edit, isolated behavior
 checks, low-call-limit run and student-observed Respan trace are recorded in the
 [Milestone 3 closure](docs/experiments/milestone3/README.md). M4 is saved in
-`fef6a5b`; the local origin/main ref and its push reflog match that commit.
+`fef6a5b`; its historical closure records the corresponding push verification.
 The first M5 components add bounded code discovery, filtered search traces and
 approved create-only Python source files. The student completed an exploratory
 three-run source split through iCode; the exact two-file result passed all 30
@@ -23,13 +29,15 @@ and its tests are promoted to the main demo. Independent Docker replay and the
 promoted copy passed all 44 tests; all 465 Harness tests passed. The
 [M5 closure](docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/README.md)
 preserves the clean pre-feature baseline for M7, earlier failures and trace status.
-Git save, final video and the separate M7 comparison remain outstanding.
+M5 is saved in `3d0ec86`. Final video and the separate M7 comparison remain outstanding.
 The combinatorial calculator replaces the unimplemented RoutePlanner plan.
 Final video/submission work remains separate.
 
 ## Setup and use
 
-Use Python 3.10 or later, Git, and a virtual environment with the packages in
+For a fresh environment, see the [installation guide](docs/installation.md),
+including pinned local model preparation that preserves experiment evidence.
+Base-only use needs Python 3.10 or later, Git, and a virtual environment with the packages in
 `requirements.txt`. Configure `OPENROUTER_API_KEY` in the environment or a local
 ignored `.env` file; never commit credentials. See `.env.example`.
 
@@ -57,7 +65,7 @@ It is a usage example, not an offline test command. Enter a small change request
 for the existing `factorial.py`, such as including the negative input value in
 its error message. No file content is automatically placed in the initial prompt.
 The model can call `read_file`, `apply_diff`, `run_tests`, `list_files`,
-`read_lines`, `search_text` and `create_file`.
+`read_lines`, `search_text`, `search_semantic` and `create_file`.
 It must request `read_file` before `apply_diff`. Read results preserve
 source text exactly and include `ends_with_newline`; tools instructions explain
 the corresponding EOF marker. The workspace is chosen
@@ -168,6 +176,7 @@ contents. The model obtains paths through its tools:
 | `list_files` | `{}` | Sorted relative text/source paths, including subdirectories |
 | `read_lines` | `{"path":"src/math.py","start_line":2,"end_line":8}` | One-based inclusive line numbers and filtered text |
 | `search_text` | `{"query":"factorial"}` | Case-sensitive literal matches with relative path, line number and filtered matching line |
+| `search_semantic` | `{"query":"where are intermediate multiplication steps printed?"}` | Up to three distinct blocks with relative path, name, inclusive range, cosine score and refresh coverage |
 
 Each matching line appears once. An empty result is a successful lookup, distinct
 from invalid arguments or a read error. Inspect `truncated` before treating a
@@ -193,6 +202,54 @@ is at most 200 characters and relative paths at most 240 characters. Incomplete
 scans/results and clipped lines set `truncated`; oversized/unsupported files are
 skipped in searches and return controlled errors for direct reads. No discovery
 tool executes code, modifies files or makes an HTTP request.
+
+## Local semantic search
+
+`harness.semantic.SemanticIndex` provides `refresh()` and
+`search(query, limit=3)` as a local Python API. The native
+`search_semantic({"query":"..."})` tool delegates to this engine using the default
+top three. It accepts query only; the workspace and search limits cannot be
+overridden by the model. Construction does not import the ML libraries or load
+weights; semantic computation loads the pinned local MiniLM model on CPU with
+offline-only settings. Install the optional dependencies from
+`requirements-semantic.txt` and prepare the pinned local snapshot using the
+[fresh installation guide](docs/installation.md). The earlier
+[runtime verification](docs/experiments/milestone6/local-embedding-smoke-2026-11-30/README.md)
+is historical evidence, not an installation script to rerun.
+
+AST-based functions/short blocks fit both 40 lines and 256 tokenizer tokens,
+including special tokens. Single lines that cannot fit are omitted explicitly.
+Only filtered Python source is embedded. Discovery also excludes experiment,
+evidence and baseline directories. Every search refreshes a workspace-specific
+`.icode-cache/index.json`: unchanged files reuse their vectors, while edits,
+additions and deletions update the current line ranges. JSON contains hashes,
+model/chunking versions and vectors, without raw snippets. Results contain
+distinct relative paths/ranges, current AST block names, hashes and cosine scores. Check refresh
+`truncated`, `skipped_files` and `skipped_blocks` before assuming full coverage.
+
+See [ADR 017](docs/decisions/017-semantic-index-and-refresh.md) and
+[index verification](docs/experiments/milestone6/semantic-index-2026-11-30/README.md).
+Use a returned path/start_line/end_line with `read_lines` to inspect the code.
+Names use qualified functions/methods (for example `Calculator.multiply`) or
+generic module-statement labels; split blocks include their range. Names are
+regenerated from the current AST even when cached vectors are reused. All
+discovery/indexing line numbers count physical Python lines, including CRLF;
+Unicode separators inside string literals do not move subsequent line numbers.
+Neither search nor read_lines captures an edit snapshot.
+
+An empty index returns success, `code=index_empty`, empty matches and an
+explanation. Missing local model/dependencies, cache failures and search failures
+return controlled errors and fixed messages, with no automatic download. The
+model may fall back to list_files/search_text. Semantic search spans contain
+only counts/coverage, controlled codes, IDs, timing and feedback-delivery status.
+Their query, names, paths, code and vectors are never exported to Respan.
+See [ADR 018](docs/decisions/018-native-semantic-search-tool.md) and
+[mocked native verification](docs/experiments/milestone6/native-semantic-tool-2026-11-30/README.md).
+The [frozen four-question comparison](docs/experiments/milestone6/grep-semantic-2026-11-30/README.md)
+recorded **grep 3/4** and **semantic search 2/4** on the same 76 filtered blocks.
+Both fixed queries and premarked answers were preserved. The report includes
+lookup/setup/refresh timings and a successful experiment-only line shift from
+`calculator.py:5–17` to `7–19`. The main demo and M7 baseline were unchanged.
 
 ## Create a new source file (M5 component)
 

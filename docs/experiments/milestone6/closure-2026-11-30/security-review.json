@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "files_reviewed_before_this_report": 83,
+  "credential_or_private_key_matches": 0,
+  "real_personal_path_matches": 0,
+  "signed_private_url_matches": 0,
+  "reviewed_synthetic_findings": [
+    {
+      "file": "tests/test_semantic.py",
+      "line": 192,
+      "category": "absolute_user_path",
+      "review": "synthetic unit-test fixture; no actual personal path"
+    },
+    {
+      "file": "tests/test_semantic_integration.py",
+      "line": 170,
+      "category": "absolute_user_path",
+      "review": "synthetic unit-test fixture; no actual personal path"
+    }
+  ],
+  "no_weights_cache_dependencies_env_or_private_logs": true,
+  "no_actual_embedding_vector_payloads": true,
+  "only_explicit_allowlisted_m6_files_to_stage": true,
+  "unrelated_untracked_files_excluded": [
+    "demo_workspace/.gitkeep",
+    "tests/.gitkeep",
+    "docs/experiments/milestone1/factorial.incomplete.txt"
+  ],
+  "active_git_hooks": [],
+  "frozen_evidence_whitespace": "Hash-verified original baseline/after source, grep-input.txt and run-console.txt preserve their original whitespace; only those evidence paths are excluded from the new-source whitespace check."
+}

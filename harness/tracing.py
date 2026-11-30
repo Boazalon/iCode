@@ -142,9 +142,10 @@ class RunTrace:
                 self._started.pop(span_id, None)
                 return
             for previous in self.logs:
-                if (previous["span_name"] == "search_text"
+                if (previous["span_name"] in ("search_text", "search_semantic")
                         and previous["metadata"]["round"] < round_number
-                        and "search_result" in previous["metadata"]):
+                        and ((previous["span_name"] == "search_text" and "search_result" in previous["metadata"])
+                             or previous["span_name"] == "search_semantic")):
                     previous["metadata"]["feedback_in_model_request"] = True
             row = self._end(span_id, event["outcome"])
             if row is not None:
@@ -154,7 +155,7 @@ class RunTrace:
                         row[key] = value
         elif kind == "tool_start":
             name = event["tool"] if event["tool"] in (
-                "read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file") else "unknown_tool"
+                "read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "search_semantic", "create_file") else "unknown_tool"
             call_id = _label(event["tool_call_id"], "omitted_id")
             self._active_tools[(round_number, event["tool_call_id"])] = self._start(
                 "tool", name, self.root_id, {"round": round_number,
@@ -167,6 +168,25 @@ class RunTrace:
                 row["metadata"].update(test_trigger=event["test_trigger"], test_status="unverified")
         elif kind == "tool_end":
             row = self._end(self._active_tools[(round_number, event["tool_call_id"])], event["outcome"])
+            if row is not None and row["span_name"] == "search_semantic":
+                # Only primitive counts and controlled codes; never copy matches.
+                raw = event.get("semantic_search")
+                metadata = {}
+                if isinstance(raw, dict):
+                    for key, limit in (("result_count", 3), ("skipped_files", 4096), ("skipped_blocks", 2 * 1024 * 1024)):
+                        value = raw.get(key)
+                        if type(value) is int and 0 <= value <= limit:
+                            metadata[key] = value
+                    if type(raw.get("truncated")) is bool:
+                        metadata["truncated"] = raw["truncated"]
+                    if isinstance(raw.get("code"), str) and raw["code"] in {
+                        "index_empty", "invalid_arguments", "query_too_long", "model_unavailable",
+                        "model_mismatch", "cache_unavailable", "unsafe_cache", "index_limit",
+                        "embedding_failed", "text_too_long", "semantic_failed", "tests_changed",
+                    }:
+                        metadata["code"] = raw["code"]
+                row["metadata"]["semantic_search"] = metadata
+                row["metadata"]["feedback_in_model_request"] = False
             if row is not None and row["span_name"] == "search_text" and event["outcome"] == "success":
                 evidence = _search_evidence(event.get("search_result"),
                                             MAX_RUN_SEARCH_TRACE_BYTES - self._search_bytes)

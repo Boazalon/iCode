@@ -1,0 +1,570 @@
+{
+  "corpus_blocks": 76,
+  "corpus_sha256": "339ce72789bb8140375f6e3d37e3e94650591c7b5f2802b859cc0e24452d4f54",
+  "created_at_utc": "2026-11-30T16:04:26.497918+00:00",
+  "definition_sha256": "5d3f9f6be0492768a066f703c69d47380adb4a121fe091604ae1d1430cc75a4f",
+  "line_shift": {
+    "after_answers": [
+      {
+        "end_line": 19,
+        "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+        "id": "calculator.py:7-19",
+        "name": "factorial",
+        "path": "calculator.py",
+        "start_line": 7
+      }
+    ],
+    "after_sha256": "cd7eed6933407f31b6d2e7fc07e526d3aa63e83adfe5696f4faa05ed779661f5",
+    "before_answers": [
+      {
+        "end_line": 17,
+        "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+        "id": "calculator.py:5-17",
+        "name": "factorial",
+        "path": "calculator.py",
+        "start_line": 5
+      }
+    ],
+    "before_sha256": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+    "content_unchanged": true,
+    "edit": "prepend two LF bytes in disposable copy only",
+    "explicit_refresh": {
+      "embedded_blocks": 3,
+      "indexed_blocks": 76,
+      "indexed_files": 5,
+      "reused_blocks": 73,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "explicit_refresh_ns": 121851834,
+    "path": "calculator.py",
+    "read_lines": {
+      "lines": [
+        {
+          "line_number": 7,
+          "text": "def factorial(n):"
+        },
+        {
+          "line_number": 8,
+          "text": "    \"\"\"Calculate the factorial of a non-negative integer n."
+        },
+        {
+          "line_number": 9,
+          "text": "    "
+        },
+        {
+          "line_number": 10,
+          "text": "    Args:"
+        },
+        {
+          "line_number": 11,
+          "text": "        n (int): A non-negative integer"
+        },
+        {
+          "line_number": 12,
+          "text": "        "
+        },
+        {
+          "line_number": 13,
+          "text": "    Returns:"
+        },
+        {
+          "line_number": 14,
+          "text": "        int: n! (the factorial of n)"
+        },
+        {
+          "line_number": 15,
+          "text": "    \"\"\""
+        },
+        {
+          "line_number": 16,
+          "text": "    result = 1"
+        },
+        {
+          "line_number": 17,
+          "text": "    for i in range(2, n + 1):"
+        },
+        {
+          "line_number": 18,
+          "text": "        result *= i"
+        },
+        {
+          "line_number": 19,
+          "text": "    return result"
+        }
+      ],
+      "path": "calculator.py",
+      "status": "success",
+      "truncated": false
+    },
+    "repeated_question": {
+      "accepted_block_ids": [
+        "calculator.py:7-19"
+      ],
+      "grep": {
+        "distinct_matching_blocks": 1,
+        "exit_code": 0,
+        "hit": true,
+        "lookup_ns": 10346625,
+        "matched_lines": 1,
+        "matches": [
+          {
+            "correct": true,
+            "end_line": 19,
+            "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+            "id": "calculator.py:7-19",
+            "line_number": 7,
+            "matching_line": "def factorial(n):",
+            "name": "factorial",
+            "path": "calculator.py",
+            "start_line": 7
+          }
+        ],
+        "raw_stdout": "4:def factorial(n):\n"
+      },
+      "grep_query": "def factorial",
+      "id": "q1",
+      "question": "Where is factorial defined?",
+      "semantic": {
+        "hit": true,
+        "lookup_ns": 8196750,
+        "matches": [
+          {
+            "correct": true,
+            "end_line": 19,
+            "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+            "id": "calculator.py:7-19",
+            "name": "factorial",
+            "path": "calculator.py",
+            "score": 0.7078977326226594,
+            "start_line": 7
+          },
+          {
+            "correct": false,
+            "end_line": 13,
+            "hash": "8f3c88b81ce2d9d8738fa644fcbe9a3bcf29122c68c7992b38623a73254dea92",
+            "id": "tests/test_factorial.py:13-13",
+            "name": "module.ImportFrom",
+            "path": "tests/test_factorial.py",
+            "score": 0.6374990106809855,
+            "start_line": 13
+          },
+          {
+            "correct": false,
+            "end_line": 5,
+            "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+            "id": "calculator.py:3-5",
+            "name": "module.Expr",
+            "path": "calculator.py",
+            "score": 0.5545271623328025,
+            "start_line": 3
+          }
+        ],
+        "refresh": {
+          "embedded_blocks": 0,
+          "indexed_blocks": 76,
+          "indexed_files": 5,
+          "reused_blocks": 76,
+          "skipped_blocks": 0,
+          "skipped_files": 0,
+          "status": "success",
+          "truncated": false
+        },
+        "refresh_ns": 16621041,
+        "total_ns": 24817791
+      },
+      "semantic_query": "Where is factorial defined?"
+    }
+  },
+  "model": {
+    "dimension": 384,
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_tokens": 256,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "os_network_denied": true,
+  "protocol_sha256": "a1ade1a12e0a9753fb5786653e6bd9f2473ca40d47bd1ff76c651873bbf7f8a6",
+  "questions": [
+    {
+      "accepted_block_ids": [
+        "calculator.py:5-17"
+      ],
+      "grep": {
+        "distinct_matching_blocks": 1,
+        "exit_code": 0,
+        "hit": true,
+        "lookup_ns": 13596875,
+        "matched_lines": 1,
+        "matches": [
+          {
+            "correct": true,
+            "end_line": 17,
+            "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+            "id": "calculator.py:5-17",
+            "line_number": 5,
+            "matching_line": "def factorial(n):",
+            "name": "factorial",
+            "path": "calculator.py",
+            "start_line": 5
+          }
+        ],
+        "raw_stdout": "4:def factorial(n):\n"
+      },
+      "grep_query": "def factorial",
+      "id": "q1",
+      "question": "Where is factorial defined?",
+      "semantic": {
+        "hit": true,
+        "lookup_ns": 331171417,
+        "matches": [
+          {
+            "correct": true,
+            "end_line": 17,
+            "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+            "id": "calculator.py:5-17",
+            "name": "factorial",
+            "path": "calculator.py",
+            "score": 0.7078977326226594,
+            "start_line": 5
+          },
+          {
+            "correct": false,
+            "end_line": 13,
+            "hash": "8f3c88b81ce2d9d8738fa644fcbe9a3bcf29122c68c7992b38623a73254dea92",
+            "id": "tests/test_factorial.py:13-13",
+            "name": "module.ImportFrom",
+            "path": "tests/test_factorial.py",
+            "score": 0.6374990106809855,
+            "start_line": 13
+          },
+          {
+            "correct": false,
+            "end_line": 3,
+            "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+            "id": "calculator.py:1-3",
+            "name": "module.Expr",
+            "path": "calculator.py",
+            "score": 0.5545271623328025,
+            "start_line": 1
+          }
+        ],
+        "refresh": {
+          "embedded_blocks": 0,
+          "indexed_blocks": 76,
+          "indexed_files": 5,
+          "reused_blocks": 76,
+          "skipped_blocks": 0,
+          "skipped_files": 0,
+          "status": "success",
+          "truncated": false
+        },
+        "refresh_ns": 16417250,
+        "total_ns": 347588667
+      },
+      "semantic_query": "Where is factorial defined?"
+    },
+    {
+      "accepted_block_ids": [
+        "calculator.py:20-42"
+      ],
+      "grep": {
+        "distinct_matching_blocks": 1,
+        "exit_code": 0,
+        "hit": true,
+        "lookup_ns": 12026584,
+        "matched_lines": 1,
+        "matches": [
+          {
+            "correct": true,
+            "end_line": 42,
+            "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+            "id": "calculator.py:20-42",
+            "line_number": 20,
+            "matching_line": "def combinations(n, k):",
+            "name": "combinations",
+            "path": "calculator.py",
+            "start_line": 20
+          }
+        ],
+        "raw_stdout": "17:def combinations(n, k):\n"
+      },
+      "grep_query": "def combinations",
+      "id": "q2",
+      "question": "Where is combinations defined?",
+      "semantic": {
+        "hit": true,
+        "lookup_ns": 8644709,
+        "matches": [
+          {
+            "correct": false,
+            "end_line": 3,
+            "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+            "id": "calculator.py:1-3",
+            "name": "module.Expr",
+            "path": "calculator.py",
+            "score": 0.5129300206275919,
+            "start_line": 1
+          },
+          {
+            "correct": true,
+            "end_line": 42,
+            "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+            "id": "calculator.py:20-42",
+            "name": "combinations",
+            "path": "calculator.py",
+            "score": 0.5126436220788924,
+            "start_line": 20
+          },
+          {
+            "correct": false,
+            "end_line": 22,
+            "hash": "00d5cfe506f841fe42b6c534f703d02ee80e17dd6d1d9e4be800038205edb548",
+            "id": "tests/test_combinations.py:19-22",
+            "name": "TestCombinationsFunction.calculate",
+            "path": "tests/test_combinations.py",
+            "score": 0.4732421729620585,
+            "start_line": 19
+          }
+        ],
+        "refresh": {
+          "embedded_blocks": 0,
+          "indexed_blocks": 76,
+          "indexed_files": 5,
+          "reused_blocks": 76,
+          "skipped_blocks": 0,
+          "skipped_files": 0,
+          "status": "success",
+          "truncated": false
+        },
+        "refresh_ns": 16461750,
+        "total_ns": 25106459
+      },
+      "semantic_query": "Where is combinations defined?"
+    },
+    {
+      "accepted_block_ids": [
+        "factorial.py:8-30",
+        "factorial.py:31-53"
+      ],
+      "grep": {
+        "distinct_matching_blocks": 11,
+        "exit_code": 0,
+        "hit": true,
+        "lookup_ns": 9218917,
+        "matched_lines": 18,
+        "matches": [
+          {
+            "correct": false,
+            "end_line": 17,
+            "hash": "0f0ccd1eff9d0a14621d0a44c21ed5ed92e2abbffbe94472b57392247a29c4b0",
+            "id": "calculator.py:5-17",
+            "line_number": 6,
+            "matching_line": "    \"\"\"Calculate the factorial of a non-negative integer n.",
+            "name": "factorial",
+            "path": "calculator.py",
+            "start_line": 5
+          },
+          {
+            "correct": true,
+            "end_line": 30,
+            "hash": "b3b9a3813c4ee2c33ea700f52aff040859e4254b3160f23f2db7ce88d5c41530",
+            "id": "factorial.py:8-30",
+            "line_number": 21,
+            "matching_line": "            sys.exit(\"Argument must be non-negative\")",
+            "name": "main:8-30",
+            "path": "factorial.py",
+            "start_line": 8
+          },
+          {
+            "correct": true,
+            "end_line": 53,
+            "hash": "08f9686d1d131c942c90e3578dd12849a6e377bde625cfabc4e65b0532163485",
+            "id": "factorial.py:31-53",
+            "line_number": 32,
+            "matching_line": "            sys.exit(\"Argument must be non-negative\")",
+            "name": "main:31-53",
+            "path": "factorial.py",
+            "start_line": 31
+          }
+        ],
+        "raw_stdout": "5:    \"\"\"Calculate the factorial of a non-negative integer n.\n8:        n (int): A non-negative integer\n57:            sys.exit(\"Argument must be non-negative\")\n62:            sys.exit(\"Usage: factorial.py route-count <non-negative integer>\")\n68:            sys.exit(\"Argument must be non-negative\")\n75:        sys.exit(\"Usage: factorial.py <non-negative integer> [--verbose]\")\n81:        sys.exit(\"Argument must be non-negative\")\n153:    def test_negative_selection_is_rejected(self):\n154:        self.assert_rejected([\"5\", \"-1\"], \"Argument must be non-negative\")\n217:    def test_negative_input_is_rejected(self):\n219:            [\"-3\"], stdout=\"\", stderr=\"Argument must be non-negative\\n\", exit_code=1,\n232:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n238:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n244:            stderr=\"Usage: factorial.py <non-negative integer> [--verbose]\\n\",\n257:    def test_negative_input_is_rejected(self):\n260:            stderr=\"Argument must be non-negative\\n\", exit_code=1,\n275:            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n281:            stderr=\"Usage: factorial.py route-count <non-negative integer>\\n\",\n"
+      },
+      "grep_query": "negative",
+      "id": "q3",
+      "question": "Where does the program reject inputs below zero?",
+      "semantic": {
+        "hit": false,
+        "lookup_ns": 10527376,
+        "matches": [
+          {
+            "correct": false,
+            "end_line": 86,
+            "hash": "176acb6f1eb4b459e8a8380f6888d58b49c1d33de7f2773a6dca0332bfdb3b04",
+            "id": "tests/test_factorial.py:83-86",
+            "name": "TestFactorialCLI.test_negative_input_is_rejected",
+            "path": "tests/test_factorial.py",
+            "score": 0.5370671718623178,
+            "start_line": 83
+          },
+          {
+            "correct": false,
+            "end_line": 140,
+            "hash": "611d0335a509f9caebb340b7144baa8bf88f6dab37a172f5248f0ef4ee350af2",
+            "id": "tests/test_factorial.py:136-140",
+            "name": "TestRouteCountCLI.test_negative_input_is_rejected",
+            "path": "tests/test_factorial.py",
+            "score": 0.48405489618130804,
+            "start_line": 136
+          },
+          {
+            "correct": false,
+            "end_line": 103,
+            "hash": "ff8a21a3c2311ef8b0e8afa9f58a272532e77ea2079c328e2b7807130aeea2e1",
+            "id": "tests/test_factorial.py:98-103",
+            "name": "TestFactorialCLI.test_missing_input_is_rejected",
+            "path": "tests/test_factorial.py",
+            "score": 0.47080809989099054,
+            "start_line": 98
+          }
+        ],
+        "refresh": {
+          "embedded_blocks": 0,
+          "indexed_blocks": 76,
+          "indexed_files": 5,
+          "reused_blocks": 76,
+          "skipped_blocks": 0,
+          "skipped_files": 0,
+          "status": "success",
+          "truncated": false
+        },
+        "refresh_ns": 17933333,
+        "total_ns": 28460709
+      },
+      "semantic_query": "Where does the program reject inputs below zero?"
+    },
+    {
+      "accepted_block_ids": [
+        "factorial.py:31-53"
+      ],
+      "grep": {
+        "distinct_matching_blocks": 0,
+        "exit_code": 1,
+        "hit": false,
+        "lookup_ns": 11715625,
+        "matched_lines": 0,
+        "matches": [],
+        "raw_stdout": ""
+      },
+      "grep_query": "multiplication",
+      "id": "q4",
+      "question": "Where does the program display each intermediate multiplication step?",
+      "semantic": {
+        "hit": false,
+        "lookup_ns": 10187707,
+        "matches": [
+          {
+            "correct": false,
+            "end_line": 3,
+            "hash": "c267bbbb931efe84fdce762e162d6fd6acd245d3d50e0db45032274ec270f5fb",
+            "id": "calculator.py:1-3",
+            "name": "module.Expr",
+            "path": "calculator.py",
+            "score": 0.5182324934891203,
+            "start_line": 1
+          },
+          {
+            "correct": false,
+            "end_line": 75,
+            "hash": "daa8a1e2ff8e98cf84c2be604a7c9ae7f52dd3b645ccfdba169a381fa1a45dbe",
+            "id": "tests/test_factorial.py:71-75",
+            "name": "TestFactorialCLI.test_verbose_before_number_prints_steps_then_result",
+            "path": "tests/test_factorial.py",
+            "score": 0.3888818189408352,
+            "start_line": 71
+          },
+          {
+            "correct": false,
+            "end_line": 69,
+            "hash": "a2e4ff8875f05333d2bf0f5871643e20858f6f625e7a46cf0c5048ca7ee8da59",
+            "id": "tests/test_factorial.py:65-69",
+            "name": "TestFactorialCLI.test_verbose_after_number_prints_steps_then_result",
+            "path": "tests/test_factorial.py",
+            "score": 0.3864977781427466,
+            "start_line": 65
+          }
+        ],
+        "refresh": {
+          "embedded_blocks": 0,
+          "indexed_blocks": 76,
+          "indexed_files": 5,
+          "reused_blocks": 76,
+          "skipped_blocks": 0,
+          "skipped_files": 0,
+          "status": "success",
+          "truncated": false
+        },
+        "refresh_ns": 143488084,
+        "total_ns": 153675791
+      },
+      "semantic_query": "Where does the program display each intermediate multiplication step?"
+    }
+  ],
+  "search_setup": {
+    "cached_refresh": {
+      "embedded_blocks": 0,
+      "indexed_blocks": 76,
+      "indexed_files": 5,
+      "reused_blocks": 76,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "cached_refresh_ns": 21131000,
+    "model_reload_ns": 5061196208
+  },
+  "setup": {
+    "created_at_utc": "2026-11-30T16:02:58.348511+00:00",
+    "index": {
+      "embedded_blocks": 76,
+      "indexed_blocks": 76,
+      "indexed_files": 5,
+      "reused_blocks": 0,
+      "skipped_blocks": 0,
+      "skipped_files": 0,
+      "status": "success",
+      "truncated": false
+    },
+    "initial_index_ns": 599892875,
+    "machine": "arm64",
+    "macos": "27.0.1",
+    "model": {
+      "dimension": 384,
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "max_tokens": 256,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "model_load_ns": 5622330334,
+    "python": "3.14.7",
+    "queries_executed": 0,
+    "versions": {
+      "numpy": "2.5.5",
+      "sentence-transformers": "6.3.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0",
+      "transformers": "5.24.1"
+    }
+  },
+  "summary": {
+    "grep": {
+      "hits": 3,
+      "lookup_total_ns": 46558001
+    },
+    "semantic": {
+      "hits": 2,
+      "lookup_total_ns": 360531209
+    }
+  }
+}

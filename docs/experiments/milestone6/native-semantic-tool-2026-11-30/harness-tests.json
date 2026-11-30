@@ -1,0 +1,14 @@
+{
+  "tests_run": 515,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 5.994418458023574,
+  "new_integration_tests": 20,
+  "previous_tests": 495,
+  "real_http": "blocked",
+  "dotenv": "disabled",
+  "docker": "mocked",
+  "real_model_inference": "not used in this stage; verified previously"
+}

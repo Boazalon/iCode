@@ -1,0 +1,40 @@
+{
+  "python": "3.14.7",
+  "original_python_unchanged": true,
+  "existing_package_versions_unchanged": true,
+  "harness_tests_demo_source_sha256_unchanged": true,
+  "before_venv": {
+    "logical_bytes": 15343650,
+    "allocated_bytes": 17928192,
+    "files": 1124
+  },
+  "after_venv": {
+    "logical_bytes": 1125049896,
+    "allocated_bytes": 1210560512,
+    "files": 36873
+  },
+  "added_venv_logical_bytes": 1109706246,
+  "added_venv_allocated_bytes": 1192632320,
+  "new_distributions": 44,
+  "model_artifact_bytes": 91567913,
+  "huggingface_cache": {
+    "logical_bytes": 91611108,
+    "allocated_bytes": 91656192,
+    "files": 26
+  },
+  "pip_cache": {
+    "logical_bytes": 218750107,
+    "allocated_bytes": 219353088,
+    "files": 264
+  },
+  "installation": {
+    "seconds": 53.417589415970724,
+    "exit_code": 0
+  },
+  "all_install_artifacts_wheels": true,
+  "base_commit": "3d0ec86ceb454096815dff55b158c1376dbe5c38",
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "prior_experiment_files_unchanged": 457,
+  "includes_m7_baseline_and_manifest": true,
+  "demo_files_unchanged": 5,
+  "changed_existing_sources": [
+    "harness/discovery.py",
+    "harness/semantic.py",
+    "harness/tool_loop.py",
+    "harness/tools.py",
+    "harness/tracing.py",
+    "tests/test_tool_loop.py",
+    "tests/test_tools.py"
+  ],
+  "protected_editor_methods_unchanged_from_git": [
+    "read_file",
+    "apply_diff",
+    "_rejected_patch",
+    "run_tests",
+    "create_file"
+  ],
+  "editor_file_creator_runner_modules_unchanged": true,
+  "prior_tests_changed_only_tool_name_assertions": [
+    "tests/test_tools.py",
+    "tests/test_tool_loop.py"
+  ],
+  "model_artifact_hashes_unchanged": 10,
+  "cache_and_weights_untracked": true,
+  "base_commit": "3d0ec86ceb454096815dff55b158c1376dbe5c38"
+}
