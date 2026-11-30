@@ -1,0 +1,25 @@
+{
+  "calculator.py": {
+    "sha256": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+    "bytes": 447,
+    "lines": 18,
+    "ends_with_lf": false,
+    "cr_bytes": 0,
+    "first_48_bytes_hex": "2222224d617468656d61746963616c2063616c63756c6174696f6e206c6f67696320666f722074686520666163746f72",
+    "last_48_bytes_hex": "322c206e202b2031293a0a2020202020202020726573756c74202a3d20690a2020202072657475726e20726573756c74",
+    "trailing_space_lines": [
+      8,
+      11
+    ]
+  },
+  "factorial.py": {
+    "sha256": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04",
+    "bytes": 1300,
+    "lines": 44,
+    "ends_with_lf": false,
+    "cr_bytes": 0,
+    "first_48_bytes_hex": "696d706f7274207379730a696d706f727420706174686c69620a0a232041646420746865207265736f6c766564206469",
+    "last_48_bytes_hex": "6f7269616c286e29290a0a6966205f5f6e616d655f5f203d3d20225f5f6d61696e5f5f223a0a202020206d61696e2829",
+    "trailing_space_lines": []
+  }
+}

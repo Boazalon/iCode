@@ -1,0 +1,73 @@
+{
+  "runs": [
+    {
+      "log": "deepseek-terminal-TKPQ8Y",
+      "trace_id": "95001e0d61b84f4bb12e571b423df1e3",
+      "model": "deepseek/deepseek-v3.2",
+      "model_calls": 12,
+      "stop_reason": "call_limit",
+      "patches_applied": 0,
+      "git_check_rejections": 3,
+      "git_hunk_lines": [
+        20,
+        19,
+        19
+      ],
+      "verification": "failed",
+      "reported_test_counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "original_log_sha256": "351515a670d71ed6b9d94e3fa356530bb0ca53f395d0b06b1d1e1742e0b70357",
+      "publication": "published-logs/deepseek-terminal-TKPQ8Y.redacted.txt",
+      "publication_sha256": "43171d68e08a686d79d02c4f2482a6840a1b5a0aa9c702c8753e14d7d5841a7e",
+      "exact_failed_diffs_available": false,
+      "root_cause": "Exact patch arguments unavailable; context rejection alone does not establish byte cause."
+    },
+    {
+      "log": "gpt41mini-terminal-5Golae",
+      "trace_id": "a8955059f53244e9811b814a24aa3e04",
+      "model": "openai/gpt-4.1-mini",
+      "model_calls": 12,
+      "stop_reason": "call_limit",
+      "patches_applied": 0,
+      "git_check_rejections": 2,
+      "git_hunk_lines": [
+        1,
+        1
+      ],
+      "verification": "unverified",
+      "reported_test_counts": null,
+      "original_log_sha256": "b7064da5224ea0b4b98bd21014a8edf66120eb89270bff8b86e653e1b8cc0411",
+      "publication": "published-logs/gpt41mini-terminal-5Golae.redacted.txt",
+      "publication_sha256": "d4d23be2864ba53e01752cd53b92f07435d080103f743f5c665440eb86c1f8cb",
+      "exact_failed_diffs_available": false,
+      "root_cause": "Exact patch arguments unavailable; context rejection alone does not establish byte cause."
+    },
+    {
+      "log": "deepseek-recovery-2ZWDaO",
+      "trace_id": "bdcd1167edad495199d691e1b0271e82",
+      "model": "deepseek/deepseek-v3.2",
+      "model_calls": 12,
+      "stop_reason": "call_limit",
+      "patches_applied": 0,
+      "git_check_rejections": 2,
+      "git_hunk_lines": [
+        14,
+        14
+      ],
+      "verification": "failed",
+      "reported_test_counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "original_log_sha256": "5915e23c19c5dacc32112ebef338f389cb708654560a090ff9bbc54eaca35e3d",
+      "publication": "published-logs/deepseek-recovery-2ZWDaO.redacted.txt",
+      "publication_sha256": "91a4a09b327c596588f37aa9a3c4cf3483ae6d353dce210294c88bc4c6b844c1",
+      "exact_failed_diffs_available": true,
+      "root_cause": "Missing source EOF marker confirmed by captured diffs and temporary replay."
+    }
+  ],
+  "comparison_note": "Historical exploratory failures use older source/runtime profiles; do not present as the future M7 controlled comparison.",
+  "raw_evidence": "Original logs/captures remain untouched and Git-ignored in their old experiment."
+}

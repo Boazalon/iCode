@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-30",
+  "status": "docker_verified_harness_has_two_stale_assertions",
+  "suite_timeout_seconds": 15,
+  "runs": [
+    {
+      "file": "run-1.json",
+      "mode": "explicit_15_seconds_before_change",
+      "status": "failed",
+      "reason": null,
+      "timeout_seconds": 15,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "complete": true,
+      "cleanup_ok": true,
+      "lifecycle_seconds": 7.021207,
+      "attach_seconds": [
+        4.311698
+      ],
+      "collector_seconds": 3.58,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "report_identical_to_verified_baseline": true,
+      "expected_complete_result": true
+    },
+    {
+      "file": "run-2.json",
+      "mode": "explicit_15_seconds_before_change",
+      "status": "failed",
+      "reason": null,
+      "timeout_seconds": 15,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "complete": true,
+      "cleanup_ok": true,
+      "lifecycle_seconds": 4.209761,
+      "attach_seconds": [
+        3.970917
+      ],
+      "collector_seconds": 3.561,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "report_identical_to_verified_baseline": true,
+      "expected_complete_result": true
+    },
+    {
+      "file": "run-3.json",
+      "mode": "explicit_15_seconds_before_change",
+      "status": "failed",
+      "reason": null,
+      "timeout_seconds": 15,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "complete": true,
+      "cleanup_ok": true,
+      "lifecycle_seconds": 4.216163,
+      "attach_seconds": [
+        3.982687
+      ],
+      "collector_seconds": 3.557,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "report_identical_to_verified_baseline": true,
+      "expected_complete_result": true
+    },
+    {
+      "file": "run-4.json",
+      "mode": "actual_default",
+      "status": "failed",
+      "reason": null,
+      "timeout_seconds": 15,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "complete": true,
+      "cleanup_ok": true,
+      "lifecycle_seconds": 5.24413,
+      "attach_seconds": [
+        4.634891
+      ],
+      "collector_seconds": 3.877,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "report_identical_to_verified_baseline": true,
+      "expected_complete_result": true
+    }
+  ],
+  "all_four_expected": true,
+  "main_demo_tests": "Unchanged; 30/30 passed during LF preparation.",
+  "harness_regression": {
+    "tests_run": 465,
+    "failures": [
+      "test_create_file_tool.TestCreateFileTool.test_cli_displays_creation_separately_from_patch_and_prints_automatic_tests",
+      "test_create_file_tool.TestCreateFileTool.test_creation_runs_same_suite_once_and_returns_feedback_with_original_id"
+    ],
+    "errors": [],
+    "passed": 463,
+    "all_tests_unchanged": true
+  },
+  "previous_runner_sha256": "5616bb9bfc35cdf5c22be7db1c0b20e2a896a528125e8d7f59bab3a36ef74ef4",
+  "current_runner_sha256": "bd547d757204d07ec54de34cdaacaa860831f9af74395752ceb4d3f20f3ac7ee",
+  "runtime_change": "Only DEFAULT_TIMEOUT = 5 changed to 15.",
+  "protected_original_files_checked": 428,
+  "changed_protected_files": [
+    "harness/docker_test_runner.py"
+  ],
+  "demo_tests_request_diff_unchanged": true,
+  "launch_guard_passed": true,
+  "command_shell_syntax_passed": true,
+  "model_calls": 0,
+  "M7_suite_timeout_seconds": 15,
+  "live_run_not_started": true,
+  "cli_timeout_display": "15 seconds, verified by existing CLI tests and mocked creation output"
+}

@@ -1,0 +1,2 @@
+# Keep raw terminal logs private; publish reviewed redacted copies separately.
+logs/

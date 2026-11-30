@@ -1,0 +1,10 @@
+{
+  "tests_run": 465,
+  "failures": [
+    "test_create_file_tool.TestCreateFileTool.test_cli_displays_creation_separately_from_patch_and_prints_automatic_tests",
+    "test_create_file_tool.TestCreateFileTool.test_creation_runs_same_suite_once_and_returns_feedback_with_original_id"
+  ],
+  "errors": [],
+  "passed": 463,
+  "all_tests_unchanged": true
+}

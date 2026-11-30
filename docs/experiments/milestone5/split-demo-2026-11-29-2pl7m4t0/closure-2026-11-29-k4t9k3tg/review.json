@@ -1,0 +1,22 @@
+{
+  "tests_unchanged_from_baseline_and_main": true,
+  "tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "protected_files_match_before_promotion": 55,
+  "source_files": [
+    "calculator.py",
+    "factorial.py"
+  ],
+  "main_function_exact_text_unchanged": true,
+  "factorial_function_ast_unchanged_except_docstring": true,
+  "cli_reexports_imported_factorial": true,
+  "python_isolated_import_compatibility": "Resolved source directory is explicitly inserted before importing calculator, as required by existing -I subprocess tests.",
+  "verbose_arithmetic": "Original product loop remains byte-identical in main(); no extra extraction or cleanup performed.",
+  "trace_id_reported_successful_by_student": "7ac6c37b17e541e59696a2fee2998863",
+  "dashboard_verification": "not_independently_observed; terminal acknowledgement is ingestion only",
+  "experiment_boundary": "Three exploratory runs, not one autonomous M5 run; later prompts name source paths and prescribe the isolated-import fix.",
+  "raw_model_arguments": "Unavailable; saved diff is reconstructed from verified file bytes, not an original tool-argument capture.",
+  "source_hashes": {
+    "calculator.py": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+    "factorial.py": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04"
+  }
+}

@@ -4,6 +4,11 @@
 2026-11-22
 
 ## Status
+Policy update (2026-11-29): [ADR 010](010-bounded-code-discovery-and-search-traces.md)
+adds the student-approved narrow exception for automatic, bounded, filtered
+`search_text` evidence. The content-free policy below remains in force for all
+other tool content. Historical approvals and verification below are preserved.
+
 Accepted by the student. The initial checkpoint authorized documentation only.
 The student subsequently authorized task 6 implementation and mocked tests.
 Tracing is implemented and verified offline. The student subsequently performed

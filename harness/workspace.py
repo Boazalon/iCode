@@ -1,4 +1,6 @@
 
+from contextlib import contextmanager
+import os
 from pathlib import Path
 
 
@@ -10,6 +12,20 @@ class Workspace:
             raise ValueError(
                 f"Workspace directory does not exist: {self.root}"
             )
+
+    @contextmanager
+    def open_directory(self, parts=()):
+        """Anchor trusted, validated relative components without following links."""
+        descriptor = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            for part in parts:
+                child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                                dir_fd=descriptor)
+                os.close(descriptor)
+                descriptor = child
+            yield descriptor
+        finally:
+            os.close(descriptor)
 
     def write_file(self, filename: str, content: str) -> Path:
         target = (self.root / filename).resolve()

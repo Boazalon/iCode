@@ -24,3 +24,6 @@ docs/assignment/
 # Preserve original terminal evidence locally; publish path-redacted copies.
 /docs/experiments/milestone3/run-pNeIRP/full-terminal*
 /docs/experiments/milestone3/run-pNeIRP/limit-terminal*
+
+# Preserve machine-specific launch notes locally; publish README.public.md.
+/docs/experiments/milestone5/combinations-lf-2026-11-30/README.md

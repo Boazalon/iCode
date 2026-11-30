@@ -1,0 +1,13 @@
+{
+  "initial_draft_tests": 26,
+  "final_visible_new_tests": 14,
+  "unchanged_original_tests": 30,
+  "total": 44,
+  "reason": "Both larger drafts exceeded the unchanged five-second suite timeout. Final suite keeps all nine direct mathematical tests and five representative real CLI subprocess tests: normal result, k>n, negative input, non-integer input and argument count. Original 30 tests, product source, execution isolation and timeout are unchanged; behavior requirements remain in the request.",
+  "initial_draft_sha256": "337066cff0ebd752bfd17e0c942a2a4d6869eba559c105ee3c5085a781e14fbe",
+  "final_tests_sha256": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+  "initial_draft_result": "evidence/expected-red-docker-result.json",
+  "intermediate_draft_tests": 18,
+  "intermediate_draft_sha256": "c3d02676744fb715926a2ae49ee2852421c3df0050977f16d37f33c0b8d6ba75",
+  "intermediate_draft_result": "evidence/focused-red-docker-result.json"
+}

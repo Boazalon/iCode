@@ -1,0 +1,102 @@
+{
+  "date_utc": "2026-11-29T17:57:39.052140+00:00",
+  "scope": "Read-only forensic review of source/tests/request/harness; writes are new audit evidence/command files only.",
+  "model": "deepseek/deepseek-v3.2",
+  "model_calls": 12,
+  "max_model_calls": 12,
+  "stop_reason": "call_limit",
+  "trace_id": "95001e0d61b84f4bb12e571b423df1e3",
+  "trace_ingestion": "acknowledged in original terminal log",
+  "dashboard": "not queried or independently observed",
+  "patch_applied": false,
+  "patch_cancelled": false,
+  "file_created": false,
+  "verification": "failed",
+  "reported_tests": {
+    "passed": 31,
+    "failed": 13,
+    "skipped": 0,
+    "exit_code": 1,
+    "provenance": "one live run_tests result in original terminal log; no fresh test execution during review"
+  },
+  "rejected_patches": {
+    "count": 3,
+    "stage": "git_check",
+    "source_line_numbers": [
+      20,
+      19,
+      19
+    ],
+    "final_lf_normalization_notices": 3
+  },
+  "source_and_test_files_identical_to_baseline": true,
+  "prepared_files_verified": 5,
+  "tests_digest": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+  "tests_digest_matches_prepared": true,
+  "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+  "original_terminal_request_matches_saved_request": true,
+  "pasted_attachment_request": "The pasted attachment omits a space in Usethe; original terminal log says Use the and exactly matches request.txt. No request was changed.",
+  "protected_repository_files_verified_unchanged": 57,
+  "input_mode": "Student reports long-input issue solved with stty -icanon min 1 time 0; supplied launch transcript shows that wrapper. No harness change.",
+  "failure_conclusion": "Git rejected source context against the captured source. The target paths and raw diffs were not logged, so the precise mismatched lines/bytes and individual patch replay are unavailable.",
+  "source_facts": {
+    "calculator.py": {
+      "line_count": 18,
+      "ends_with_lf": false,
+      "trailing_whitespace_lines": [
+        8,
+        11
+      ]
+    },
+    "factorial.py": {
+      "line_count": 44,
+      "ends_with_lf": false,
+      "trailing_whitespace_lines": []
+    }
+  },
+  "hypotheses_not_findings": [
+    "Wrong/missing copied source context or wrong hunk placement",
+    "Whitespace mismatch, including existing spaces on otherwise blank docstring lines",
+    "Missing/misplaced no-newline-at-EOF marker when a hunk includes the final line"
+  ],
+  "limits": [
+    "Git source line is the failing hunk location, not an exact mismatching-character diagnosis.",
+    "git --recount already ignores supplied hunk counts; do not diagnose count repair as the proven cause.",
+    "Read-only before/after hashes are not continuous OS monitoring.",
+    "Last tool result was retained without another model turn at the call limit."
+  ],
+  "tool_sequence": [
+    "list_files",
+    "search_text",
+    "search_text",
+    "read_file",
+    "read_file",
+    "read_file",
+    "run_tests",
+    "apply_diff",
+    "read_file",
+    "apply_diff",
+    "apply_diff",
+    "read_lines"
+  ],
+  "elapsed_seconds": null,
+  "tokens": null,
+  "cost_usd": null,
+  "course_balance_before": null,
+  "course_balance_after": null,
+  "original_log": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/deepseek-terminal-TKPQ8Y",
+  "original_log_sha256": "351515a670d71ed6b9d94e3fa356530bb0ca53f395d0b06b1d1e1742e0b70357",
+  "publication_file": "deepseek-terminal-TKPQ8Y.redacted.txt",
+  "publication_sha256": "0ccf575926a61d2411b524b2b593938b7b05691dda67c0e479264d3d2a4ef910",
+  "publication_transform": "Replace absolute repository root; apply existing credential redactor; otherwise preserve original bytes including CRLF.",
+  "publication_credentials_redacted": false,
+  "private_attachment_sha256": "324085a95ef64b74041477c0efd55cc4e80427171d97388264664386d4df0411",
+  "retry_model": "openai/gpt-4.1-mini",
+  "retry_family": "OpenAI; distinct from DeepSeek",
+  "retry_max_model_calls": 12,
+  "retry_model_basis": "Previously used budget model in this repository; historical M2 report shows costs 0.0005184 and 0.0005216 USD for its recorded one-call trials. Current price/availability/tool support not queried; no price guarantee.",
+  "retry_status": "command prepared only, not executed",
+  "openrouter_or_respan_calls_by_assistant": 0,
+  "commit_or_push": false,
+  "M7_boundary": "Exploratory M5 retry; no hidden acceptance test prepared or M7 comparison claimed."
+}

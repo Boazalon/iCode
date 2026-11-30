@@ -25,7 +25,8 @@ def _positive_int(value: str) -> int:
 def _show_tool_event(event: dict) -> None:
     if event["event"] in ("requested", "tests_requested"):
         if event["event"] == "tests_requested":
-            print("Automatic tests after applied diff")
+            print("Automatic tests after file creation" if event["tool"] == "create_file"
+                  else "Automatic tests after applied diff")
         else:
             print(f"Tool requested: {event['tool']}")
         if "test_command" in event:
@@ -35,7 +36,7 @@ def _show_tool_event(event: dict) -> None:
         detail = f" ({event['code']})" if "code" in event else ""
         displayed = event["status"]
         if displayed == "success":
-            displayed = {"apply_diff": "applied", "run_tests": "completed"}.get(event["tool"], displayed)
+            displayed = {"apply_diff": "applied", "run_tests": "completed", "create_file": "created"}.get(event["tool"], displayed)
         print(f"Tool result: {event['tool']} -> {displayed}{detail}")
         if "stage" in event:
             print(f"Patch failure stage: {event['stage']}")
@@ -70,6 +71,8 @@ def _tools_mode(args, prompt: str) -> None:
         print("Stop reason: workspace_error")
         print("Patch applied: no")
         print("Patch cancelled: no")
+        print("File created: no")
+        print("Creation cancelled: no")
         print("Verification: unverified (workspace_error)")
         return
     result = run_tool_loop(args.model, prompt, workspace,
@@ -78,6 +81,8 @@ def _tools_mode(args, prompt: str) -> None:
     print(f"Stop reason: {result.stop_reason}")
     print(f"Patch applied: {'yes' if result.patch_applied else 'no'}")
     print(f"Patch cancelled: {'yes' if result.patch_cancelled else 'no'}")
+    print(f"File created: {'yes' if result.file_created else 'no'}")
+    print(f"Creation cancelled: {'yes' if result.creation_cancelled else 'no'}")
     print(f"Verification: {result.verification_status}" +
           (f" ({result.verification_reason})" if result.verification_reason else ""))
     if result.test_baseline_error:

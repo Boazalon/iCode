@@ -1,0 +1,9 @@
+{
+  "tests_run": 465,
+  "passed": 465,
+  "failures": 0,
+  "errors": 0,
+  "actual_http_blocked": true,
+  "dotenv_disabled": true,
+  "model_Docker_and_Respan_mocked": true
+}

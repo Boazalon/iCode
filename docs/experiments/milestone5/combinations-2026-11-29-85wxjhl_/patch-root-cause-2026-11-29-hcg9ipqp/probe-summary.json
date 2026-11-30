@@ -1,0 +1,8 @@
+{
+  "patch_cases": 15,
+  "successful_controls": 10,
+  "expected_rejections": 5,
+  "all_assertions_passed": true,
+  "read_controls": 4,
+  "temporary_workspace_retained_for_docker": true
+}

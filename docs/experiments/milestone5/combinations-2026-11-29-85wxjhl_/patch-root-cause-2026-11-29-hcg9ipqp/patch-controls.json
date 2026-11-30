@@ -1,0 +1,542 @@
+[
+  {
+    "name": "valid-direct-calculator.py",
+    "path": "calculator.py",
+    "engine": "FilePatch",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+    "processed_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "valid-native-calculator.py",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+    "processed_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "valid-direct-factorial.py",
+    "path": "factorial.py",
+    "engine": "FilePatch",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+    "processed_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "valid-native-factorial.py",
+    "path": "factorial.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+    "processed_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "whole-file-context-and-eof",
+    "path": "factorial.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "18e865a927f19e13d2f6143823815581c7322789aff1bbf2a1236eb1f656a38b",
+    "processed_sha256": "18e865a927f19e13d2f6143823815581c7322789aff1bbf2a1236eb1f656a38b",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "18e865a927f19e13d2f6143823815581c7322789aff1bbf2a1236eb1f656a38b",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "18e865a927f19e13d2f6143823815581c7322789aff1bbf2a1236eb1f656a38b",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "whole-file-context-retains-blank-line-spaces",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "7beed30d038152365ce40136ad1b2af9fcfcf882de3c1bf2d2a921a868b2f453",
+    "processed_sha256": "7beed30d038152365ce40136ad1b2af9fcfcf882de3c1bf2d2a921a868b2f453",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "7beed30d038152365ce40136ad1b2af9fcfcf882de3c1bf2d2a921a868b2f453",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "7beed30d038152365ce40136ad1b2af9fcfcf882de3c1bf2d2a921a868b2f453",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "omit-source-and-result-eof-markers",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "error",
+    "stage": "git_check",
+    "message": "Git: patch context does not match at source line 15. Git: patch does not apply to the captured source.",
+    "raw_sha256": "44fc9bc6b9214f8b1e3b03a827039ee3369a10ede7ba6a39971ed32aa970b1a6",
+    "processed_sha256": "44fc9bc6b9214f8b1e3b03a827039ee3369a10ede7ba6a39971ed32aa970b1a6",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 0,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "44fc9bc6b9214f8b1e3b03a827039ee3369a10ede7ba6a39971ed32aa970b1a6",
+        "input_matches_expected": true,
+        "returncode": 1,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nerror: patch failed: calculator.py:15\nerror: calculator.py: patch does not apply\n"
+      }
+    ]
+  },
+  {
+    "name": "missing-diff-terminal-lf-native-normalizes",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "baca834800f502a397d07b55090d1b49b86485e5802515b6dbe22b715ea18828",
+    "processed_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "83ba85347a8aface0dc7d62ee364f28645f8261e0a3ca3e21fd4c1001cdcac18",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "unterminated-eof-marker-direct-git-accepts",
+    "path": "calculator.py",
+    "engine": "FilePatch",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "baca834800f502a397d07b55090d1b49b86485e5802515b6dbe22b715ea18828",
+    "processed_sha256": "baca834800f502a397d07b55090d1b49b86485e5802515b6dbe22b715ea18828",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "baca834800f502a397d07b55090d1b49b86485e5802515b6dbe22b715ea18828",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "baca834800f502a397d07b55090d1b49b86485e5802515b6dbe22b715ea18828",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "missing-context-line-terminal-lf-native-normalizes",
+    "path": "factorial.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "f12e321feba36323c405338941cd8a82f2a0c7281aa455d8a285366db03a2c03",
+    "processed_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "4032428fdb0fed7ca28aeae57d838eda9b265a8f82ec93d0d6aa2f01a1169d85",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  },
+  {
+    "name": "missing-context-line-terminal-lf-direct-rejects",
+    "path": "factorial.py",
+    "engine": "FilePatch",
+    "status": "error",
+    "stage": "git_check",
+    "message": null,
+    "raw_sha256": "f12e321feba36323c405338941cd8a82f2a0c7281aa455d8a285366db03a2c03",
+    "processed_sha256": "f12e321feba36323c405338941cd8a82f2a0c7281aa455d8a285366db03a2c03",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 0,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "f12e321feba36323c405338941cd8a82f2a0c7281aa455d8a285366db03a2c03",
+        "input_matches_expected": true,
+        "returncode": 128,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nerror: corrupt patch at line 28\n"
+      }
+    ]
+  },
+  {
+    "name": "strip-source-blank-line-spaces",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "error",
+    "stage": "git_check",
+    "message": "Git: patch context does not match at source line 1. Git: patch does not apply to the captured source.",
+    "raw_sha256": "cb963971e37a16b6c9bef25a7e6ea65f086f3790bb3f2ea95fb7c0a8bed524f3",
+    "processed_sha256": "cb963971e37a16b6c9bef25a7e6ea65f086f3790bb3f2ea95fb7c0a8bed524f3",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 0,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "cb963971e37a16b6c9bef25a7e6ea65f086f3790bb3f2ea95fb7c0a8bed524f3",
+        "input_matches_expected": true,
+        "returncode": 1,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nerror: patch failed: calculator.py:1\nerror: calculator.py: patch does not apply\n"
+      }
+    ]
+  },
+  {
+    "name": "wrong-first-context-line",
+    "path": "factorial.py",
+    "engine": "native apply_diff",
+    "status": "error",
+    "stage": "git_check",
+    "message": "Git: patch context does not match at source line 1. Git: patch does not apply to the captured source.",
+    "raw_sha256": "dd4c9efec4f3072d7cc7969a74776f1f09c5a604e5522e16ddc03ef1f1ac0bf5",
+    "processed_sha256": "dd4c9efec4f3072d7cc7969a74776f1f09c5a604e5522e16ddc03ef1f1ac0bf5",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 0,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "dd4c9efec4f3072d7cc7969a74776f1f09c5a604e5522e16ddc03ef1f1ac0bf5",
+        "input_matches_expected": true,
+        "returncode": 1,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nerror: patch failed: factorial.py:1\nerror: factorial.py: patch does not apply\n"
+      }
+    ]
+  },
+  {
+    "name": "literal-json-escaped-quotes-in-context",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "error",
+    "stage": "git_check",
+    "message": "Git: patch context does not match at source line 1. Git: patch does not apply to the captured source.",
+    "raw_sha256": "1f5af9d2e1f9cdba713651de52c2f3765bdd45b150c7026001af4b2d142fca20",
+    "processed_sha256": "1f5af9d2e1f9cdba713651de52c2f3765bdd45b150c7026001af4b2d142fca20",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 0,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "1f5af9d2e1f9cdba713651de52c2f3765bdd45b150c7026001af4b2d142fca20",
+        "input_matches_expected": true,
+        "returncode": 1,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nerror: patch failed: calculator.py:1\nerror: calculator.py: patch does not apply\n"
+      }
+    ]
+  },
+  {
+    "name": "wrong-hunk-counts-recounted-by-git",
+    "path": "calculator.py",
+    "engine": "native apply_diff",
+    "status": "success",
+    "stage": "complete",
+    "message": null,
+    "raw_sha256": "356e1a724c442cfeae59a2b2743df8e5bf3013e7c5b24d6a653ba10b7cc301b0",
+    "processed_sha256": "356e1a724c442cfeae59a2b2743df8e5bf3013e7c5b24d6a653ba10b7cc301b0",
+    "normalization_only_one_final_lf": true,
+    "approval_count": 1,
+    "result_ends_with_lf": false,
+    "git_invocations": [
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount",
+          "--check"
+        ],
+        "input_sha256": "356e1a724c442cfeae59a2b2743df8e5bf3013e7c5b24d6a653ba10b7cc301b0",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-p1",
+          "--recount"
+        ],
+        "input_sha256": "356e1a724c442cfeae59a2b2743df8e5bf3013e7c5b24d6a653ba10b7cc301b0",
+        "input_matches_expected": true,
+        "returncode": 0,
+        "stderr": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+      }
+    ]
+  }
+]

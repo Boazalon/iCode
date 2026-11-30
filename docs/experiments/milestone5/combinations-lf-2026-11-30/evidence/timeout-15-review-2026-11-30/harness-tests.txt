@@ -1,0 +1,24 @@
+Offline mocked-provider regression; personal paths redacted. No live API calls.
+.......................................................................................FF........................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_cli_displays_creation_separately_from_patch_and_prints_automatic_tests (test_create_file_tool.TestCreateFileTool.test_cli_displays_creation_separately_from_patch_and_prints_automatic_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPOSITORY>/tests/test_create_file_tool.py", line 187, in test_cli_displays_creation_separately_from_patch_and_prints_automatic_tests
+    self.assertIn(text, output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'Test suite timeout: 5 seconds' not found in "Welcome to iCode!\nSelected model: 'test/model'\nWorkspace: '<TEMP>'\nModel call limit: 5\nTool requested: create_file\nNew file preview for new.py:\nvalue = 1\n\nFile created: new.py\nAutomatic tests after file creation\nTest command: python -I -B /collector/test_runner.py --start-directory /demo/tests --top-level-directory /demo --report /tmp/report.json\nTest suite timeout: 15 seconds\nTool result: create_file -> created\nTest result: passed\nTests passed: 1; failed: 0; skipped: 0\nTest exit code: 0\nModel calls made: 2\nStop reason: model_finished\nPatch applied: no\nPatch cancelled: no\nFile created: yes\nCreation cancelled: no\nVerification: passed\nTrace accepted by Respan: 45ed47e08ce7483db1dd406ca477da47 (dashboard verification pending)\n"
+
+======================================================================
+FAIL: test_creation_runs_same_suite_once_and_returns_feedback_with_original_id (test_create_file_tool.TestCreateFileTool.test_creation_runs_same_suite_once_and_returns_feedback_with_original_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPOSITORY>/tests/test_create_file_tool.py", line 42, in test_creation_runs_same_suite_once_and_returns_feedback_with_original_id
+    self.assertEqual(requested["test_timeout_seconds"], 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 15 != 5
+
+----------------------------------------------------------------------
+Ran 465 tests in 6.249s
+
+FAILED (failures=2)

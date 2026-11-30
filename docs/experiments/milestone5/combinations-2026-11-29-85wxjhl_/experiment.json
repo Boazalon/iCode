@@ -1,0 +1,89 @@
+{
+  "status": "ready_expected_red_not_run_with_model",
+  "created_utc": "2026-11-29T17:09:06.229345+00:00",
+  "model": "deepseek/deepseek-v3.2",
+  "max_model_calls": 8,
+  "model_calls_made_by_assistant": 0,
+  "live_feature_run": "not_started",
+  "source_provenance": "Exact promoted iCode split from the three-run source experiment; see its closure and hashes. No combinations implementation.",
+  "prepared_files_sha256": {
+    "calculator.py": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+    "factorial.py": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948"
+  },
+  "source_files": [
+    "calculator.py",
+    "factorial.py"
+  ],
+  "original_tests_sha256": {
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "original_tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "tests_digest": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+  "original_tests": 30,
+  "new_visible_tests": 14,
+  "total_visible_tests": 44,
+  "expected_initial_counts": {
+    "passed": 31,
+    "failed": 13
+  },
+  "target_counts": {
+    "passed": 44
+  },
+  "request_file": "request.txt",
+  "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+  "contract": {
+    "k_greater_than_n": 0,
+    "k_greater_than_n_approval": "Student explicitly chose zero in the clarification reply.",
+    "negative_or_noninteger": "Reject via CLI using existing error style; no new direct math invalid-input API required."
+  },
+  "preflight_attempts": [
+    {
+      "file": "evidence/expected-red-docker-result.json",
+      "new_tests_in_draft": 26,
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true
+    },
+    {
+      "file": "evidence/focused-red-docker-result.json",
+      "new_tests_in_draft": 18,
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true
+    },
+    {
+      "file": "evidence/final-red-docker-result.json",
+      "new_tests_in_draft": 14,
+      "status": "failed",
+      "reason": null,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "cleanup_ok": true
+    }
+  ],
+  "preflight": {
+    "file": "evidence/final-red-docker-result.json",
+    "new_tests_in_draft": 14,
+    "status": "failed",
+    "reason": null,
+    "counts": {
+      "passed": 31,
+      "failed": 13
+    },
+    "exit_code": 1,
+    "cleanup_ok": true
+  },
+  "future_M7": "Use fresh identical copies of baseline, same request/visible tests/tools/call ceiling for two model families. Author an extra hidden acceptance input outside all prompts/workspaces/indexes before those runs; no such test has been created now.",
+  "respan_dashboard": "feature_run_not_started"
+}

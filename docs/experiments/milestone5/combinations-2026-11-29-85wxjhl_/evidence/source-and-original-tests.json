@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "factorial.py": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04",
+    "calculator.py": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "original_tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "source": "promoted iCode split; no combinations implementation"
+}

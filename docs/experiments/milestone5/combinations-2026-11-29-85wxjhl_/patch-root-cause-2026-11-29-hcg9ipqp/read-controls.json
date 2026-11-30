@@ -1,0 +1,30 @@
+[
+  {
+    "case": 0,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_and_json_roundtrip_exact": true,
+    "ends_with_newline": false
+  },
+  {
+    "case": 1,
+    "bytes": 5,
+    "sha256": "8ff436def1451285599a1b1ad70800493b8dcafde2912e1a38345633054e4c26",
+    "source_and_json_roundtrip_exact": true,
+    "ends_with_newline": false
+  },
+  {
+    "case": 2,
+    "bytes": 6,
+    "sha256": "9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4",
+    "source_and_json_roundtrip_exact": true,
+    "ends_with_newline": true
+  },
+  {
+    "case": 3,
+    "bytes": 19,
+    "sha256": "4a818bdc773f17c99f50fce783d1f8ddf6cada85961f1278b8acd7e2a4773031",
+    "source_and_json_roundtrip_exact": true,
+    "ends_with_newline": true
+  }
+]

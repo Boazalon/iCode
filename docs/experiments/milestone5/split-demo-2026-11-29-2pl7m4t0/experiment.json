@@ -1,0 +1,50 @@
+{
+  "status": "ready_not_run_with_model",
+  "created_utc": "2026-11-29T16:32:21.269976+00:00",
+  "model": "deepseek/deepseek-v3.2",
+  "max_model_calls": 8,
+  "model_calls_made_by_assistant": 0,
+  "source_revision": "fef6a5b",
+  "harness_state": "Approved discovery/create_file changes are present and uncommitted; see protected-before hashes.",
+  "baseline_files_sha256": {
+    "factorial.py": "5cff381238dcc93aaaf2a4dc2468a2736a19735801ceb74a781a6b14530c0adb",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "tests_digest": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "request_file": "request.txt",
+  "preflight": {
+    "result_file": "evidence/preflight-4mt117cp.json",
+    "status": "passed",
+    "reason": null,
+    "counts": {
+      "passed": 30
+    },
+    "exit_code": 0,
+    "cleanup_ok": true
+  },
+  "live_run": "not_started",
+  "respan_dashboard": "not_verified",
+  "acceptance": "Exactly two non-test Python source files; unchanged full suite has 30 passed; behavior and CLI/public import compatibility preserved.",
+  "preflight_attempts": [
+    {
+      "result_file": "evidence/preflight-jvtipem9.json",
+      "status": "unverified",
+      "reason": "docker_unavailable",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true
+    },
+    {
+      "result_file": "evidence/preflight-4mt117cp.json",
+      "status": "passed",
+      "reason": null,
+      "counts": {
+        "passed": 30
+      },
+      "exit_code": 0,
+      "cleanup_ok": true
+    }
+  ],
+  "request_sha256": "b182739bbac25b64926eb30823b255bf1c12df99d08b79dc9c329e8cdbca1af4"
+}

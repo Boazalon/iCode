@@ -1,0 +1,17 @@
+--- a/factorial.py
++++ b/factorial.py
+@@ -1,10 +1,9 @@
+ import sys
++import pathlib
+ 
+-def factorial(n):
+-    result = 1
+-    for i in range(2, n + 1):
+-        result *= i
+-    return result
++# Add the resolved directory of __file__ to sys.path before importing
++sys.path.insert(0, str(pathlib.Path(__file__).parent.resolve()))
++from calculator import factorial
+ 
+ def main():
+     # Parse arguments

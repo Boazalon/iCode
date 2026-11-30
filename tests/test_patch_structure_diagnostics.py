@@ -40,7 +40,7 @@ class TestPatchStructureDiagnostics(unittest.TestCase):
                 with patch("builtins.input") as approval:
                     with patch("harness.patch_editor.subprocess.run", wraps=subprocess.run) as git:
                         result = tools.apply_diff("factorial.py", raw.decode("utf-8"))
-                self.assertEqual(set(result), {"status", "code", "message", "stage"})
+                self.assertEqual(set(result), {"status", "code", "message", "stage", "recovery"})
                 self.assertEqual((result["code"], result["stage"]), ("patch_failed", stage))
                 self.assertIn("diff lines " + numbers, result["message"])
                 self.assertIn("one space", result["message"])

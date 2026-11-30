@@ -1,0 +1,45 @@
+{
+  "actual_http_sent": false,
+  "roundtrips": [
+    {
+      "path": "calculator.py",
+      "source_sha256": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+      "source_roundtrip_exact": true,
+      "ends_with_newline": false,
+      "source_first_line_repr": "'\"\"\"Mathematical calculation logic for the factorial calculator.'",
+      "inner_tool_json_prefix_repr": "'{\"status\": \"success\", \"path\": \"calculator.py\", \"content\": \"\\\\\"\\\\\"\\\\\"Mathematical calculation logic for the factorial calculator.\\\\n\\\\nThis module contains the core mathematical function'",
+      "outer_json_bytes": 10929
+    },
+    {
+      "path": "factorial.py",
+      "source_sha256": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04",
+      "source_roundtrip_exact": true,
+      "ends_with_newline": false,
+      "source_first_line_repr": "'import sys'",
+      "inner_tool_json_prefix_repr": "'{\"status\": \"success\", \"path\": \"factorial.py\", \"content\": \"import sys\\\\nimport pathlib\\\\n\\\\n# Add the resolved directory of __file__ to sys.path before importing\\\\nsys.path.insert(0, st'",
+      "outer_json_bytes": 10929
+    },
+    {
+      "path": "calculator.py",
+      "source_sha256": "12fcea8210595be49a32fb4569594763a5fca26835a1e51c2415ecbcdaf53a7e",
+      "source_roundtrip_exact": true,
+      "ends_with_newline": false,
+      "source_first_line_repr": "'\"\"\"Mathematical calculation logic for the factorial calculator.'",
+      "inner_tool_json_prefix_repr": "'{\"status\": \"success\", \"path\": \"calculator.py\", \"content\": \"\\\\\"\\\\\"\\\\\"Mathematical calculation logic for the factorial calculator.\\\\n\\\\nThis module contains the core mathematical function'",
+      "outer_json_bytes": 13988
+    },
+    {
+      "path": "factorial.py",
+      "source_sha256": "965271a35c7036f909d6af912667df2bc6594b9ebed6778a947c71f3b33eac04",
+      "source_roundtrip_exact": true,
+      "ends_with_newline": false,
+      "source_first_line_repr": "'import sys'",
+      "inner_tool_json_prefix_repr": "'{\"status\": \"success\", \"path\": \"factorial.py\", \"content\": \"import sys\\\\nimport pathlib\\\\n\\\\n# Add the resolved directory of __file__ to sys.path before importing\\\\nsys.path.insert(0, st'",
+      "outer_json_bytes": 13988
+    }
+  ],
+  "native_model_attempts_mocked": 3,
+  "real_git_edits_in_temp_only": 2,
+  "automatic_test_results": "stubbed unverified; actual Docker verification is a separate step",
+  "locale_encoding_for_text_subprocess": "UTF-8"
+}

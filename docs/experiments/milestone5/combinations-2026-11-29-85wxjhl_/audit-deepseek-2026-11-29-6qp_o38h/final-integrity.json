@@ -1,0 +1,13 @@
+{
+  "all_preexisting_protected_hashes_unchanged": 57,
+  "baseline_source_and_tests_unchanged": 5,
+  "workspace_source_and_tests_unchanged": 5,
+  "request_unchanged": true,
+  "original_log_unchanged": true,
+  "raw_attachment_preserved_privately": true,
+  "command_syntax_checked_not_executed": true,
+  "source_tests_harness_or_request_changes": false,
+  "api_calls": 0,
+  "fresh_tests_run": 0,
+  "commit_or_push": false
+}

@@ -115,14 +115,15 @@ class TestToolLoop(unittest.TestCase):
         self.assertEqual([m["role"] for m in run.messages],
                          ["system", "user", "assistant", "tool", "assistant", "tool", "assistant"])
 
-    def test_every_request_contains_three_tools_without_initial_source(self):
+    def test_every_request_contains_all_tools_without_initial_source(self):
         self.queue(assistant(call()), assistant())
         self.run_loop()
         self.assertEqual([m["role"] for m in self.sent[0]["messages"]], ["system", "user"])
         self.assertNotIn(BEFORE.decode(), json.dumps(self.sent[0]))
         for payload in self.sent:
             self.assertEqual(payload["max_tokens"], 6000)
-            self.assertEqual([t["function"]["name"] for t in payload["tools"]], ["read_file", "apply_diff", "run_tests"])
+            self.assertEqual([t["function"]["name"] for t in payload["tools"]],
+                             ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file"])
 
     def test_read_newline_metadata_and_exact_source_reach_next_http_request(self):
         for content in (b"", b"value = 1", b"value = 1\n", "# שלום\r\n".encode()):

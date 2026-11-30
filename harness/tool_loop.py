@@ -1,4 +1,4 @@
-"""Bounded orchestration with content-free lifecycle reporting."""
+"""Bounded orchestration with filtered search evidence and lifecycle reporting."""
 
 from dataclasses import dataclass, field
 from collections.abc import Callable
@@ -19,16 +19,31 @@ from harness.docker_test_runner import TEST_COMMAND, DEFAULT_TIMEOUT, workspace_
 
 SYSTEM_PROMPT = (
     "You are a Python coding assistant working in a user-selected demo workspace. "
+    "Discover paths using list_files with an empty argument object and search_text "
+    "with a case-sensitive literal query. Use read_lines with path, start_line and "
+    "end_line for a one-based inclusive range. Discovery excludes sensitive/generated "
+    "files, filters sensitive content and bounds results; check truncated and "
+    "skipped_files before assuming a search was exhaustive. Discovery does not "
+    "capture a version for editing. "
     "Use read_file to read an existing relative Python path before proposing edits. "
+    "Use create_file with path and complete content only for a new .py file in an "
+    "existing directory; it requires manual approval and never overwrites a file. "
+    "Do not use apply_diff to create files. After creating a file, read_file is "
+    "still required before editing it. "
     "Every patch requires "
     "user approval. After an applied patch, read again before another edit. "
     "Use tool results to guide your next action; do not claim a failed or cancelled "
-    "patch was applied. Use run_tests with an empty argument object to run the full "
+    "patch was applied. After a rejected apply_diff, use its recovery source state, "
+    "version, EOF facts and exact source_context when present; rejected proposals are "
+    "not current file contents. If recovery requires_read_file is true, call read_file "
+    "again before editing. Rebuild context from actual source, preserving whitespace "
+    "and EOF; do not invent a source version from a failed patch. "
+    "Use run_tests with an empty argument object to run the full "
     "demo suite. It returns passed, failed or unverified, test details, stdout, stderr "
     "and exit status. Tests are read-only. A failed test may guide a source-code "
     "repair; infrastructure failures are not proof of a source defect. "
-    "After every applied diff the harness automatically runs the full suite and "
-    "includes its result in that apply_diff result; do not repeat run_tests merely "
+    "After every applied diff or successful file creation the harness automatically runs the full suite and "
+    "includes its result in that tool result; do not repeat run_tests merely "
     "to obtain the same immediate feedback. If tests fail, read the updated source, "
     "propose a source repair and use the next automatic result. Approved edits remain "
     "on disk after failures. A final reply or an applied edit alone is not verification.\n\n"
@@ -49,6 +64,8 @@ class ToolLoopResult:
     test_baseline_error: str | None = None
     verification_status: str = "unverified"
     verification_reason: str | None = "not_run"
+    file_created: bool = False
+    creation_cancelled: bool = False
 
 
 def _reject_constant(value: str):
@@ -60,7 +77,7 @@ def _execute_call(call: dict, tools: WorkspaceTools) -> dict:
     name = function["name"]
     if name not in TOOL_NAMES:
         return {"status": "error", "code": "unknown_tool",
-                "message": "Only read_file, apply_diff and run_tests are supported."}
+                "message": "Only the advertised workspace tools are supported."}
     try:
         arguments = json.loads(function["arguments"], parse_constant=_reject_constant)
     except (ValueError, TypeError, RecursionError):
@@ -81,7 +98,8 @@ def run_tool_loop(
     Count actual HTTP attempts via client metrics, including failed attempts.
     Preflight failures count zero. The observer receives tool names/status/error
     codes, sanitized patch failure reasons and redacted test feedback, never
-    arguments, source reads or conversation messages. Trace events remain metadata-only.
+    arguments, source reads or conversation messages. Only search tracing receives
+    a filtered result projection; other trace events remain metadata-only.
     Approved changes are retained if a later request fails or hits the limit.
     """
     if type(max_model_calls) is not int or max_model_calls < 1:
@@ -97,6 +115,7 @@ def run_tool_loop(
     tested_source_hash = None
     metrics = ModelMetrics()
     patch_applied = patch_cancelled = False
+    file_created = creation_cancelled = False
     trace = trace if trace is not None else RunTrace(model, max_model_calls)
     recording_failed = False
 
@@ -130,7 +149,8 @@ def run_tool_loop(
             exported = TraceExportResult(trace.trace_id, "error", "recording_error")
         return ToolLoopResult(max_model_calls, metrics.calls, reason,
                               patch_applied, patch_cancelled, messages, exported, baseline_error,
-                              verification_status, verification_reason)
+                              verification_status, verification_reason,
+                              file_created=file_created, creation_cancelled=creation_cancelled)
 
     try:
         try:
@@ -194,16 +214,19 @@ def run_tool_loop(
                     baseline_error = "tests_changed"
                     result = {"status": "error", "code": "tests_changed",
                               "message": "Demo tests changed; this action was not executed."}
-                if name == "apply_diff" and result["status"] == "success":
+                if name in ("apply_diff", "create_file") and result["status"] == "success":
                     # Publication already happened. Record it before tests can fail
                     # or be interrupted; never roll back an approved edit.
-                    patch_applied = True
+                    if name == "apply_diff":
+                        patch_applied = True
+                    else:
+                        file_created = True
                     verification_status, verification_reason = "unverified", "tests_not_completed"
                     tested_source_hash = None
                     trace_event({"event": "test_start", "round": round_number,
-                                 "tool_call_id": call["id"], "test_trigger": "after_apply_diff"})
+                                 "tool_call_id": call["id"], "test_trigger": "after_" + name})
                     if on_tool_event is not None:
-                        on_tool_event({"event": "tests_requested", "tool": "apply_diff",
+                        on_tool_event({"event": "tests_requested", "tool": name,
                                        "test_command": TEST_COMMAND, "test_timeout_seconds": DEFAULT_TIMEOUT})
                     result["tests"] = tools.run_tests()["tests"]
                 if "tests" in result:
@@ -216,15 +239,21 @@ def run_tool_loop(
                     baseline_error = "tests_changed"
                 ended = {"event": "tool_end", "round": round_number,
                          "tool_call_id": call["id"], "outcome": result["status"]}
+                if name == "search_text" and result["status"] == "success":
+                    # Explicit projection, never the query or raw result object.
+                    ended["search_result"] = {key: result[key] for key in
+                                              ("matches", "truncated", "skipped_files")}
                 if "tests" in result:
                     tests = result["tests"]
                     ended.update(test_status=tests["status"], test_counts=tests["counts"],
                                  test_exit_code=tests["exit_code"],
-                                 test_trigger="after_apply_diff" if name == "apply_diff" else "explicit")
+                                 test_trigger="after_" + name if name in ("apply_diff", "create_file") else "explicit")
                 trace_event(ended)
                 if call["function"]["name"] == "apply_diff":
                     patch_applied |= result["status"] == "success"
                     patch_cancelled |= result["status"] == "cancelled"
+                elif name == "create_file":
+                    creation_cancelled |= result["status"] == "cancelled"
                 messages.append({"role": "tool", "tool_call_id": call["id"],
                                  "content": json.dumps(result, ensure_ascii=True, allow_nan=False)})
                 if on_tool_event is not None:

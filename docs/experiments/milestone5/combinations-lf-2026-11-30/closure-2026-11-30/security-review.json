@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-30",
+  "scope": "Explicit proposed new/modified files; no index mutation or commit. Historical Git objects were not rescanned.",
+  "proposed_files": 184,
+  "credential_or_private_key_findings": [],
+  "personal_path_fixture_findings": [
+    {
+      "file": "tests/test_discovery.py",
+      "category": "personal_home",
+      "lines": [
+        96,
+        175,
+        222,
+        231
+      ],
+      "classification": "Reviewed synthetic alice/bob/private paths and exception sentinels in security tests."
+    },
+    {
+      "file": "tests/test_discovery_integration.py",
+      "category": "personal_home",
+      "lines": [
+        81,
+        125,
+        129
+      ],
+      "classification": "Reviewed synthetic alice/bob/private paths and exception sentinels in security tests."
+    },
+    {
+      "file": "tests/test_file_creator.py",
+      "category": "personal_home",
+      "lines": [
+        225
+      ],
+      "classification": "Reviewed synthetic alice/bob/private paths and exception sentinels in security tests."
+    },
+    {
+      "file": "tests/test_patch_failure_diagnostics.py",
+      "category": "personal_home",
+      "lines": [
+        106,
+        142,
+        143
+      ],
+      "classification": "Reviewed synthetic alice/bob/private paths and exception sentinels in security tests."
+    },
+    {
+      "file": "tests/test_patch_structure_diagnostics.py",
+      "category": "personal_home",
+      "lines": [
+        112
+      ],
+      "classification": "Reviewed synthetic alice/bob/private paths and exception sentinels in security tests."
+    }
+  ],
+  "configured_secret_values_compared": 0,
+  "secret_value_comparisons": 0,
+  "env_file_contents_read": false,
+  "env_example_values_empty": true,
+  "ignored_private_paths_checked": [
+    ".env",
+    ".env.local",
+    ".venv/example",
+    "AGENTS.md",
+    "docs/assignment/Assignment _2.pdf",
+    "docs/experiments/milestone5/combinations-lf-2026-11-30/README.md",
+    "docs/experiments/milestone5/combinations-lf-2026-11-30/logs/deepseek-lf-terminal-6qjwox",
+    "docs/experiments/milestone5/combinations-lf-2026-11-30/logs/recovery-capture-38xzz5fw/patch-001-wcsalm0w/raw.diff",
+    "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/recovery-capture-pzkkucg7/patch-001-5g31dwl4/raw.diff"
+  ],
+  "raw_capture_publication": "None; only exact hashes and reviewed path-redacted terminal copies.",
+  "personal_launch_notes": "Original ignored README.md preserved; README.public.md removes the local checkout path.",
+  "unrelated_untracked_excluded": [
+    "demo_workspace/.gitkeep",
+    "docs/experiments/milestone1/factorial.incomplete.txt",
+    "tests/.gitkeep"
+  ],
+  "git_diff_check": "passed",
+  "implementation_changes_during_closure": false,
+  "limitations": "Pattern scan and comparison to already-set environment secrets do not prove absence of arbitrary unknown secrets. No secret values are printed.",
+  "commit_message": "feat: support multi-file editing and code discovery",
+  "publication_authorization": "Student explicitly authorized selective staging, this exact commit message and ordinary push to main.",
+  "final_account_contact_scan": {
+    "files": 184,
+    "findings": [],
+    "full_raw_exports_or_screenshots_included": false,
+    "private_log_capture_files_preserved_locally": 29
+  }
+}

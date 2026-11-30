@@ -11,9 +11,21 @@ iCode calls OpenRouter directly and
 supports whole-file generation, approved single-file Unified Diff edits, a bounded
 tool loop and minimal Respan tracing. The native-tools live edit, isolated behavior
 checks, low-call-limit run and student-observed Respan trace are recorded in the
-[Milestone 3 closure](docs/experiments/milestone3/README.md). Commit/push remain
-pending explicit approval in that historical closure record. Saving the M4 version
-in Git also awaits explicit approval; final video/submission work remains separate.
+[Milestone 3 closure](docs/experiments/milestone3/README.md). M4 is saved in
+`fef6a5b`; the local origin/main ref and its push reflog match that commit.
+The first M5 components add bounded code discovery, filtered search traces and
+approved create-only Python source files. The student completed an exploratory
+three-run source split through iCode; the exact two-file result passed all 30
+unchanged tests in Docker and was promoted to the main demo. The filename-free
+combinations task then succeeded through iCode: two approved source patches
+improved the unchanged 44-test suite from 31 to 40 to 44 passing. The exact result
+and its tests are promoted to the main demo. Independent Docker replay and the
+promoted copy passed all 44 tests; all 465 Harness tests passed. The
+[M5 closure](docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/README.md)
+preserves the clean pre-feature baseline for M7, earlier failures and trace status.
+Git save, final video and the separate M7 comparison remain outstanding.
+The combinatorial calculator replaces the unimplemented RoutePlanner plan.
+Final video/submission work remains separate.
 
 ## Setup and use
 
@@ -44,7 +56,8 @@ This command contacts OpenRouter when a non-empty request is entered at `You >`.
 It is a usage example, not an offline test command. Enter a small change request
 for the existing `factorial.py`, such as including the negative input value in
 its error message. No file content is automatically placed in the initial prompt.
-The model can call `read_file`, `apply_diff` and the argument-free `run_tests`.
+The model can call `read_file`, `apply_diff`, `run_tests`, `list_files`,
+`read_lines`, `search_text` and `create_file`.
 It must request `read_file` before `apply_diff`. Read results preserve
 source text exactly and include `ends_with_newline`; tools instructions explain
 the corresponding EOF marker. The workspace is chosen
@@ -54,15 +67,16 @@ The CLI prints each tool request/result, while FilePatch retains Preview and
 explicit `y`/`yes` approval. Results distinguish success, cancellation and error.
 At completion, it prints the configured limit, actual HTTP attempt count, stop
 reason and whether any patch was applied or cancelled. Applied and cancelled
-can both be true when different attempts had different outcomes.
+can both be true when different attempts had different outcomes. File creation
+and creation cancellation are reported separately from patch results.
 
 `--max-model-calls` is a positive integer, defaults to 5 and affects only tools
 mode. Failed HTTP attempts count; failures before sending count zero. There are
 no automatic retries. Tools-mode output is limited to 6000 tokens per model
 request; whole-file and diff requests retain their 3000-token limit. The verified
 route-count experiment used a 4-call full-run ceiling and a 1-call limit run.
-The larger [RoutePlanner procedure](docs/experiments/milestone3/routeplanner-integration-plan.md)
-remains a plan, not a delivered feature.
+The historical [RoutePlanner procedure](docs/experiments/milestone3/routeplanner-integration-plan.md)
+was not implemented and is superseded by the future combinatorial calculator.
 A last-call tool batch is processed and its results stay
 in local history without an extra request. A final answer on the last permitted
 call stops as `model_finished`, rather than `call_limit`. Other loop stop reasons
@@ -88,13 +102,14 @@ The harness creates no permanent diff/error archive. The experiment-only wrapper
 captures original arguments separately; it does not send them to Respan.
 `run_tests` invokes the fixed full unittest suite through the isolated Docker
 runner, returning a separate structured report, stdout/stderr and exit code with
-the original tool-call ID. The CLI shows the command, five-second suite timeout,
+the original tool-call ID. The CLI shows the command, fifteen-second suite timeout,
 counts, failing names/errors and passed/failed/unverified classification. Missing
 reports have unavailable counts. Configured credentials are redacted from test
 feedback. Only the test state, numeric counts/exit code and existing timing/link
 metadata enter Respan, never output, names, reports or tracebacks. Every applied
-tools-mode diff automatically runs that same suite and attaches its feedback to
-the original apply_diff result. Cancelled/rejected edits do not trigger tests.
+tools-mode diff or successful creation automatically runs that same suite and
+attaches its feedback to the original tool result. Cancelled/rejected writes do
+not trigger tests.
 Failures retain approved edits for a later model repair with another source read
 and manual approval. Last-budget edits still run tests without another model call.
 The final summary separates publication, current-code verification and stop reason.
@@ -108,6 +123,109 @@ It exports minimal Respan traces
 when a separate Respan key is configured, as described below.
 `--diagnostics` remains limited to `whole-file` and `diff`; combining it with
 `tools` is explicitly rejected. The older modes retain their prior behavior.
+
+## Recovery after a rejected native diff
+
+A rejected `apply_diff` with a captured source returns a bounded `recovery`
+object in addition to the existing error code, stage and safe message. It states
+`applied=false`, identifies the checked source as `sha256:...`, and reports
+`source_state` and `requires_read_file`. A still-matching source includes exact
+EOF facts (`ends_with_lf`, `ends_with_crlf`, LF line count and byte length).
+For a recognized Git context failure, `source_context` contains nearby complete
+snapshot lines, their range, EOF inclusion and Git's reported hunk location.
+The location anchors the excerpt; it is not an exact mismatching-character
+diagnosis. The instruction tells the model to rebuild context from actual source,
+not from a previously rejected proposal.
+
+Context is limited to 11 lines and 4 KiB serialized JSON, and recovery to 8 KiB.
+Spaces, tabs, CR/LF bytes and an unterminated last line are preserved exactly.
+An oversized or recognizable credential-bearing excerpt is omitted with a
+controlled reason; it is never clipped/redacted and called exact. Changed or
+unverifiable sources invalidate the cached editor and require a new `read_file`;
+they return no old source/EOF excerpt as current. Freshness is a check-time
+observation, not a filesystem lock. Tests remain read-only.
+
+Recovery goes only to the model through the ordinary tool result. Console and
+Respan projections retain their previous allowlists and do not export this
+source/version data. read_file output, Unified Diff input, strict Git validation,
+recount, manual approval, automatic tests and model-call limits are unchanged.
+See [ADR 013](docs/decisions/013-source-aware-patch-recovery.md).
+
+An optional private capture launcher is prepared for **one next combinations
+experiment only**, with the unchanged source/tests/request and twelve-call
+ceiling. It records exact raw diff and snapshot bytes outside model access under
+ignored logs/, never in Respan. The launcher is not a permanent harness feature
+and has not been executed. See the
+[prepared recovery experiment](docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/recovery-next-README.md).
+
+## Code discovery (first M5 component)
+
+Discovery starts from the request alone, without injecting filenames or repo
+contents. The model obtains paths through its tools:
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `list_files` | `{}` | Sorted relative text/source paths, including subdirectories |
+| `read_lines` | `{"path":"src/math.py","start_line":2,"end_line":8}` | One-based inclusive line numbers and filtered text |
+| `search_text` | `{"query":"factorial"}` | Case-sensitive literal matches with relative path, line number and filtered matching line |
+
+Each matching line appears once. An empty result is a successful lookup, distinct
+from invalid arguments or a read error. Inspect `truncated` before treating a
+result as complete; `skipped_files` counts unreadable/unsupported files or tree
+branches in listings/searches. Range reads beyond EOF return available lines.
+Filtered/clipped discovery results do not create edit snapshots: the model still
+needs `read_file` before `apply_diff`.
+
+All three tools use the same exclusions, including direct range reads. They admit
+`.py`, `.md`, `.rst`, `.txt`, `.json`, `.toml`, `.yaml`, `.yml`, `.ini` and `.cfg`;
+exclude hidden paths, secret/credential/personal-data names, Git, dependencies,
+build/output/cache/log directories and recognized generated/lock filenames;
+and refuse symlinks, hardlinks and special files. Text reads require UTF-8 without
+NUL bytes. Known credential patterns/configured keys, sensitive assignments and
+absolute paths/URLs are filtered before clipping. These are conservative rules,
+not a universal detector for secrets or arbitrary generated files; use a
+non-sensitive demo workspace. Legacy exact `read_file` behavior is unchanged.
+
+Limits per invocation: 4096 visited entries, depth 16, 256 KiB per file,
+2 MiB of text scanned, 200 listed files, 200 requested lines, 50 matching lines,
+500 characters per returned line and 12 KiB of serialized result. Query length
+is at most 200 characters and relative paths at most 240 characters. Incomplete
+scans/results and clipped lines set `truncated`; oversized/unsupported files are
+skipped in searches and return controlled errors for direct reads. No discovery
+tool executes code, modifies files or makes an HTTP request.
+
+## Create a new source file (M5 component)
+
+`create_file({"path":"combinatorics.py","content":"def combinations(n, k):\n    ...\n"})`
+proposes an entirely new `.py` source in the selected workspace. It does not
+require a prior read. The tool validates syntax without executing code, shows
+a credential-redacted Preview and asks `Create this file? [y/N]`. Only `y`/`yes`
+approves. The supplied UTF-8 bytes are preserved, including whitespace and EOF;
+empty modules are permitted. Content is limited to 256 KiB, and unsupported
+control characters are rejected. No new dependency or configuration is required.
+
+Only permitted relative paths in existing directories are accepted. Discovery
+exclusions and the reserved, case-insensitive top-level `tests` tree apply.
+Hidden paths, traversal and symlink parents are rejected. Parent directories
+are not created automatically. An exclusive OS create refuses every existing
+target, including files, directories and dangling links, even if the target
+appears during approval. New files are owner-readable/writable only (0600).
+Failed writes attempt cleanup of their own partial file; a cleanup failure is
+reported as `creation_cleanup_failed` and requires inspection. A hard process
+kill can leave an incomplete new file. A failed retry never overwrites it.
+
+After approval, the existing test manifest is rechecked before creation. A
+successful creation invalidates earlier verification and automatically runs the
+same isolated full suite, even on the final model call. Its report/output/exit
+status are returned under the original create_file call ID. Failure or unverified
+tests retain the approved file for a later `read_file` + `apply_diff` repair.
+Creation does not supply an edit snapshot. FilePatch/apply_diff remain unchanged.
+
+Respan records creation outcome, model/tool linkage and controlled test metrics
+with `test_trigger=after_create_file`; no source, Preview, target path, arguments
+or raw feedback is exported. See
+[ADR 011](docs/decisions/011-create-new-source-files-with-approval.md) for the review,
+trade-offs and the reproducible network-blocked verification command.
 
 ## Respan tracing (tools mode only)
 
@@ -127,15 +245,37 @@ the original call ID when safe to export. All operations are children of the
 workflow root, so their real start/end times remain accurate. Durations include
 time waiting for patch approval.
 
-Only generated IDs, model/tool labels, round numbers, timestamps/durations,
+Lifecycle fields include generated IDs, model/tool labels, round numbers, timestamps/durations,
 controlled outcomes, final limit/count/stop reason and reported prompt/completion
 token counts are exported. Missing token counts are omitted. Unsupported tool
 names are labeled `unknown_tool`. Unsafe labels/IDs are replaced with omission
 markers, and both configured keys are redacted recursively in exported values.
-Prompts, file contents, diffs, arguments, raw tool results, conversation history,
-paths, headers, environment dumps and exception text are excluded from the JSON
-payload. Authentication headers are used only for their respective destinations.
+Prompts, file-read contents, diffs, arguments, raw tool results, conversation history,
+headers, environment dumps and exception text are excluded from the JSON payload.
+Authentication headers are used only for their respective destinations.
 Live model messages and patch bytes are not changed by export redaction.
+
+The approved [ADR 010](docs/decisions/010-bounded-code-discovery-and-search-traces.md)
+exception automatically adds `metadata.search_result` to successful `search_text`
+spans: only permitted relative paths, line numbers, filtered excerpts and
+controlled truncation/skipped counts. A second allowlist/filter at the exporter
+limits each search to five excerpts of 200 characters, 2 KiB serialized evidence
+per span and 8 KiB of search evidence per run. Further evidence is clipped or
+omitted explicitly. Search queries and other discovery results are never exported.
+The existing tool-call/model-span IDs link this evidence to the lookup.
+`feedback_in_model_request` becomes true only after a subsequent model HTTP
+attempt includes the result in its history; false covers final-budget results.
+This records supplied context, not proof of model comprehension or task success.
+Offline tests verify the filtered export. The successful filename-free combinations
+run called search_text before its two approved source edits and received trace
+ingestion acknowledgement 21f810a2c4b5433b81e40af3a074e688. The student then confirmed
+both dashboard and Raw tab: matches=[], truncated=false, skipped_files=0,
+outcome=success, feedback_in_model_request=true and reported status_code=200.
+The observed search result on that successful trace is empty. A student-provided
+Raw excerpt and screenshot now also confirm five displayed nonempty matches on
+earlier failed trace bdcd1167edad495199d691e1b0271e82, with truncated=true and
+feedback_in_model_request=true. The M5 closure records the minimal sanitized
+evidence and keeps the two run identities/outcomes separate for the final video.
 
 With no Respan key, the loop continues and prints `Tracing warning: missing_key`.
 Timeout, network/HTTP failure, invalid acknowledgement and partial rejection are
@@ -190,13 +330,29 @@ display/documentation redaction does not alter the patch used for application.
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-Current verification: 371 harness tests passed. The recorded M3 verification
+Current verification: all 465 Harness tests passed with dotenv loading disabled
+and actual HTTP blocked. The two create_file expectations were explicitly
+authorized to follow the fifteen-second default; no demo assertions were changed.
+See ADR 015. The 27 discovery/trace tests cover filtering, traversal,
+links/special files, invalid inputs, output/scan budgets, native feedback, approved
+editing with automatic verification and trace failure isolation. Another 33
+creation tests cover exclusive/no-overwrite behavior, approval races, protected
+tests, syntax/encoding/size, failed-write cleanup, automatic verification/repair,
+call limits, CLI summaries and content-free creation traces. Another 34 recovery
+and private-capture tests cover historical rejected patches, exact bounded
+feedback, stale-source invalidation, next-request delivery and unchanged safety
+boundaries. The recorded M3 verification
 includes 14 experiment-wrapper tests and 21 Docker behavior checks/comparisons
 (33 executions) and four smoke checks of the exact promoted main copy.
 Tests mock OpenRouter, Respan and Docker;
 real Git is used only on temporary fixtures. Live generated-code checks run in
 disposable Docker containers with no network or secrets and bounded resources.
 The existing factorial commands remain available; `route-count N` prints the
-number of visiting orders using factorial(N). The full JSON RoutePlanner in
-ADR 008 remains planned. Video preparation and saving the approved version in
-Git still require their separate steps.
+number of visiting orders using factorial(N). The main demo now separates the
+reusable calculation from CLI handling, preserving the public factorial import
+and Python -I compatibility. The main demo now includes the model-produced
+combinations command and its 44 unchanged visible tests. Running
+`python -I -B demo_workspace/factorial.py combinations 5 2` prints 10. The clean
+pre-feature baseline remains in the separate LF experiment for future M7 runs.
+M5 evidence, remaining search-evidence/video work and the proposed commit are documented
+in the closure; no M6 work has started.

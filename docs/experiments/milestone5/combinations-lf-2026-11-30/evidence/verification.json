@@ -1,0 +1,103 @@
+{
+  "status": "inputs_verified_current_docker_timing_unverified",
+  "date": "2026-11-30",
+  "request_byte_identical": true,
+  "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+  "tests_byte_identical": true,
+  "baseline_workspace_identical": true,
+  "capture_launcher_byte_identical": true,
+  "model_calls": 0,
+  "docker": {
+    "main-30": {
+      "status": "passed",
+      "reason": null,
+      "counts": {
+        "passed": 30
+      },
+      "exit_code": 0,
+      "cleanup_ok": true,
+      "report_complete": true,
+      "tests_hash": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+      "source_hash": "2fac9643e94659f39b9e79fe7e2d0852f3cbf7a50b01e404a9a074c6fdb1d59d"
+    },
+    "workspace-44": {
+      "file": "workspace-44-docker-attempt-3.json",
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true,
+      "report_complete": false,
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73"
+    }
+  },
+  "patch_replay": [
+    {
+      "original_attempt": "patch-001-5g31dwl4",
+      "unchanged_raw_diff_applied": true,
+      "manual_approvals": 1,
+      "temporary_capture_exact": true,
+      "private_permissions_verified": true,
+      "model_code_executed_on_host": false
+    },
+    {
+      "original_attempt": "patch-002-b92r4pfc",
+      "unchanged_raw_diff_applied": true,
+      "manual_approvals": 1,
+      "temporary_capture_exact": true,
+      "private_permissions_verified": true,
+      "model_code_executed_on_host": false
+    }
+  ],
+  "verification_incomplete": true,
+  "launch_guard_passed_without_launch": true,
+  "previous_experiments_and_protected_files_unchanged": 414,
+  "previous_experiments_inventory_unchanged": true,
+  "docker_44_attempts": [
+    {
+      "file": "workspace-44-docker-attempt-1.json",
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true,
+      "report_complete": false,
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73"
+    },
+    {
+      "file": "workspace-44-docker-attempt-2.json",
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true,
+      "report_complete": false,
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73"
+    },
+    {
+      "file": "workspace-44-docker-attempt-3.json",
+      "status": "unverified",
+      "reason": "timeout",
+      "counts": {},
+      "exit_code": null,
+      "cleanup_ok": true,
+      "report_complete": false,
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73"
+    }
+  ],
+  "prior_verified_identical_inputs": {
+    "evidence": "prior-identical-lf-44-docker.json",
+    "source": "Temporary-only LF review performed before approval; exact runner source and tests fingerprints match the new workspace.",
+    "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+    "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+    "counts": {
+      "passed": 31,
+      "failed": 13
+    },
+    "report_complete": true
+  }
+}

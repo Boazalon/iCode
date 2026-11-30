@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "runs": [
+    {
+      "file": "run-4.json",
+      "mode": "actual_default",
+      "status": "failed",
+      "reason": null,
+      "timeout_seconds": 15,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "complete": true,
+      "cleanup_ok": true,
+      "lifecycle_seconds": 5.24413,
+      "attach_seconds": [
+        4.634891
+      ],
+      "collector_seconds": 3.877,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "report_identical_to_verified_baseline": true,
+      "expected_complete_result": true
+    }
+  ],
+  "all_expected": true,
+  "model_calls": 0
+}

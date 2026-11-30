@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-30",
+  "model": "deepseek/deepseek-v3.2",
+  "model_calls": 12,
+  "call_limit": 12,
+  "stop_reason": "call_limit",
+  "verification": "passed",
+  "trace_id": "21f810a2c4b5433b81e40af3a074e688",
+  "trace_ingestion": "accepted_in_terminal",
+  "respan_search_dashboard": "student_confirmed_dashboard_and_raw_empty_result",
+  "terminal_log_sha256": "a922b5e2813595449e478bd880404d75e7aabf0c81c39c5b349c67b70c88b840",
+  "published_log": "published-logs/deepseek-lf-terminal-6qjwox.redacted.txt",
+  "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+  "request_matches_live_log": true,
+  "source_files_changed": [
+    "calculator.py",
+    "factorial.py"
+  ],
+  "manual_approvals": 2,
+  "test_files_unchanged": true,
+  "baseline_sha256": {
+    "calculator.py": "4ab63f60dd6c2f2b8ecde49ac8f506520ca5747d594f51e492c8972c66564bfc",
+    "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948"
+  },
+  "final_workspace_sha256": {
+    "calculator.py": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+    "factorial.py": "671ff5a7d538a20a9811fb02b3ca72a62176c61fd3635d45a6394906fffdabc7",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948"
+  },
+  "pre_promotion_main_sha256": {
+    "calculator.py": "4ab63f60dd6c2f2b8ecde49ac8f506520ca5747d594f51e492c8972c66564bfc",
+    "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948"
+  },
+  "patches": [
+    {
+      "sequence": 1,
+      "path": "calculator.py",
+      "capture": "patch-001-wcsalm0w",
+      "raw_sha256": "f8b54798d90b2295ab06fe5e7b35ffa35699e0beba665447214fade79f56e854",
+      "processed_sha256": "ee9a5042c828b211e488cd50a698387948bfd350e75f207cb3a23851280bc1c9",
+      "original_source_sha256": "4ab63f60dd6c2f2b8ecde49ac8f506520ca5747d594f51e492c8972c66564bfc",
+      "result_sha256": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+      "replay_matches_live_workspace": true,
+      "manual_approvals_in_replay": 1
+    },
+    {
+      "sequence": 2,
+      "path": "factorial.py",
+      "capture": "patch-002-azx7g7pe",
+      "raw_sha256": "a2268f29f04ace55447276a70d470c99f55f8b072ed4a645e859e948450adb9d",
+      "processed_sha256": "38ece5f572bc0bb964ed197015785f3afb64398bcb31c13a8845c68cd8e35aa3",
+      "original_source_sha256": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+      "result_sha256": "671ff5a7d538a20a9811fb02b3ca72a62176c61fd3635d45a6394906fffdabc7",
+      "replay_matches_live_workspace": true,
+      "manual_approvals_in_replay": 1
+    }
+  ],
+  "docker": {
+    "before-edits": {
+      "status": "failed",
+      "reason": null,
+      "counts": {
+        "passed": 31,
+        "failed": 13
+      },
+      "exit_code": 1,
+      "timeout_seconds": 15,
+      "cleanup_ok": true,
+      "source_hash": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "duration_seconds": 4.734281249984633,
+      "complete": true
+    },
+    "after-math": {
+      "status": "failed",
+      "reason": null,
+      "counts": {
+        "passed": 40,
+        "failed": 4
+      },
+      "exit_code": 1,
+      "timeout_seconds": 15,
+      "cleanup_ok": true,
+      "source_hash": "8dc8031c35140cadc2a41cc607433a295f71efa8cda0c64b126c466d1b33d3be",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "duration_seconds": 4.535502707993146,
+      "complete": true
+    },
+    "after-cli": {
+      "status": "passed",
+      "reason": null,
+      "counts": {
+        "passed": 44
+      },
+      "exit_code": 0,
+      "timeout_seconds": 15,
+      "cleanup_ok": true,
+      "source_hash": "e0e359eada3f788b129627a50325827d8ee2536c0891c4e3aa7dda4a2f1e9e94",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "duration_seconds": 4.44716449995758,
+      "complete": true
+    },
+    "promoted-main": {
+      "status": "passed",
+      "reason": null,
+      "counts": {
+        "passed": 44
+      },
+      "exit_code": 0,
+      "timeout_seconds": 15,
+      "cleanup_ok": true,
+      "source_hash": "e0e359eada3f788b129627a50325827d8ee2536c0891c4e3aa7dda4a2f1e9e94",
+      "tests_hash": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+      "duration_seconds": 4.543309542001225,
+      "complete": true
+    }
+  },
+  "promotion_matches_live_workspace": true,
+  "protected_original_files_unchanged": 455,
+  "clean_M7_baseline_preserved": true,
+  "harness_tests": {
+    "tests_run": 465,
+    "passed": 465,
+    "failures": 0,
+    "errors": 0,
+    "actual_http_blocked": true,
+    "dotenv_disabled": true,
+    "model_Docker_and_Respan_mocked": true
+  },
+  "publication_log_sha256": "c11cff5fc4b75a110a5d8468c4a0ec1102fae7deb54783d7c2f2a6e748495e53",
+  "measurements": {
+    "model_elapsed_seconds": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "cost_usd": null,
+    "reason": "Unavailable in local terminal/capture records; no API queried."
+  },
+  "final_integrity": {
+    "date": "2026-11-30",
+    "protected_before": 455,
+    "changed_existing_evidence_files": [],
+    "changed_navigation_files": [
+      "docs/experiments/milestone5/README.md"
+    ],
+    "baseline_for_M7_unchanged": true,
+    "source_tests_promoted_byte_exactly": true,
+    "main_and_workspace_tests": 44,
+    "original_test_files_unchanged": true,
+    "request_matches_live_log_and_frozen_sha256": true,
+    "harness_modules_and_tests_unchanged": true,
+    "raw_logs_captures_and_used_marker_preserved": true,
+    "proposed_git_files": 184,
+    "staged_files": 0,
+    "M6_started": false,
+    "API_calls": 0,
+    "commit_or_push": false,
+    "respan_search_dashboard": "student_confirmed_dashboard_and_raw_empty_result",
+    "documentation_only_followup": "Exact student-confirmed empty dashboard/Raw result recorded; implementation, demos/tests, request, baseline and original logs/captures unchanged.",
+    "historical_nonempty_search_evidence": "Student-provided sanitized excerpt; five matching baseline lines, truncated=true, delivery=true; distinct failed trace."
+  },
+  "respan_search_evidence": "respan-search-evidence.json",
+  "respan_search_observed_fields": {
+    "search_result": {
+      "matches": [],
+      "truncated": false,
+      "skipped_files": 0
+    },
+    "outcome": "success",
+    "feedback_in_model_request": true,
+    "status_code": 200
+  },
+  "full_instructor_demo_status": "Local code/tests and search evidence are prepared. Present successful coding trace with empty result and historical nonempty search trace as separate runs; final video and authorized Git saving remain outstanding.",
+  "historical_nonempty_search_evidence": {
+    "trace_id": "bdcd1167edad495199d691e1b0271e82",
+    "span_id": "b57fd17530d24fab9423cb2f3125e4ce",
+    "file": "respan-nonempty-search-evidence.json",
+    "matches_displayed": 5,
+    "truncated": true,
+    "feedback_in_model_request": true
+  }
+}

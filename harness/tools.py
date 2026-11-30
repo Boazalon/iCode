@@ -9,6 +9,9 @@ from harness.workspace import Workspace
 from harness.diagnostics import patch_failure_reason, redact_secrets
 from harness.test_integrity import TestBaseline, TestWriteProtectedError
 from harness.docker_test_runner import DockerTestResult, run_demo_tests
+from harness.discovery import CodeDiscovery
+from harness.file_creator import create_file as create_source_file
+from harness.patch_recovery import rejection_feedback
 
 
 TOOL_DEFINITIONS = [
@@ -35,9 +38,38 @@ TOOL_DEFINITIONS = [
         "description": "Run the fixed full demo unittest suite in isolated Docker and return its report, output and exit status.",
         "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
     }},
+    {"type": "function", "function": {
+        "name": "list_files",
+        "description": "List permitted relative workspace text/source files recursively; results are bounded and filtered.",
+        "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    }},
+    {"type": "function", "function": {
+        "name": "read_lines",
+        "description": "Read a filtered inclusive, one-based range of at most 200 lines. Does not capture an edit snapshot.",
+        "parameters": {"type": "object", "properties": {
+            "path": {"type": "string"}, "start_line": {"type": "integer", "minimum": 1},
+            "end_line": {"type": "integer", "minimum": 1}},
+            "required": ["path", "start_line", "end_line"], "additionalProperties": False},
+    }},
+    {"type": "function", "function": {
+        "name": "search_text",
+        "description": "Search permitted workspace text for a case-sensitive literal; return relative path, line number and filtered matching line. No regex.",
+        "parameters": {"type": "object", "properties": {
+            "query": {"type": "string", "minLength": 1, "maxLength": 200}},
+            "required": ["query"], "additionalProperties": False},
+    }},
+    {"type": "function", "function": {
+        "name": "create_file",
+        "description": "Create a new workspace Python source in an existing directory, with preview and manual approval. Never overwrite; tests are read-only.",
+        "parameters": {"type": "object", "properties": {
+            "path": {"type": "string"},
+            "content": {"type": "string", "maxLength": 262144,
+                        "description": "Complete Python source, at most 256 KiB UTF-8; empty modules are allowed."}},
+            "required": ["path", "content"], "additionalProperties": False},
+    }},
 ]
 
-TOOL_NAMES = ("read_file", "apply_diff", "run_tests")
+TOOL_NAMES = tuple(tool["function"]["name"] for tool in TOOL_DEFINITIONS)
 
 
 def _redact_test_feedback(value):
@@ -82,6 +114,7 @@ class WorkspaceTools:
         self.workspace = workspace
         self.test_baseline = test_baseline
         self._snapshots: dict[str, FilePatch] = {}
+        self.discovery = CodeDiscovery(workspace)
 
     @staticmethod
     def _relative_path(path) -> bool:
@@ -128,18 +161,31 @@ class WorkspaceTools:
         try:
             applied = editor.apply(diff)
         except TestWriteProtectedError:
-            return _error("tests_protected", "Demo tests are read-only in tools mode.",
-                          stage=editor.stage)
+            return self._rejected_patch(path, editor, _error(
+                "tests_protected", "Demo tests are read-only in tools mode.", stage=editor.stage))
         except (ValueError, RuntimeError, OSError, EOFError) as error:
             if isinstance(error, ValueError) and str(error) == "File changed since it was read; patch was not applied":
-                return _error("source_changed", "File changed since it was read; read it again before editing.",
-                              stage=editor.stage)
-            return _error("patch_failed", patch_failure_reason(error, editor.stage, editor.git_stderr, diff=diff),
-                          stage=editor.stage)
+                return self._rejected_patch(path, editor, _error(
+                    "source_changed", "File changed since it was read; read it again before editing.", stage=editor.stage))
+            return self._rejected_patch(path, editor, _error(
+                "patch_failed", patch_failure_reason(error, editor.stage, editor.git_stderr, diff=diff), stage=editor.stage))
         if not applied:
             return {"status": "cancelled", "path": path}
         del self._snapshots[path]
         return {"status": "success", "path": path}
+
+    def _rejected_patch(self, path: str, editor: FilePatch, result: dict) -> dict:
+        if editor.stage in {"replace", "complete"}:
+            # Replacement may have succeeded before temporary-directory cleanup
+            # or display failed. Do not assert no publication at this boundary.
+            return result
+        recovery = rejection_feedback(editor, path, source_changed=result["code"] == "source_changed",
+                                      tests_protected=result["code"] == "tests_protected")
+        if recovery["requires_read_file"]:
+            self._snapshots.pop(path, None)
+            result["code"] = "source_changed" if recovery["source_state"] == "changed" else "read_required"
+            result["message"] = "Source changed or cannot be verified; read_file is required before editing."
+        return {**result, "recovery": recovery}
 
     def run_tests(self) -> dict:
         if self.test_baseline is None:
@@ -155,21 +201,39 @@ class WorkspaceTools:
             result["code"] = tests.reason or "tests_unverified"
         return result
 
+    def create_file(self, path: str, content: str) -> dict:
+        result = create_source_file(self.workspace, path, content, test_baseline=self.test_baseline)
+        if result["status"] == "success":
+            self._snapshots.pop(path, None)
+        return result
+
     def execute(self, name: str, arguments: dict) -> dict:
         """Validate a decoded argument object and dispatch only known tools.
 
         JSON decoding, tool_call_id correlation and history belong to the caller.
         """
         if name not in TOOL_NAMES:
-            return _error("unknown_tool", "Only read_file, apply_diff and run_tests are supported.")
-        if name == "run_tests":
+            return _error("unknown_tool", "Only the advertised workspace tools are supported.")
+        if name in ("run_tests", "list_files"):
             if not isinstance(arguments, dict) or arguments:
-                return _error("invalid_arguments", "run_tests requires an empty argument object.")
-            return self.run_tests()
-        fields = {"path"} if name == "read_file" else {"path", "diff"}
+                return _error("invalid_arguments", "This tool requires an empty argument object.")
+            return self.run_tests() if name == "run_tests" else self.discovery.list_files()
+        if name == "read_lines":
+            if (not isinstance(arguments, dict) or arguments.keys() != {"path", "start_line", "end_line"}
+                    or not isinstance(arguments["path"], str)):
+                return _error("invalid_arguments", "Provide path, start_line and end_line only.")
+            return self.discovery.read_lines(**arguments)
+        if name == "search_text":
+            if not isinstance(arguments, dict) or arguments.keys() != {"query"}:
+                return _error("invalid_arguments", "Provide query only.")
+            return self.discovery.search_text(arguments["query"])
+        fields = {"read_file": {"path"}, "apply_diff": {"path", "diff"},
+                  "create_file": {"path", "content"}}[name]
         if (not isinstance(arguments, dict) or arguments.keys() != fields
                 or any(not isinstance(value, str) for value in arguments.values())):
             return _error("invalid_arguments", "Provide exactly the required string arguments.")
         if name == "read_file":
             return self.read_file(arguments["path"])
+        if name == "create_file":
+            return self.create_file(arguments["path"], arguments["content"])
         return self.apply_diff(arguments["path"], arguments["diff"])

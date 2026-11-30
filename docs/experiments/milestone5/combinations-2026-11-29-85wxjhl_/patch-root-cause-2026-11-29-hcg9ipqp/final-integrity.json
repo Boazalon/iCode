@@ -1,0 +1,25 @@
+{
+  "protected_repository_files_unchanged": 57,
+  "baseline_source_and_tests_unchanged": 5,
+  "actual_experiment_source_and_tests_unchanged": 5,
+  "request_unchanged": true,
+  "original_gpt_and_deepseek_logs_unchanged": true,
+  "harness_or_editor_modified": false,
+  "source_modifications_only_in_disposable_copies": true,
+  "disposable_source_copy_removed": true,
+  "empty_aborted_probe_directories_removed": 1,
+  "manual_patch_controls": 15,
+  "expected_successes": 10,
+  "expected_rejections": 5,
+  "read_roundtrip_controls": 4,
+  "real_HTTP_requests": 0,
+  "mocked_provider_rounds": 3,
+  "temporary_Docker_suite": {
+    "passed": 44,
+    "exit_code": 0,
+    "cleanup_ok": true
+  },
+  "model_feature_delivered": false,
+  "capture_wrapper_implemented": false,
+  "commit_or_push": false
+}

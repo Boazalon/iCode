@@ -1,0 +1,24 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "trace_id": "a8955059f53244e9811b814a24aa3e04",
+  "model_calls": 12,
+  "limit": 12,
+  "stop_reason": "call_limit",
+  "patch_attempts": 2,
+  "failure_stage": "git_check",
+  "reported_source_lines": [
+    1,
+    1
+  ],
+  "verification": "unverified",
+  "reason": "not_run",
+  "run_tests_requested": false,
+  "source_tests_request_unchanged": true,
+  "raw_model_diffs": "not captured",
+  "original_log_sha256": "b7064da5224ea0b4b98bd21014a8edf66120eb89270bff8b86e653e1b8cc0411",
+  "publication_sha256": "4954d7a502ecfaf6799992ef27216d661198565848f0941db5dbf41824e15111",
+  "attachment_sha256": "b85452d17a7fdf17195fffc884694ab7eac03ed4a615e5de8cc20242e3fb18fc",
+  "request_echo_matches_frozen": true,
+  "trace_dashboard": "not queried",
+  "API_calls_by_assistant": 0
+}

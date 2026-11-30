@@ -1,8 +1,9 @@
-"""Content-free Respan logging, independent of model transport and tool execution."""
+"""Allowlisted Respan logging with the bounded search-content exception in ADR 010."""
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import os
+import json
 import re
 from time import monotonic
 from uuid import uuid4
@@ -10,11 +11,46 @@ from uuid import uuid4
 import requests
 
 from harness.diagnostics import redact_secrets
+from harness.discovery import filtered_line, permitted_path
 
 
 RESPAN_URL = "https://api.respan.ai/api/request-logs/bulk/"
 TRACE_TIMEOUT = 5
 MAX_SPANS = 500
+MAX_SEARCH_TRACE_MATCHES = 5
+MAX_SEARCH_TRACE_CHARS = 200
+MAX_SEARCH_TRACE_BYTES = 2048
+MAX_RUN_SEARCH_TRACE_BYTES = 8192
+
+
+def _search_evidence(value, budget: int) -> dict | None:
+    """Rebuild only permitted fields, with independent privacy and size checks."""
+    if not isinstance(value, dict) or not isinstance(value.get("matches"), list):
+        return None
+    evidence = {"matches": [], "truncated": value.get("truncated") is True}
+    skipped = value.get("skipped_files")
+    if type(skipped) is int and 0 <= skipped <= 4096:
+        evidence["skipped_files"] = skipped
+    limit = min(budget, MAX_SEARCH_TRACE_BYTES)
+    for match in value["matches"]:
+        if not isinstance(match, dict):
+            evidence["truncated"] = True
+            continue
+        path, number, text = match.get("path"), match.get("line_number"), match.get("text")
+        if (not permitted_path(path) or type(number) is not int or not 1 <= number <= 256 * 1024
+                or not isinstance(text, str)):
+            evidence["truncated"] = True
+            continue
+        text = filtered_line(text)
+        evidence["truncated"] |= len(text) > MAX_SEARCH_TRACE_CHARS
+        evidence["matches"].append({"path": path, "line_number": number,
+                                    "text": text[:MAX_SEARCH_TRACE_CHARS]})
+        if (len(evidence["matches"]) > MAX_SEARCH_TRACE_MATCHES
+                or len(json.dumps(evidence, ensure_ascii=True).encode("utf-8")) > limit):
+            evidence["matches"].pop()
+            evidence["truncated"] = True
+            break
+    return evidence if len(json.dumps(evidence).encode("utf-8")) <= limit else None
 
 
 @dataclass(frozen=True)
@@ -57,6 +93,7 @@ class RunTrace:
         self._models: dict[int, str] = {}
         self._active_tools: dict[tuple[int, str], str] = {}
         self._overflow = False
+        self._search_bytes = 0
         self.root_id = self._start("workflow", "icode.tools", None, {})
 
     def _start(self, kind: str, name: str, parent: str | None, metadata: dict) -> str:
@@ -104,6 +141,11 @@ class RunTrace:
                 self.logs[:] = [row for row in self.logs if row["span_unique_id"] != span_id]
                 self._started.pop(span_id, None)
                 return
+            for previous in self.logs:
+                if (previous["span_name"] == "search_text"
+                        and previous["metadata"]["round"] < round_number
+                        and "search_result" in previous["metadata"]):
+                    previous["metadata"]["feedback_in_model_request"] = True
             row = self._end(span_id, event["outcome"])
             if row is not None:
                 for key in ("prompt_tokens", "completion_tokens"):
@@ -111,7 +153,8 @@ class RunTrace:
                     if type(value) is int and value >= 0:
                         row[key] = value
         elif kind == "tool_start":
-            name = event["tool"] if event["tool"] in ("read_file", "apply_diff", "run_tests") else "unknown_tool"
+            name = event["tool"] if event["tool"] in (
+                "read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file") else "unknown_tool"
             call_id = _label(event["tool_call_id"], "omitted_id")
             self._active_tools[(round_number, event["tool_call_id"])] = self._start(
                 "tool", name, self.root_id, {"round": round_number,
@@ -119,12 +162,22 @@ class RunTrace:
         elif kind == "test_start":
             span_id = self._active_tools[(round_number, event["tool_call_id"])]
             row = next((item for item in self.logs if item["span_unique_id"] == span_id), None)
-            if row is not None and row["span_name"] == "apply_diff" and event.get("test_trigger") == "after_apply_diff":
-                row["metadata"].update(test_trigger="after_apply_diff", test_status="unverified")
+            if (row is not None and row["span_name"] in ("apply_diff", "create_file")
+                    and event.get("test_trigger") == "after_" + row["span_name"]):
+                row["metadata"].update(test_trigger=event["test_trigger"], test_status="unverified")
         elif kind == "tool_end":
             row = self._end(self._active_tools[(round_number, event["tool_call_id"])], event["outcome"])
-            if row is not None and row["span_name"] in ("run_tests", "apply_diff"):
-                if event.get("test_trigger") in ("explicit", "after_apply_diff"):
+            if row is not None and row["span_name"] == "search_text" and event["outcome"] == "success":
+                evidence = _search_evidence(event.get("search_result"),
+                                            MAX_RUN_SEARCH_TRACE_BYTES - self._search_bytes)
+                if evidence is not None:
+                    self._search_bytes += len(json.dumps(evidence, ensure_ascii=True).encode("utf-8"))
+                    row["metadata"]["search_result"] = evidence
+                    row["metadata"]["feedback_in_model_request"] = False
+                else:
+                    row["metadata"]["search_result_omitted"] = True
+            if row is not None and row["span_name"] in ("run_tests", "apply_diff", "create_file"):
+                if event.get("test_trigger") in ("explicit", "after_apply_diff", "after_create_file"):
                     row["metadata"]["test_trigger"] = event["test_trigger"]
                 if event.get("test_status") in ("passed", "failed", "unverified"):
                     row["metadata"]["test_status"] = event["test_status"]

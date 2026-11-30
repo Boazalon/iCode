@@ -1,0 +1,28 @@
+{
+  "status": "unverified",
+  "reason": "docker_unavailable",
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "/collector/test_runner.py",
+    "--start-directory",
+    "/demo/tests",
+    "--top-level-directory",
+    "/demo",
+    "--report",
+    "/tmp/report.json"
+  ],
+  "timeout_seconds": 5,
+  "stdout": "",
+  "stderr": "",
+  "exit_code": null,
+  "report": null,
+  "counts": {},
+  "output_truncated": false,
+  "cleanup_ok": true,
+  "execution_reason": null,
+  "source_hash": null,
+  "tests_hash": "5b4edb2a965c2a2f5f5eea19355769df29a9d4cf20685434cf87565b6a20336a",
+  "duration_seconds": 0.5461601660354063
+}

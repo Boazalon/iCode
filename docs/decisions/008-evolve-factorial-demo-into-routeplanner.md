@@ -4,6 +4,12 @@
 2026-11-24
 
 ## Status
+Future demo scope superseded on 2026-11-29: the student chose a combinatorial
+calculator extending factorial instead of RoutePlanner; see
+[ADR 010](010-bounded-code-discovery-and-search-traces.md). No demo changes are
+authorized in the current discovery task. The prior decision and experiment
+history below remain preserved; the full RoutePlanner was not implemented.
+
 Accepted for the student's RoutePlanner behavior, architecture and corrected
 roadmap specified below. Supersedes this ADR's earlier proposed implicit-start,
 JSON-only output and minimum-two-locations contracts. The student additionally

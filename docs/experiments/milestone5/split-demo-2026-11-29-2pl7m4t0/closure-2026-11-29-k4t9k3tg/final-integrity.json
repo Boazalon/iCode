@@ -1,0 +1,12 @@
+{
+  "original_logs_unchanged": 3,
+  "publication_hashes_verified": 3,
+  "original_tests_unchanged": true,
+  "promoted_sources_match_iCode_workspace": true,
+  "main_combinations_tests_added": false,
+  "new_tests_only_in_experiment": 14,
+  "new_sources_identical_to_pre_feature_main": true,
+  "launch_command_syntax_valid_not_executed": true,
+  "openrouter_and_respan_calls_by_assistant": 0,
+  "commit_or_push": false
+}

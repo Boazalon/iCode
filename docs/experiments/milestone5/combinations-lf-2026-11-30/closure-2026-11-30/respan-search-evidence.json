@@ -1,0 +1,158 @@
+{
+  "date": "2026-11-30",
+  "trace_id": "21f810a2c4b5433b81e40af3a074e688",
+  "provenance": "Student explicitly reports observation in both Respan dashboard and Raw tab; no assistant API or dashboard request.",
+  "observed_fields": {
+    "search_result": {
+      "matches": [],
+      "truncated": false,
+      "skipped_files": 0
+    },
+    "outcome": "success",
+    "feedback_in_model_request": true,
+    "status_code": 200
+  },
+  "interpretation": {
+    "search_executed_successfully": true,
+    "nonempty_source_match_observed": false,
+    "result_supplied_in_subsequent_model_request": true,
+    "model_comprehension_or_causal_use_proven": false,
+    "note": "An empty negative search result is valid feedback. Success/HTTP status and delivery do not imply a matched source line. Preserve status_code as reported without inferring which remote span owns it."
+  },
+  "local_history_audit": {
+    "inventory_files": 181,
+    "valid_json_documents": 63,
+    "scope": "All available M5 local JSON/text/Markdown/diff/extensionless terminal evidence, including private ignored logs. No remote query; Python test fixtures are not live trace evidence.",
+    "serialized_search_result_objects_found_before_this_record": [],
+    "nonempty_live_results_found": false,
+    "absence_means": "No saved evidence found; it does not establish empty results in unobserved remote traces.",
+    "prior_raw_trace_logs": [
+      {
+        "file": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/deepseek-terminal-TKPQ8Y",
+        "trace_ids": [
+          "95001e0d61b84f4bb12e571b423df1e3"
+        ],
+        "search_text_requests": 2,
+        "search_text_successes": 2,
+        "search_result_payload_present": false,
+        "read_lines_requests": 1
+      },
+      {
+        "file": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/deepseek-recovery-2ZWDaO",
+        "trace_ids": [
+          "bdcd1167edad495199d691e1b0271e82"
+        ],
+        "search_text_requests": 1,
+        "search_text_successes": 1,
+        "search_result_payload_present": false,
+        "read_lines_requests": 1
+      },
+      {
+        "file": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/gpt41mini-terminal-5Golae",
+        "trace_ids": [
+          "a8955059f53244e9811b814a24aa3e04"
+        ],
+        "search_text_requests": 1,
+        "search_text_successes": 1,
+        "search_result_payload_present": false,
+        "read_lines_requests": 2
+      },
+      {
+        "file": "docs/experiments/milestone5/split-demo-2026-11-29-2pl7m4t0/logs/deepseek-terminal-34U5AE",
+        "trace_ids": [
+          "96e6603b7d4e49a9b6e20c6314641e85"
+        ],
+        "search_text_requests": 2,
+        "search_text_successes": 2,
+        "search_result_payload_present": false,
+        "read_lines_requests": 3
+      },
+      {
+        "file": "docs/experiments/milestone5/split-demo-2026-11-29-2pl7m4t0/logs/deepseek-finish-pKdfbn",
+        "trace_ids": [
+          "7ac6c37b17e541e59696a2fee2998863"
+        ],
+        "search_text_requests": 0,
+        "search_text_successes": 0,
+        "search_result_payload_present": false,
+        "read_lines_requests": 0
+      },
+      {
+        "file": "docs/experiments/milestone5/split-demo-2026-11-29-2pl7m4t0/logs/deepseek-continue-wuzAsS",
+        "trace_ids": [
+          "44ecfa5fcf3f418685f137f3db9aa61d"
+        ],
+        "search_text_requests": 0,
+        "search_text_successes": 0,
+        "search_result_payload_present": false,
+        "read_lines_requests": 0
+      }
+    ],
+    "manual_dashboard_candidates": [
+      {
+        "trace_id": "95001e0d61b84f4bb12e571b423df1e3",
+        "local_log": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/deepseek-terminal-TKPQ8Y",
+        "successful_search_calls": 2,
+        "matches": "not recorded locally; unknown",
+        "feedback_in_model_request": "not recorded locally; unknown"
+      },
+      {
+        "trace_id": "bdcd1167edad495199d691e1b0271e82",
+        "local_log": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/deepseek-recovery-2ZWDaO",
+        "successful_search_calls": 1,
+        "matches": "not recorded locally; unknown",
+        "feedback_in_model_request": "not recorded locally; unknown",
+        "subsequent_student_evidence": {
+          "matches_displayed": 5,
+          "truncated": true,
+          "feedback_in_model_request": true,
+          "file": "respan-nonempty-search-evidence.json"
+        }
+      },
+      {
+        "trace_id": "a8955059f53244e9811b814a24aa3e04",
+        "local_log": "docs/experiments/milestone5/combinations-2026-11-29-85wxjhl_/logs/gpt41mini-terminal-5Golae",
+        "successful_search_calls": 1,
+        "matches": "not recorded locally; unknown",
+        "feedback_in_model_request": "not recorded locally; unknown"
+      },
+      {
+        "trace_id": "96e6603b7d4e49a9b6e20c6314641e85",
+        "local_log": "docs/experiments/milestone5/split-demo-2026-11-29-2pl7m4t0/logs/deepseek-terminal-34U5AE",
+        "successful_search_calls": 2,
+        "matches": "not recorded locally; unknown",
+        "feedback_in_model_request": "not recorded locally; unknown"
+      }
+    ]
+  },
+  "instructor_requirement_assessment": {
+    "literal_M5_text": "Trace this run in Respan, including the search result the model used.",
+    "literal_video_text": "Open a Respan trace, point to a search result the model used.",
+    "nonempty_explicitly_required": false,
+    "conservative_demo_gap": "The confirmed empty array cannot show an actual path/line/matching source excerpt. Do not claim a useful source hit or the missing result of a previous run.",
+    "least_additional_evidence": "Manually inspect the four existing candidate traces for a nonempty search_result and feedback_in_model_request=true; retain reviewed redacted evidence and its run identity. This requires no new model call.",
+    "if_previous_trace_is_nonempty": "It can demonstrate search behavior as a clearly identified separate historical run; it must not be attributed to the successful combinations trace. The assignment permits video clips from different commits, but M5 also asks to trace this run, so do not silently treat a different-run hit as same-run evidence.",
+    "if_no_previous_hit_can_be_verified": "Keep the gap explicit; seek instructor clarification about empty-result sufficiency or obtain separately authorized live demonstration evidence later. No new run is prepared or executed here.",
+    "current_evidence_status": "Both valid cases are now evidenced: empty result on successful coding run and nonempty source results delivered on earlier failed coding run. Present them as two named runs; the video permits separate clips. No new model call is needed solely to demonstrate nonempty search behavior. Do not claim nonempty results on the successful trace."
+  },
+  "closure_status": {
+    "implementation_and_tests": "verified; 465 Harness and 44 promoted demo tests passed in recorded checks",
+    "trace_transport_and_dashboard": "student-confirmed, empty result",
+    "nonempty_code_search_demo": "Evidence available from student-provided earlier-trace Raw excerpt and screenshot; video recording/presentation remains outstanding.",
+    "video": "not recorded during closure",
+    "git_working_version_saved": "not committed/pushed; explicitly prohibited in this session",
+    "M6_started": false,
+    "M7_runs_started": false
+  },
+  "API_calls_by_assistant": 0,
+  "implementation_changes": false,
+  "commit_or_push": false,
+  "followup_nonempty_evidence": {
+    "trace_id": "bdcd1167edad495199d691e1b0271e82",
+    "file": "respan-nonempty-search-evidence.json",
+    "provenance": "Later student-supplied Raw excerpt and screenshot; supersedes the previous absence of saved nonempty evidence, not the earlier local audit result.",
+    "matches_displayed": 5,
+    "truncated": true,
+    "feedback_in_model_request": true
+  }
+}

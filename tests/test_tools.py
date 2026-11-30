@@ -48,9 +48,9 @@ class TestWorkspaceTools(unittest.TestCase):
     def apply(self, diff=None):
         return self.tools.apply_diff("factorial.py", make_diff() if diff is None else diff)
 
-    def test_three_native_definitions_with_strict_schemas(self):
+    def test_native_definitions_with_strict_schemas(self):
         self.assertEqual([tool["function"]["name"] for tool in TOOL_DEFINITIONS],
-                         ["read_file", "apply_diff", "run_tests"])
+                         ["read_file", "apply_diff", "run_tests", "list_files", "read_lines", "search_text", "create_file"])
         for tool in TOOL_DEFINITIONS:
             self.assertEqual(tool["type"], "function")
             schema = tool["function"]["parameters"]

@@ -57,7 +57,7 @@ class TestPatchFailureDiagnostics(unittest.TestCase):
 
     def test_real_corrupt_patch_reports_git_line_and_preserves_source(self):
         result = self.apply(DIFF.replace(" print(value)", "print(value)").rstrip("\n"))
-        self.assertEqual(set(result), {"status", "code", "message", "stage"})
+        self.assertEqual(set(result), {"status", "code", "message", "stage", "recovery"})
         self.assertEqual((result["status"], result["code"], result["stage"]),
                          ("error", "patch_failed", "git_check"))
         self.assertRegex(result["message"], r"Git: corrupt patch at diff line [0-9]+\.")
