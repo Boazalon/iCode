@@ -1,0 +1,29 @@
+--- baseline/calculator.py
++++ gpt41mini/calculator.py
+@@ -16,3 +16,26 @@
+     for i in range(2, n + 1):
+         result *= i
+     return result
++
++def combinations(n, k):
++    """Calculate the number of ways to choose k items from n distinct items without regard to order.
++
++    Args:
++        n (int): Total number of distinct items, non-negative.
++        k (int): Number of items to choose, non-negative.
++
++    Returns:
++        int: Number of combinations (n choose k).
++    """
++    if k > n:
++        return 0
++    if k == 0 or k == n:
++        return 1
++    # Use symmetrical property: C(n, k) == C(n, n-k)
++    k = min(k, n - k)
++    numerator = 1
++    denominator = 1
++    for i in range(1, k + 1):
++        numerator *= n - (i - 1)
++        denominator *= i
++    return numerator // denominator

@@ -1,0 +1,12 @@
+{
+  "tests_run": 532,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 5.555827375035733,
+  "real_http": "blocked",
+  "dotenv": "disabled",
+  "docker": "mocked; real baseline preflight recorded separately",
+  "local_embedding_inference": "not performed; existing semantic tests use authored fakes"
+}

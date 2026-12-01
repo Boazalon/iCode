@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "tests_run": 567,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 8.095044374989811,
+  "real_http": "blocked",
+  "dotenv": "disabled",
+  "docker": "mocked; unchanged main demo checked separately",
+  "closed_M7_trials": "not rerun",
+  "budget_guard_tests": 35,
+  "review_fix": "Overrun proof when known subtotal is positive and next exact cost equals budget."
+}

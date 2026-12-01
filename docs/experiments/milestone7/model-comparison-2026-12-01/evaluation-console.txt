@@ -1,0 +1,3 @@
+model | visible | acceptance | calls | run_seconds | input_tokens | output_tokens | reported_cost_usd | stop
+deepseek/deepseek-v3.2 | failed | failed | 12 | 481.94217974995263 | 108067 | 1654 | 0.018929928 | call_limit
+openai/gpt-4.1-mini | failed | failed | 12 | 132.58441154198954 | 99066 | 5882 | 0.0235784 | call_limit

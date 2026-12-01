@@ -2,11 +2,13 @@
 import argparse
 from pathlib import Path
 import tempfile
+from decimal import Decimal, InvalidOperation
 from harness.llm_client import ModelMetrics, generate_python_code, generate_unified_diff
 from harness.patch_editor import FilePatch
 from harness.workspace import Workspace
 from harness.diagnostics import redact_secrets, save_model_response, save_edit_diagnostics
 from harness.tool_loop import run_tool_loop
+from harness.budget import positive_budget
 
 
 APP_NAME = "iCode"
@@ -20,6 +22,16 @@ def _positive_int(value: str) -> int:
     if limit < 1:
         raise argparse.ArgumentTypeError("must be a positive integer")
     return limit
+
+
+def _positive_cost(value: str) -> Decimal:
+    try:
+        amount = Decimal(value)
+    except InvalidOperation:
+        raise argparse.ArgumentTypeError("must be a positive finite USD amount") from None
+    if not positive_budget(amount):
+        raise argparse.ArgumentTypeError("must be a positive finite USD amount")
+    return amount
 
 
 def _show_tool_event(event: dict) -> None:
@@ -63,6 +75,9 @@ def _show_tool_event(event: dict) -> None:
 
 def _tools_mode(args, prompt: str) -> None:
     print(f"Model call limit: {args.max_model_calls}")
+    if args.max_cost_usd is not None:
+        print(f"Budget USD: {args.max_cost_usd}")
+        print("Budget Guard checks the next request; it is not a hard billing cap.")
     try:
         workspace = Workspace(args.workspace)
     except (ValueError, OSError):
@@ -74,11 +89,26 @@ def _tools_mode(args, prompt: str) -> None:
         print("File created: no")
         print("Creation cancelled: no")
         print("Verification: unverified (workspace_error)")
+        if args.max_cost_usd is not None:
+            print("Reported cost USD: 0; cost coverage: 0/0 attempts")
         return
+    budget_options = {"max_cost_usd": args.max_cost_usd} if args.max_cost_usd is not None else {}
     result = run_tool_loop(args.model, prompt, workspace,
-                           max_model_calls=args.max_model_calls, on_tool_event=_show_tool_event)
+                           max_model_calls=args.max_model_calls, on_tool_event=_show_tool_event,
+                           **budget_options)
     print(f"Model calls made: {result.model_calls}")
     print(f"Stop reason: {result.stop_reason}")
+    if args.max_cost_usd is not None:
+        qualifier = " (known subtotal; incomplete)" if not result.cost_complete else ""
+        print(f"Reported cost USD{qualifier}: {result.accumulated_cost_usd}")
+        print(f"Cost coverage: {result.cost_accounted_calls}/{result.model_calls} attempts")
+        if result.budget_overrun:
+            amount = result.overrun_usd if result.overrun_usd is not None else "positive; exact amount unavailable"
+            print(f"Budget overrun USD: {amount}")
+        elif result.budget_overrun is None:
+            print("Budget overrun USD: unavailable (incomplete cost)")
+        if result.stop_reason in ("budget_limit", "cost_unavailable"):
+            print("No further model request was sent; final tool results remain in local history.")
     print(f"Patch applied: {'yes' if result.patch_applied else 'no'}")
     print(f"Patch cancelled: {'yes' if result.patch_cancelled else 'no'}")
     print(f"File created: {'yes' if result.file_created else 'no'}")
@@ -123,6 +153,12 @@ def main():
     )
 
     parser.add_argument(
+        "--max-cost-usd",
+        type=_positive_cost,
+        help="Optional positive finite reported-cost budget in tools mode; not a hard billing cap"
+    )
+
+    parser.add_argument(
         "--diagnostics",
         action="store_true",
         help="Save redacted model output and edit diagnostics in a new workspace subdirectory"
@@ -139,6 +175,8 @@ def main():
 
     if args.mode == "tools" and args.diagnostics:
         parser.error("--diagnostics is supported only in whole-file and diff modes")
+    if args.max_cost_usd is not None and args.mode != "tools":
+        parser.error("--max-cost-usd is supported only in tools mode")
 
     print(f"Welcome to {APP_NAME}!")
     if args.mode == "tools":

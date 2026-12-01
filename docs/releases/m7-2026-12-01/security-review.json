@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "candidate_files": 66,
+  "total_bytes": 505302,
+  "unresolved_findings": [],
+  "approved_synthetic_redaction_fixtures": [
+    {
+      "file": "tests/test_m7_compare.py",
+      "line": 28,
+      "kind": "credential"
+    },
+    {
+      "file": "tests/test_m7_compare.py",
+      "line": 148,
+      "kind": "credential"
+    }
+  ],
+  "scope": "All explicitly selected new/modified files, including model outputs and separate acceptance source. Existing .env was never read.",
+  "exclusions_checked": [
+    "credentials and environment files",
+    "instructor PDF",
+    "agent instructions",
+    "weights/vectors/caches",
+    "virtual environment",
+    "recordings",
+    "unrelated untracked files"
+  ],
+  "example_keys_empty": true,
+  "held_out_acceptance_included": true,
+  "staging_is_explicit_not_all": true,
+  "staged_index_bytes_match_reviewed_files": true,
+  "preserved_evidence_whitespace_files": [
+    "docs/experiments/budget-guard/demo-2026-12-01/workspace/calculator.py",
+    "docs/experiments/milestone7/model-comparison-2026-12-01/delivered-deepseek.diff",
+    "docs/experiments/milestone7/model-comparison-2026-12-01/workspaces/deepseek/calculator.py",
+    "docs/experiments/milestone7/model-comparison-2026-12-01/workspaces/gpt41mini/calculator.py"
+  ],
+  "whitespace_policy": "Only inherited whitespace in frozen source copies/derived evidence is exempt; no implementation/documentation whitespace errors. Evidence bytes were not normalized."
+}

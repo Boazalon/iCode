@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from collections.abc import Callable
 import json
+from decimal import Decimal
 
 import requests
 
@@ -15,6 +16,7 @@ from harness.workspace import Workspace
 from harness.tracing import RunTrace, TraceExportResult
 from harness.test_integrity import TestBaseline, TestIntegrityError
 from harness.docker_test_runner import TEST_COMMAND, DEFAULT_TIMEOUT, workspace_matches
+from harness.budget import BudgetGuard
 
 
 SYSTEM_PROMPT = (
@@ -73,6 +75,12 @@ class ToolLoopResult:
     verification_reason: str | None = "not_run"
     file_created: bool = False
     creation_cancelled: bool = False
+    max_cost_usd: Decimal | None = None
+    accumulated_cost_usd: Decimal | None = None
+    cost_complete: bool | None = None
+    cost_accounted_calls: int | None = None
+    budget_overrun: bool | None = None
+    overrun_usd: Decimal | None = None
 
 
 def _reject_constant(value: str):
@@ -99,6 +107,7 @@ def run_tool_loop(
     model: str, request: str, workspace: Workspace, *, max_model_calls: int = 5,
     on_tool_event: Callable[[dict], None] | None = None,
     trace: RunTrace | None = None,
+    max_cost_usd: Decimal | None = None,
 ) -> ToolLoopResult:
     """Run one request, returning history and outcomes without printing a summary.
 
@@ -113,6 +122,7 @@ def run_tool_loop(
         raise ValueError("max_model_calls must be a positive integer")
     if not isinstance(request, str) or not request.strip():
         raise ValueError("request must be a non-empty string")
+    budget = BudgetGuard(max_cost_usd) if max_cost_usd is not None else None
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": request}]
     baseline = None
@@ -121,6 +131,8 @@ def run_tool_loop(
     verification_reason = "not_run"
     tested_source_hash = None
     metrics = ModelMetrics()
+    if budget is not None:
+        metrics.capture_exact_cost = True
     patch_applied = patch_cancelled = False
     file_created = creation_cancelled = False
     trace = trace if trace is not None else RunTrace(model, max_model_calls)
@@ -149,6 +161,9 @@ def run_tool_loop(
             verification_status, verification_reason = "unverified", "workspace_changed_since_tests"
         trace_event({"event": "verification", "round": metrics.calls,
                      "verification_status": verification_status})
+        cost = budget.snapshot() if budget is not None else {}
+        if budget is not None:
+            trace_event({"event": "budget", "round": metrics.calls, **cost})
         try:
             exported = trace.finish(stop_reason=reason, model_calls=metrics.calls,
                                     recording_failed=recording_failed)
@@ -157,7 +172,8 @@ def run_tool_loop(
         return ToolLoopResult(max_model_calls, metrics.calls, reason,
                               patch_applied, patch_cancelled, messages, exported, baseline_error,
                               verification_status, verification_reason,
-                              file_created=file_created, creation_cancelled=creation_cancelled)
+                              file_created=file_created, creation_cancelled=creation_cancelled,
+                              **{key: value for key, value in cost.items() if key != "cost_attempts"})
 
     try:
         try:
@@ -173,6 +189,8 @@ def run_tool_loop(
                 baseline.verify(workspace.root)
             except TestIntegrityError:
                 return finish("test_integrity_error")
+            if budget is not None and budget.stop_reason is not None:
+                return finish(budget.stop_reason)
             before_calls = metrics.calls
             round_number = before_calls + 1
             trace_event({"event": "model_start", "round": round_number})
@@ -186,9 +204,14 @@ def run_tool_loop(
             except KeyboardInterrupt:
                 outcome = "user_interrupted"
             finally:
+                attempted = metrics.calls > before_calls
+                if budget is not None and attempted:
+                    budget.record(metrics.calls, metrics.exact_cost_usd)
+                cost = {"reported_cost_usd": metrics.exact_cost_usd, **budget.snapshot()} if budget is not None else {}
                 trace_event({"event": "model_end", "round": round_number,
-                             "attempted": metrics.calls > before_calls, "outcome": outcome,
-                             "prompt_tokens": metrics.prompt_tokens, "completion_tokens": metrics.output_tokens})
+                             "attempted": attempted, "outcome": outcome,
+                             "prompt_tokens": metrics.prompt_tokens, "completion_tokens": metrics.output_tokens,
+                             **cost})
             if outcome != "success":
                 return finish(outcome)
 
@@ -282,6 +305,8 @@ def run_tool_loop(
                     if "tests" in result:
                         event["tests"] = result["tests"]
                     on_tool_event(event)
+        if budget is not None and budget.stop_reason is not None:
+            return finish(budget.stop_reason)
         return finish("call_limit")
     except KeyboardInterrupt:
         return finish("user_interrupted")

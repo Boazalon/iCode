@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "protected_files_verified": 549,
+  "changed_protected_files": [],
+  "closed_M7_results_and_evidence_byte_preserved": true,
+  "all_historical_experiment_evidence_byte_preserved": true,
+  "experiment_source_and_wrapper_byte_preserved": true,
+  "main_demo_byte_preserved": true,
+  "editor_tools_and_isolation_modules_byte_preserved": true,
+  "historical_frozen_input_current_differences": [
+    "harness/tracing.py",
+    "harness/cli.py",
+    "harness/llm_client.py",
+    "harness/tool_loop.py"
+  ],
+  "historical_manifest_not_rewritten": true,
+  "guard_source_sha256": {
+    "harness/budget.py": "ce7475de526d11c77cd1ab625678c5da334a0a0d91aa874401aebdf5c19b3d23",
+    "harness/cli.py": "4488a36a9d59cbb3a88b6f243e416dd665c1cfaa840b28f08d79a748cc2a9596",
+    "harness/llm_client.py": "a5d0fc0bc3138d688c9f1cc4f8621b9ebafdf80a456f1625e6a4485480465f8f",
+    "harness/tool_loop.py": "83a132e05a7e702f9d6bacfceaa21e61165cfe9563dc49ed4d6129f1fe8d3e07",
+    "harness/tracing.py": "236008ffde5f25e11f3e852c8ab36c3cbbc710c836d7ba2515a15f8be3ecc0f9",
+    "tests/test_budget_guard.py": "39b447faee030185078d4b907a59e517ca5c0abb8bfcd5e60fc410fa3033de99"
+  },
+  "python_syntax_and_final_lf_verified": 6,
+  "new_dependencies": false,
+  "real_inference_calls": 0,
+  "real_respan_calls": 0,
+  "closed_model_trials_or_acceptance_test_rerun": false,
+  "commit_or_push": false
+}

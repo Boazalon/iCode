@@ -1,11 +1,20 @@
 # iCode
 
-Educational Python coding harness for Assignment 2, Exercise 1. Verified scope
-now includes M6: local CPU embeddings, a refreshed JSON index and the native
-`search_semantic` tool. The accepted comparison remains grep **3/4** versus
-semantic **2/4**. Final closure passed **515 Harness tests** and **44 isolated
-demo tests**; see the [M6 release verification](docs/experiments/milestone6/closure-2026-11-30/README.md).
-M7 has not started, and its frozen baseline is preserved.
+Educational Python coding harness for Assignment 2, Exercise 1. Engineering
+work through all seven milestones is closed with the student's approval.
+Latest verification: **567 Harness tests** and **44 isolated demo tests** passed;
+their tested source hashes were verified unchanged at release, so tests were
+not rerun. See the [release record](docs/releases/m7-2026-12-01/README.md).
+The accepted M6 comparison remains grep **3/4** versus semantic **2/4**.
+M7's [two-model comparison is evaluated](docs/experiments/milestone7/model-comparison-2026-12-01/README.md):
+both delivered versions passed 40/44 visible tests and failed the held-out CLI
+acceptance test after 12/12 calls. Each changed only calculator.py; the missing
+CLI delegation is preserved as a failed feature. The selected personal feature,
+Budget Guard, is implemented and demonstrated on a real task: one DeepSeek call,
+**$0.000589356** reported against **$0.0001**, then **budget_limit** before the
+three-call ceiling. No source edit was made. The student performed the live run;
+release closure made no inference request. Final video and submission remain
+separate; see the [video/submission checklist](docs/submission-exercise1.md).
 
 Earlier milestone history: M4 includes demo tests, structured
 results, isolated Docker execution, test protection, explicit run_tests and
@@ -29,9 +38,89 @@ and its tests are promoted to the main demo. Independent Docker replay and the
 promoted copy passed all 44 tests; all 465 Harness tests passed. The
 [M5 closure](docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/README.md)
 preserves the clean pre-feature baseline for M7, earlier failures and trace status.
-M5 is saved in `3d0ec86`. Final video and the separate M7 comparison remain outstanding.
+M5 is saved in `3d0ec86`. The separate M7 comparison now preserves both failures;
+use the successful M5 result for the two-source-edit demonstration. Final video
+remains outstanding.
 The combinatorial calculator replaces the unimplemented RoutePlanner plan.
 Final video/submission work remains separate.
+
+<a id="m7-planning-budget-guard-not-implemented"></a>
+
+## M7 personal feature: Budget Guard
+
+Budget Guard replaces Run Report as the selected personal feature. Implementation
+was authorized only after the controlled comparison was closed. The comparison
+artifacts, both failed delivered versions, request, baseline, observer and
+acceptance test remain unchanged. Design and focused Astra review decisions:
+[ADR 020](docs/decisions/020-reported-cost-budget-guard.md).
+
+Tools mode accepts optional **`--max-cost-usd`**, a positive finite Decimal.
+Zero, negative values, NaN and infinity are rejected before input/HTTP. The flag
+is rejected in whole-file/diff modes, rather than silently leaving them unguarded.
+It is off by default. Example for a separately authorized real run:
+
+```sh
+.venv/bin/python -B -m harness.cli --mode tools --model PROVIDER/MODEL --workspace demo_workspace --max-model-calls 5 --max-cost-usd 0.05
+```
+
+This command is a usage example, not an offline test command. It can contact
+OpenRouter and requires a configured key and separate inference authorization.
+
+### Cost flow and stop behavior
+
+The existing client still decodes assistant messages normally and preserves the
+legacy float `ModelMetrics.cost_usd`. Only when guarded, it additionally decodes
+the same cached response with `parse_float=Decimal`, storing `exact_cost_usd`
+before API/protocol validation. This is a second local parse, not another HTTP
+request or an independent billing lookup. Provider extension fields remain
+ordinary JSON values when sent back to the model.
+
+`harness/budget.py` accumulates usable exact costs once per HTTP attempt, using
+the existing finally-accounting pattern without importing experiment code.
+Failed responses with usage count too. Reported zero is known; missing, boolean,
+string, negative and nonfinite costs are unavailable. A failure before HTTP counts
+zero attempts. No retry, source normalization or editor change is introduced.
+
+After completing a valid received tool batch, the guard blocks another request:
+
+| Condition | Stop reason |
+| --- | --- |
+| A cost is missing/invalid or cannot be summed exactly with bounded resources | `cost_unavailable` |
+| Complete accumulated cost is at least the budget | `budget_limit` |
+| Cost permits continuation but the HTTP-attempt ceiling is reached | `call_limit` |
+
+Existing API/protocol errors, interruption and test-integrity failures keep their
+own reasons. A valid final answer retains `model_finished`, even with a last-call
+overrun or unavailable cost, because no further request is needed. Costs and
+coverage are still displayed. Approved edits and automatic full-suite tests from
+an already received batch are preserved. Guard reasons take priority over
+call_limit when both would block continuation.
+
+The CLI prints budget, known cost subtotal, accounted/attempted coverage and any
+overrun. Partial sums are explicitly incomplete; an unknown overrun is not shown
+as zero. A known subtotal or individual cost may prove an overrun even when its
+exact amount remains unavailable. Respan model/root metadata projects only exact
+cost strings, coverage and controlled status fields, never raw replies or keys.
+Trace failures cannot cause another model request or change budget accounting.
+
+Local Decimal precision is selected for exact arithmetic rather than relying on
+the default 28 digits. Representation/arithmetic is bounded to 4096 digits to
+avoid untrusted exponents consuming unbounded resources. This is not a dollar
+ceiling; an unusable representation blocks continuation as cost_unavailable.
+Without the flag, response decoding, payloads, output and tracing retain their
+prior behavior. New result cost fields are None when disabled, preserving JSON
+serialization of unguarded results.
+
+**Budget Guard is not a hard billing cap.** A call's final cost may become known
+only after it finishes, so that call can exceed the remaining budget. It does not
+reserve credits, predict missing charges or fetch them afterward.
+
+Offline verification results are in
+[docs/verification/budget-guard-2026-12-01](docs/verification/budget-guard-2026-12-01/harness-tests.json).
+The [real demonstration](docs/experiments/budget-guard/demo-2026-12-01/README.md)
+preserves its filtered terminal output and actual cost/coverage/stop result.
+Respan ingestion was accepted in that output; independent dashboard inspection
+of the new cost fields remains unverified. Do not rerun the one-use launcher.
 
 ## Setup and use
 

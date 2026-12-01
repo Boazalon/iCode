@@ -1,6 +1,7 @@
 """Allowlisted Respan logging with the bounded search-content exception in ADR 010."""
 
 from dataclasses import dataclass
+from decimal import Decimal
 from datetime import datetime, timezone
 import os
 import json
@@ -12,6 +13,7 @@ import requests
 
 from harness.diagnostics import redact_secrets
 from harness.discovery import filtered_line, permitted_path
+from harness.budget import MAX_COST_DIGITS
 
 
 RESPAN_URL = "https://api.respan.ai/api/request-logs/bulk/"
@@ -77,6 +79,28 @@ def _label(value: str, fallback: str) -> str:
     return fallback
 
 
+def _cost_metadata(event: dict) -> dict:
+    """Project only exact numeric cost fields; never copy a raw event object."""
+    result = {}
+    for key in ("max_cost_usd", "reported_cost_usd", "accumulated_cost_usd", "overrun_usd"):
+        value = event.get(key)
+        if (type(value) is Decimal and value.is_finite() and value >= 0
+                and len(value.as_tuple().digits) <= MAX_COST_DIGITS):
+            result[key] = str(value)
+        elif key in event and value is None:
+            result[key] = None
+    for key in ("cost_complete", "budget_overrun"):
+        if type(event.get(key)) is bool:
+            result[key] = event[key]
+        elif key in event and event[key] is None:
+            result[key] = None
+    for key in ("cost_accounted_calls", "cost_attempts"):
+        value = event.get(key)
+        if type(value) is int and value >= 0:
+            result[key] = value
+    return result
+
+
 class RunTrace:
     """Collect allowlisted lifecycle fields; never receive prompts or arguments.
 
@@ -114,7 +138,8 @@ class RunTrace:
 
     def _end(self, span_id: str, outcome: str) -> dict | None:
         if outcome not in ("success", "cancelled", "error", "api_error", "protocol_error",
-                           "model_finished", "call_limit", "user_interrupted", "test_baseline_error", "test_integrity_error"):
+                           "model_finished", "call_limit", "budget_limit", "cost_unavailable",
+                           "user_interrupted", "test_baseline_error", "test_integrity_error"):
             outcome = "error"
         row = next((item for item in self.logs if item["span_unique_id"] == span_id), None)
         if row is not None:
@@ -132,6 +157,8 @@ class RunTrace:
             value = event.get("verification_status")
             if value in ("passed", "failed", "unverified"):
                 self.logs[0]["metadata"]["verification_status"] = value
+        elif kind == "budget":
+            self.logs[0]["metadata"].update(_cost_metadata(event))
         elif kind == "model_start":
             self._models[round_number] = self._start(
                 "chat", "openrouter.chat", self.root_id, {"round": round_number})
@@ -149,6 +176,7 @@ class RunTrace:
                     previous["metadata"]["feedback_in_model_request"] = True
             row = self._end(span_id, event["outcome"])
             if row is not None:
+                row["metadata"].update(_cost_metadata(event))
                 for key in ("prompt_tokens", "completion_tokens"):
                     value = event.get(key)
                     if type(value) is int and value >= 0:

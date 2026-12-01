@@ -1,0 +1,112 @@
+{
+  "prepared_date": "2026-12-01",
+  "inference_authorized": false,
+  "head": "f6bd238ab64317502da0aa67c883a00024429c11",
+  "baseline": "docs/experiments/milestone5/combinations-lf-2026-11-30/baseline",
+  "baseline_id": "combinations-lf-2026-11-30",
+  "baseline_files_sha256": {
+    "calculator.py": "4ab63f60dd6c2f2b8ecde49ac8f506520ca5747d594f51e492c8972c66564bfc",
+    "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "baseline_snapshot_sha256": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+  "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+  "request_cli_text_sha256": "130de8a447f22321d41f53f7fe22367cc89f3835e091f4014b9fac24ad5dafc4",
+  "acceptance_sha256": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+  "acceptance_test_id": "tests.test_acceptance.TestAcceptance.test_new_combinations_input",
+  "acceptance_policy": "Outside both workspaces/prompts/indexes; evaluate on separate copies only after both trials stop.",
+  "tests_digest": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+  "models": {
+    "deepseek": "deepseek/deepseek-v3.2",
+    "gpt41mini": "openai/gpt-4.1-mini"
+  },
+  "trial_order": [
+    "deepseek",
+    "gpt41mini"
+  ],
+  "max_model_calls": 12,
+  "max_output_tokens_per_call": 6000,
+  "suite_timeout_seconds": 15,
+  "http_timeout_seconds": 30,
+  "docker_image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+  "routing": "Existing default OpenRouter routing; no overrides, no local retries or automatic model substitutions.",
+  "semantic_cache": "Both workspace indexes absent at trial start; separate processes; identical pinned local embedding weights; no inference performed in preparation.",
+  "embedding_manifest": "docs/experiments/milestone6/local-embedding-smoke-2026-11-30/model-manifest.json",
+  "runtime": {
+    "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "packages": {
+      "requests": "2.34.2",
+      "python-dotenv": "1.2.4",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "numpy": "2.5.5",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "measurement_scopes": {
+    "run_seconds": "Root RunTrace monotonic latency; includes baseline check, tools, Docker and human approvals; excludes trace export and post-run evaluation.",
+    "api_seconds": "Sum of client call durations, including HTTP/JSON/protocol processing and failed attempts.",
+    "approval_seconds": "Wait inside manual approval input only; recorded separately.",
+    "cost_usd": "Sum Decimal(str(per-attempt ModelMetrics.cost_usd)); original client float precision retained; unknown is not zero; known subtotal plus coverage."
+  },
+  "pricing_snapshot_date": "2026-11-30",
+  "pricing_requires_recheck_before_inference": true,
+  "pricing_usd_per_million": {
+    "deepseek/deepseek-v3.2": {
+      "tools_input_range": [
+        "0.259",
+        "0.54"
+      ],
+      "tools_output_range": [
+        "0.38",
+        "0.96"
+      ],
+      "source": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v3.2/endpoints"
+    },
+    "openai/gpt-4.1-mini": {
+      "input": "0.40",
+      "output": "1.60",
+      "source": "https://openrouter.ai/api/v1/models/openai/gpt-4.1-mini/endpoints"
+    }
+  },
+  "budget_estimates": {
+    "assumed_output_tokens_each": 72000,
+    "100000_input_tokens_each_pair_usd": "0.27832",
+    "300000_input_tokens_each_pair_usd": "0.46632",
+    "recommended_reserve_pair_usd": "1.00",
+    "hard_billing_cap": false,
+    "basis": "Uncached conservative listed rates; input totals are scenarios, not enforced limits."
+  },
+  "frozen_files_sha256": {
+    "harness/tracing.py": "002213934797aae9917953f230255282bae62406e2767ddb9b5dc22c37972a90",
+    "harness/semantic.py": "a803bbf09ecaccf5231704c34f30747a63406d0ef0d7522881a24549ffaef458",
+    "harness/discovery.py": "3e7a2ed848bf7258282586151dd656a7d976177aca97d06f182f01992a04ba98",
+    "harness/diagnostics.py": "fc343e8c67c06f9ec5b7d005f260f8b702b3b7d360a87e6eb1da73c9972e26d7",
+    "harness/docker_test_runner.py": "bd547d757204d07ec54de34cdaacaa860831f9af74395752ceb4d3f20f3ac7ee",
+    "harness/tools.py": "c8087a0e5e73a24cc4c7c19417c0f448c909d15d0c57e7667181cedb87012262",
+    "harness/test_integrity.py": "72e079d91057000612d70b0692f274483b98c09577b9728d7c267d07d970f8bb",
+    "harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "harness/diff_instructions.py": "7720f14fd0d5c90683423c344d42a49673c11564174009a15cb8fd856b00a776",
+    "harness/cli.py": "78ef4500b1e21495abad5fe3bd771c764dcba2801eb5b5899c634a61ad467571",
+    "harness/test_runner.py": "1ab12fe6ff8bd42e83d46463ed7f431a95a82db779a7b100d2888d9d08447858",
+    "harness/llm_client.py": "cba18b295554ec2c544788048a1b895c42c7f6b09b3dbe21528e41348deeab0d",
+    "harness/tool_loop.py": "c8f204b6857c823579751ba746a1af370a5c946b22bbf3a7d190aa1f91e627be",
+    "harness/file_creator.py": "d2cd4bc2acb8a3e2cb34b6c77ea8b70aad712debcb6902c0a70a9207f19726e3",
+    "harness/workspace.py": "70a19060a8e43717c95a3beae4358ced5b728b8ff8bab34e394f5b24195b5533",
+    "harness/patch_recovery.py": "7975dd04bf16d0c71b63c5fc9c7cced4ffc01ed880820171e04d301ef9fec5eb",
+    "harness/patch_editor.py": "942a7af44c562d63922b0b32e066e231521ca3861ca6682f14866acd56845df3",
+    "experiments/m7_compare.py": "4d7389ff1107b356f7614dba487bdf8109dec58de21b325ab681f1967266b706",
+    "tests/test_m7_compare.py": "1828a3e67ae11295a3beb67cb1eea256374e3af8ee875a78e608284eb34627b8",
+    "requirements.txt": "fecf489516c7ed2f08c2281a3edc0aefcf798ed44051d0d6b711b401dc1d8921",
+    "requirements-semantic.txt": "a88799c168aa4d40752b06b52f53d1cbf829a74fc88dbc128c348f468b31e800",
+    "docs/experiments/milestone7/model-comparison-2026-12-01/request.txt": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+    "docs/experiments/milestone7/model-comparison-2026-12-01/held_out/test_acceptance.py": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+    "docs/experiments/milestone5/combinations-lf-2026-11-30/request.txt": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+    "docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/m7-baseline-manifest.json": "c9f3ba2536c45b1e5f698f22b298f72ccffa6e145020d43624a1dffebd87b41e",
+    "docs/experiments/milestone6/local-embedding-smoke-2026-11-30/model-manifest.json": "8bc7ef9a315b8fddd58e52cf9c4bf0b91c200564692fa5eeca4f4d1a7e844997"
+  }
+}

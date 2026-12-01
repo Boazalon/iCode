@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-01",
+  "provenance": "User supplied these findings from original terminal outputs retained in a separate ChatGPT conversation. No verified local sanitized terminal-log path was provided. This is a structured transcription of that report, not an independent reconstruction from attempt journals, raw patch files or Respan dashboard.",
+  "deepseek": {
+    "trace_id": "e82d7befbb424893bf62d55d072175ea",
+    "rejected_diffs": [
+      {
+        "sequence": 1,
+        "stage": "git_check",
+        "message": "Patch context does not match at source line 1.",
+        "classification": "source_context_mismatch"
+      },
+      {
+        "sequence": 2,
+        "stage": "git_check",
+        "message": "Patch context does not match at source line 15.",
+        "classification": "source_context_mismatch"
+      }
+    ],
+    "applied_patches": 1,
+    "applied_paths": [
+      "calculator.py"
+    ],
+    "explicit_tests_before_edit": true,
+    "reported_passed_before": 31,
+    "reported_passed_after": 40,
+    "visible_total": 44
+  },
+  "gpt41mini": {
+    "trace_id": "e2657563218344a198df658a930128dc",
+    "rejected_diffs": [
+      {
+        "sequence": 1,
+        "stage": "headers",
+        "message": "Missing file headers before hunk, Missing hunk line prefix at diff line 41.",
+        "classification": "unified_diff_structure"
+      },
+      {
+        "sequence": 2,
+        "stage": "git_check",
+        "message": "Missing hunk line prefix at diff line 43.",
+        "classification": "unified_diff_structure"
+      },
+      {
+        "sequence": 3,
+        "stage": "git_check",
+        "message": "Missing hunk line prefix at diff line 43.",
+        "classification": "unified_diff_structure"
+      },
+      {
+        "sequence": 4,
+        "stage": "git_check",
+        "message": "Missing hunk line prefix at diff line 15.",
+        "classification": "unified_diff_structure"
+      },
+      {
+        "sequence": 5,
+        "stage": "git_check",
+        "message": "Missing hunk line prefix at diff line 15.",
+        "classification": "unified_diff_structure"
+      },
+      {
+        "sequence": 6,
+        "stage": "git_check",
+        "message": "Missing hunk line prefix at diff lines 12, 15.",
+        "classification": "unified_diff_structure"
+      }
+    ],
+    "applied_patches": 1,
+    "applied_paths": [
+      "calculator.py"
+    ],
+    "explicit_tests_before_edit": false,
+    "reported_passed_after": 40,
+    "visible_total": 44
+  },
+  "both": {
+    "list_files": "reported successful; exact invocation count not specified",
+    "search_text": {
+      "successful_invocations": 1,
+      "result_content_in_terminal": false,
+      "query": "unavailable",
+      "matches": "unavailable",
+      "nonempty": "unverified",
+      "feedback_in_subsequent_model_request": "unverified"
+    },
+    "search_semantic_invocations": 0,
+    "model_calls": 12,
+    "call_limit": 12,
+    "stop_reason": "call_limit",
+    "verification": "failed"
+  },
+  "limits": "Diff subtype classifications follow reported diagnostic messages. Original rejected patch bytes are unavailable. Search success does not prove nonempty matches or causal use. Neither M7 run demonstrates native semantic-tool use."
+}

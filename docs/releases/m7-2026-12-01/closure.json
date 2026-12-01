@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-01",
+  "student_approved_close_and_publish": true,
+  "release_subject": "feat: add model comparison and budget guard",
+  "parent_commit": "f6bd238ab64317502da0aa67c883a00024429c11",
+  "official_requirements_reviewed": "Exercise 1 M7/video and general submission; docs/submission-exercise1.md records limits and remaining actions.",
+  "protected_artifacts_checked": 107,
+  "changed_protected_artifacts": [],
+  "code_and_tests_unchanged_from_verified_run": true,
+  "guard_source_sha256": {
+    "harness/budget.py": "ce7475de526d11c77cd1ab625678c5da334a0a0d91aa874401aebdf5c19b3d23",
+    "harness/cli.py": "4488a36a9d59cbb3a88b6f243e416dd665c1cfaa840b28f08d79a748cc2a9596",
+    "harness/llm_client.py": "a5d0fc0bc3138d688c9f1cc4f8621b9ebafdf80a456f1625e6a4485480465f8f",
+    "harness/tool_loop.py": "83a132e05a7e702f9d6bacfceaa21e61165cfe9563dc49ed4d6129f1fe8d3e07",
+    "harness/tracing.py": "236008ffde5f25e11f3e852c8ab36c3cbbc710c836d7ba2515a15f8be3ecc0f9",
+    "tests/test_budget_guard.py": "39b447faee030185078d4b907a59e517ca5c0abb8bfcd5e60fc410fa3033de99"
+  },
+  "harness_tests_reused": {
+    "count": 567,
+    "passed": true,
+    "report_sha256": "fe7aa67f185f80fce78063ace0ce63c0b5c0220d822796fc99bf1ae3dcf314fa",
+    "executed_again_during_release": false
+  },
+  "demo_tests_reused": {
+    "count": 44,
+    "passed": true,
+    "report_sha256": "bdf22de6d5d6c49d8234175bd32908b2d41fde9ad311600ccb91aecb053b3829",
+    "source_fingerprint": "e0e359eada3f788b129627a50325827d8ee2536c0891c4e3aa7dda4a2f1e9e94",
+    "executed_again_during_release": false
+  },
+  "python_and_package_versions_unchanged": true,
+  "tracked_legacy_test_sources_unchanged": 31,
+  "example_credential_fields_empty": true,
+  "acceptance_path": "docs/experiments/milestone7/model-comparison-2026-12-01/held_out/test_acceptance.py",
+  "acceptance_sha256": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+  "acceptance_outside_model_workspaces": true,
+  "comparison_deliveries_and_closed_evidence_preserved": true,
+  "budget_demo_actual_result": "docs/experiments/budget-guard/demo-2026-12-01/result.json",
+  "github_read_only_verification": {
+    "repository": "Boazalon/iCode",
+    "private": true,
+    "default_branch": "main",
+    "instructor": "dk8827",
+    "permission": "write",
+    "permissions_changed": false,
+    "source": "Authenticated gh CLI, not inference"
+  },
+  "known_limits": [
+    "No detailed unavailable/unsupported model explanation beyond generic api_error; conditional path not live-demonstrated.",
+    "Budget Guard live trace ingestion accepted, dashboard cost fields not independently inspected.",
+    "M7 search contents unavailable; invocation/diagnostic facts are user-supplied terminal findings; neither trial used semantic search.",
+    "Final video, final fresh-checkout setup, PDF/ZIP and Moodle submission remain outside this closure."
+  ],
+  "new_assistant_inference_calls": 0,
+  "tests_rerun": false,
+  "history_rewrite": false,
+  "exercise2_started": false,
+  "unrelated_untracked_files_left_unstaged": [
+    "demo_workspace/.gitkeep",
+    "tests/.gitkeep",
+    "docs/experiments/milestone1/factorial.incomplete.txt"
+  ]
+}

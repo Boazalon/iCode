@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "tests_run": 566,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 8.781407415983267,
+  "real_http": "blocked",
+  "dotenv": "disabled",
+  "docker": "mocked; unchanged main demo checked separately",
+  "closed_M7_trials": "not rerun"
+}

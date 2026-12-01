@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "protected_existing_files_verified": 598,
+  "changed_existing_files": [],
+  "harness_and_tests_unchanged": true,
+  "main_demo_unchanged": true,
+  "closed_comparison_evidence_unchanged": true,
+  "independent_identical_workspace_files": 5,
+  "workspace_snapshot_sha256": "e0e359eada3f788b129627a50325827d8ee2536c0891c4e3aa7dda4a2f1e9e94",
+  "request_sha256": "73784bdaf1372b8e8f3726e843493174138fccfafdc491069ac28c4139663e6d",
+  "launcher_sha256": "5ab27dbb99e1c51f33cc8f322d1551b9c53905ac0cfcf3f872688cde41f34051",
+  "launcher_executed": false,
+  "inference_calls": 0,
+  "test_reruns": 0,
+  "start_log_exists": false,
+  "commit_or_push": false
+}

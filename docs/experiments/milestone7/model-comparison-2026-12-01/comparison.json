@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-01",
+  "status": "Both delivered versions failed the requested feature and held-out acceptance test. No winner ready for this task.",
+  "protocol": {
+    "same_frozen_baseline": "6540670c9df534b33b7b8e185ffdd4a477411abd310d6b4b33774939a0215e73",
+    "request_sha256": "ffe1400296b15e32c266e0cb40a4b36d65604238c390e2eab235c1b5aebab408",
+    "acceptance_sha256": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+    "visible_tests_digest": "612a82782a823c025fc7b364700dbd6a6d69122d355130c3f2b05a2cc6b71e13",
+    "max_model_calls_each": 12,
+    "docker_image": "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f",
+    "suite_timeout_seconds": 15,
+    "payload_routing_tools_unchanged": true
+  },
+  "models": {
+    "deepseek": {
+      "model": "deepseek/deepseek-v3.2",
+      "run_seconds": 481.94217974995263,
+      "api_seconds": 182.49272433499573,
+      "approval_seconds": 283.9396579580498,
+      "active_seconds_derived": 198.00252179190284,
+      "other_seconds_derived": 15.509797456907108,
+      "totals": {
+        "prompt_tokens": {
+          "total": 108067,
+          "known_subtotal": 108067,
+          "reported_attempts": 12,
+          "attempts": 12
+        },
+        "completion_tokens": {
+          "total": 1654,
+          "known_subtotal": 1654,
+          "reported_attempts": 12,
+          "attempts": 12
+        },
+        "cost_usd": {
+          "total": "0.018929928",
+          "known_subtotal": "0.018929928",
+          "reported_attempts": 12,
+          "attempts": 12
+        }
+      },
+      "providers": {
+        "DeepInfra": {
+          "calls": 4,
+          "cost_usd": "0.00202748"
+        },
+        "SiliconFlow": {
+          "calls": 8,
+          "cost_usd": "0.016902448"
+        }
+      },
+      "response_models": {
+        "deepseek/deepseek-v3.2": 12
+      },
+      "generation_id_coverage": 12,
+      "unique_generation_ids": 12,
+      "measurement_errors": [],
+      "api_outcomes": {
+        "success": 12
+      },
+      "changed_files": [
+        "calculator.py"
+      ],
+      "visible_tests_unchanged": true,
+      "source_snapshot_sha256": "71298727d272a54dfd2fae1870a87b1c934a3aabef4d70be397bdd50c1eb6309",
+      "final_files_sha256": {
+        "calculator.py": "60b33c7a43ba971a99a0b770a00a342e0d5eac66021a9526451ba661200d9bb7",
+        "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+        "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+        "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+        "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+      },
+      "source_final_lf": {
+        "calculator.py": true,
+        "factorial.py": true
+      },
+      "model_calls": 12,
+      "call_limit": 12,
+      "stop_reason": "call_limit",
+      "visible_result": "failed",
+      "visible_counts": {
+        "passed": 40,
+        "failed": 4
+      },
+      "acceptance_result": "failed",
+      "with_acceptance_counts": {
+        "failed": 5,
+        "passed": 40
+      },
+      "both_sources_changed": false,
+      "sources_preserved_during_evaluation": true,
+      "trace_id": "e82d7befbb424893bf62d55d072175ea",
+      "student_reported_run_events": {
+        "rejected_apply_diff": 2,
+        "rejection_stages": [
+          "git_check",
+          "git_check"
+        ],
+        "rejections": [
+          {
+            "sequence": 1,
+            "stage": "git_check",
+            "message": "Patch context does not match at source line 1.",
+            "classification": "source_context_mismatch"
+          },
+          {
+            "sequence": 2,
+            "stage": "git_check",
+            "message": "Patch context does not match at source line 15.",
+            "classification": "source_context_mismatch"
+          }
+        ],
+        "applied_patch_count": 1,
+        "explicit_pre_edit_test_run": true,
+        "provenance": "User-supplied original terminal findings; see student-terminal-evidence.json. Not independently counted by attempt journals."
+      },
+      "diff_failure_subtypes": "source-context mismatch (2)",
+      "student_reported_search": {
+        "list_files": "reported successful; exact invocation count not specified",
+        "search_text": {
+          "successful_invocations": 1,
+          "result_content_in_terminal": false,
+          "query": "unavailable",
+          "matches": "unavailable",
+          "nonempty": "unverified",
+          "feedback_in_subsequent_model_request": "unverified"
+        },
+        "search_semantic_invocations": 0,
+        "model_calls": 12,
+        "call_limit": 12,
+        "stop_reason": "call_limit",
+        "verification": "failed",
+        "provenance": "User-supplied original terminal findings; result contents not supplied."
+      }
+    },
+    "gpt41mini": {
+      "model": "openai/gpt-4.1-mini",
+      "run_seconds": 132.58441154198954,
+      "api_seconds": 82.82486729300581,
+      "approval_seconds": 41.14918675000081,
+      "active_seconds_derived": 91.43522479198873,
+      "other_seconds_derived": 8.610357498982921,
+      "totals": {
+        "prompt_tokens": {
+          "total": 99066,
+          "known_subtotal": 99066,
+          "reported_attempts": 12,
+          "attempts": 12
+        },
+        "completion_tokens": {
+          "total": 5882,
+          "known_subtotal": 5882,
+          "reported_attempts": 12,
+          "attempts": 12
+        },
+        "cost_usd": {
+          "total": "0.0235784",
+          "known_subtotal": "0.0235784",
+          "reported_attempts": 12,
+          "attempts": 12
+        }
+      },
+      "providers": {
+        "OpenAI": {
+          "calls": 12,
+          "cost_usd": "0.0235784"
+        }
+      },
+      "response_models": {
+        "openai/gpt-4.1-mini": 12
+      },
+      "generation_id_coverage": 12,
+      "unique_generation_ids": 12,
+      "measurement_errors": [],
+      "api_outcomes": {
+        "success": 12
+      },
+      "changed_files": [
+        "calculator.py"
+      ],
+      "visible_tests_unchanged": true,
+      "source_snapshot_sha256": "81162a9569124a700a6bad6a0f0fb10300b4786b8c6a9b95b595ac6ea3c38d7c",
+      "final_files_sha256": {
+        "calculator.py": "bde13babc19cd819de4e44ee97bd20886c219b126e9372534dbb1c2143608dad",
+        "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+        "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+        "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+        "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+      },
+      "source_final_lf": {
+        "calculator.py": true,
+        "factorial.py": true
+      },
+      "model_calls": 12,
+      "call_limit": 12,
+      "stop_reason": "call_limit",
+      "visible_result": "failed",
+      "visible_counts": {
+        "passed": 40,
+        "failed": 4
+      },
+      "acceptance_result": "failed",
+      "with_acceptance_counts": {
+        "failed": 5,
+        "passed": 40
+      },
+      "both_sources_changed": false,
+      "sources_preserved_during_evaluation": true,
+      "trace_id": "e2657563218344a198df658a930128dc",
+      "student_reported_run_events": {
+        "rejected_apply_diff": 6,
+        "rejection_stages": [
+          "headers",
+          "git_check",
+          "git_check",
+          "git_check",
+          "git_check",
+          "git_check"
+        ],
+        "rejections": [
+          {
+            "sequence": 1,
+            "stage": "headers",
+            "message": "Missing file headers before hunk, Missing hunk line prefix at diff line 41.",
+            "classification": "unified_diff_structure"
+          },
+          {
+            "sequence": 2,
+            "stage": "git_check",
+            "message": "Missing hunk line prefix at diff line 43.",
+            "classification": "unified_diff_structure"
+          },
+          {
+            "sequence": 3,
+            "stage": "git_check",
+            "message": "Missing hunk line prefix at diff line 43.",
+            "classification": "unified_diff_structure"
+          },
+          {
+            "sequence": 4,
+            "stage": "git_check",
+            "message": "Missing hunk line prefix at diff line 15.",
+            "classification": "unified_diff_structure"
+          },
+          {
+            "sequence": 5,
+            "stage": "git_check",
+            "message": "Missing hunk line prefix at diff line 15.",
+            "classification": "unified_diff_structure"
+          },
+          {
+            "sequence": 6,
+            "stage": "git_check",
+            "message": "Missing hunk line prefix at diff lines 12, 15.",
+            "classification": "unified_diff_structure"
+          }
+        ],
+        "applied_patch_count": 1,
+        "explicit_pre_edit_test_run": false,
+        "provenance": "User-supplied original terminal findings; see student-terminal-evidence.json. Not independently counted by attempt journals."
+      },
+      "diff_failure_subtypes": "unified-diff structural defects (6): missing file headers and/or hunk line prefixes",
+      "student_reported_search": {
+        "list_files": "reported successful; exact invocation count not specified",
+        "search_text": {
+          "successful_invocations": 1,
+          "result_content_in_terminal": false,
+          "query": "unavailable",
+          "matches": "unavailable",
+          "nonempty": "unverified",
+          "feedback_in_subsequent_model_request": "unverified"
+        },
+        "search_semantic_invocations": 0,
+        "model_calls": 12,
+        "call_limit": 12,
+        "stop_reason": "call_limit",
+        "verification": "failed",
+        "provenance": "User-supplied original terminal findings; result contents not supplied."
+      }
+    }
+  },
+  "combined_reported_cost_usd": "0.042508328",
+  "evaluation_method": "Existing evaluate command; four isolated full-suite Docker runs. Acceptance appended only to separate temporary copies after both completed result files existed. Source outputs never imported/executed on host.",
+  "limitations": {
+    "one_trial_per_model": true,
+    "providers_differed": true,
+    "run_time_includes_human_wait": true,
+    "cost_precision": "Existing client float, then Decimal(str(value)) aggregation. Reported usage, not an independently audited invoice.",
+    "tools_and_diff_details": "The user supplied original terminal findings: DeepSeek had two source-context mismatches at git_check; GPT had six structural diff defects (one headers stage and five git_check). Counts, stages, messages and pre-edit tests/search use are terminal-report evidence, not independently observed by the metrics wrapper. Original rejected patch bytes are unavailable.",
+    "search_trace_evidence": "User terminal findings report one successful search_text and no search_semantic invocation per run. Search result contents and delivery flags are unavailable. No local span export or dashboard content was accessed. No inference performed to fill evidence gaps."
+  },
+  "demonstration_references": {
+    "successful_two_source_M5": "docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/README.md",
+    "successful_M5_trace": "21f810a2c4b5433b81e40af3a074e688",
+    "successful_M5_search": "Confirmed empty result; do not describe as nonempty search.",
+    "historical_nonempty_M5_search": "docs/experiments/milestone5/combinations-lf-2026-11-30/closure-2026-11-30/respan-nonempty-search-evidence.json",
+    "historical_search_trace": "bdcd1167edad495199d691e1b0271e82",
+    "M6_comparison": "docs/experiments/milestone6/grep-semantic-2026-11-30/README.md",
+    "M6_hits": {
+      "grep": 3,
+      "semantic": 2,
+      "questions": 4
+    },
+    "M6_refreshed_factorial_range": {
+      "before": "calculator.py:5-17",
+      "after": "calculator.py:7-19"
+    },
+    "native_semantic_in_M7": "Not invoked in either run, according to user-supplied original terminal findings. Use preserved M6 evidence with its stated real-search/mocked-integration scope."
+  },
+  "new_inference_calls": 0,
+  "budget_guard_implemented": false,
+  "commit_or_push": false,
+  "terminal_evidence": "student-terminal-evidence.json"
+}

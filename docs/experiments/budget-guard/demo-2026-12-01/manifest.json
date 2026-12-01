@@ -1,0 +1,46 @@
+{
+  "prepared_date": "2026-12-01",
+  "status": "prepared; not run; student will launch manually after approval and course balance check",
+  "model": "deepseek/deepseek-v3.2",
+  "routing": "unchanged default; no provider override",
+  "max_cost_usd": "0.0001",
+  "max_model_calls": 3,
+  "workspace_source": "demo_workspace",
+  "workspace_files_sha256": {
+    "calculator.py": "27504af2c70b2323e69cb825c91c8f88280e178b55a5abfa30df6ac4e253de83",
+    "factorial.py": "671ff5a7d538a20a9811fb02b3ca72a62176c61fd3635d45a6394906fffdabc7",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "workspace_snapshot_sha256": "e0e359eada3f788b129627a50325827d8ee2536c0891c4e3aa7dda4a2f1e9e94",
+  "request_sha256": "73784bdaf1372b8e8f3726e843493174138fccfafdc491069ac28c4139663e6d",
+  "launcher_sha256": "5ab27dbb99e1c51f33cc8f322d1551b9c53905ac0cfcf3f872688cde41f34051",
+  "cost_basis": {
+    "source": "docs/experiments/milestone7/model-comparison-2026-12-01/results/deepseek/attempts.jsonl",
+    "first_call_usd": "0.00060778",
+    "minimum_call_usd": "0.00035082",
+    "budget_to_first_call_ratio": "0.1645332192569679818355325940",
+    "explanation": "Threshold is below every observed M7 DeepSeek call; expected first paid source read blocks next request. Actual cost/provider caching can differ. Not a hard billing cap."
+  },
+  "public_metadata_checked": "2026-12-01",
+  "public_metadata_url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v3.2/endpoints",
+  "public_tools_providers_observed": [
+    "SiliconFlow",
+    "DeepInfra",
+    "Featherless"
+  ],
+  "expected_result": {
+    "stop_reason": "budget_limit",
+    "model_calls": 1,
+    "max_model_calls": 3,
+    "cost_coverage": "1/1",
+    "patch_applied": false,
+    "guaranteed": false
+  },
+  "evidence": "terminal.redacted.txt created exclusively at manual start, mode 0600; only sanitized stdout/stderr is stored; Respan uses existing filtered cost metadata",
+  "no_tests_rerun": true,
+  "prior_unchanged_demo_tests": "44/44 in docs/verification/budget-guard-2026-12-01/demo-docker.json; identical source fingerprint verified, not executed again",
+  "no_inference_performed_during_preparation": true,
+  "no_source_solution_added": true
+}

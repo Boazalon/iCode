@@ -1,0 +1,51 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "completed": true,
+  "model_calls": 12,
+  "stop_reason": "call_limit",
+  "patch_applied": true,
+  "file_created": false,
+  "verification_status": "failed",
+  "verification_reason": null,
+  "trace_id": "e2657563218344a198df658a930128dc",
+  "tracing": {
+    "trace_id": "e2657563218344a198df658a930128dc",
+    "status": "accepted",
+    "code": null
+  },
+  "run_seconds": 132.58441154198954,
+  "trace_tokens_match": true,
+  "observed_calls": 12,
+  "totals": {
+    "prompt_tokens": {
+      "total": 99066,
+      "known_subtotal": 99066,
+      "reported_attempts": 12,
+      "attempts": 12
+    },
+    "completion_tokens": {
+      "total": 5882,
+      "known_subtotal": 5882,
+      "reported_attempts": 12,
+      "attempts": 12
+    },
+    "cost_usd": {
+      "total": "0.0235784",
+      "known_subtotal": "0.0235784",
+      "reported_attempts": 12,
+      "attempts": 12
+    }
+  },
+  "api_seconds": 82.82486729300581,
+  "approval_seconds": 41.14918675000081,
+  "measurement_errors": [],
+  "preflight_outcomes": [],
+  "final_files_sha256": {
+    "calculator.py": "bde13babc19cd819de4e44ee97bd20886c219b126e9372534dbb1c2143608dad",
+    "factorial.py": "b0c9a9b2bede4a57e3b9e3d5fa2f6d13aa823cc3e0fa6842e3872a4b4460c4ab",
+    "tests/__init__.py": "47ed52b107df840d2b0d54bc0cfb2d9b79e8f67b6c93bb75d656bd289dd0e948",
+    "tests/test_combinations.py": "e309914fbd1dc7b6e0a4de7e194de5e2bffc7c2843eceb0bc6bb7ac639ac1ed4",
+    "tests/test_factorial.py": "7048ec788527e454b61c5498d780ef14c9bb0788ac57e56a38793c7ea05525f0"
+  },
+  "calls_match": true
+}

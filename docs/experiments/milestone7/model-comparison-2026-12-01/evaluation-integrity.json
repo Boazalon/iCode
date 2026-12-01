@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-01",
+  "preexisting_files_checked": 548,
+  "preexisting_artifacts_preserved": 547,
+  "intentional_documentation_updates_in_checked_set": [
+    "docs/experiments/milestone7/model-comparison-2026-12-01/README.md"
+  ],
+  "unexpected_changed_files": [],
+  "frozen_definition_sha256": "f395563bedd3fb2be8eec8d80a39a4b137e0cef65cb05546ea1de0f212173330",
+  "all_26_frozen_inputs_unchanged": true,
+  "harness_unchanged": true,
+  "main_demo_unchanged": true,
+  "baseline_unchanged": true,
+  "preparation_evidence_preserved": true,
+  "original_model_results_and_attempt_journals_preserved": true,
+  "acceptance_sha256": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+  "acceptance_unchanged": true,
+  "models": {
+    "deepseek": {
+      "final_files_match_saved_result": true,
+      "only_calculator_changed": true,
+      "visible_tests_match_frozen_manifest": true,
+      "delivered_snapshot_sha256": "71298727d272a54dfd2fae1870a87b1c934a3aabef4d70be397bdd50c1eb6309",
+      "acceptance_copy_exact_source_plus_predefined_test": true,
+      "expanded_test_digest": "dd2845341e5d3320436dd88c26683eeba81e030f4f1a325ee8b8e1188931a726",
+      "all_reports_complete": true,
+      "all_cleanup_ok": true
+    },
+    "gpt41mini": {
+      "final_files_match_saved_result": true,
+      "only_calculator_changed": true,
+      "visible_tests_match_frozen_manifest": true,
+      "delivered_snapshot_sha256": "81162a9569124a700a6bad6a0f0fb10300b4786b8c6a9b95b595ac6ea3c38d7c",
+      "acceptance_copy_exact_source_plus_predefined_test": true,
+      "expanded_test_digest": "dd2845341e5d3320436dd88c26683eeba81e030f4f1a325ee8b8e1188931a726",
+      "all_reports_complete": true,
+      "all_cleanup_ok": true
+    }
+  },
+  "isolated_suites_executed": 4,
+  "new_real_inference_calls": 0,
+  "new_embedding_queries": 0,
+  "source_repairs": 0,
+  "call_limit_each": 12,
+  "commit_or_push": false,
+  "terminal_findings_source": "User-provided original terminal findings transcribed into student-terminal-evidence.json; no verified local raw terminal logs",
+  "search_result_contents": "Unavailable for M7; success/absence of semantic calls reported by user, no claims of matched excerpt or causal use."
+}

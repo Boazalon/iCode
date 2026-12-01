@@ -2,11 +2,13 @@ import os
 import requests
 import ast
 from dataclasses import dataclass, field
+from decimal import Decimal, DecimalException
 import math
 from dotenv import load_dotenv
 
 from harness.diagnostics import redact_secrets as _redact_secrets
 from harness.diff_instructions import unified_diff_instructions
+from harness.budget import reported_cost
 
 load_dotenv()
 
@@ -33,6 +35,8 @@ class ModelMetrics:
     response_model: str | None = None
     response_text: str | None = field(default=None, repr=False)
     prompt_tokens: int | None = None
+    capture_exact_cost: bool = False
+    exact_cost_usd: Decimal | None = None
 
     def record(self, data: dict) -> None:
         choices = data.get("choices")
@@ -78,6 +82,7 @@ def _request_completion(payload: dict, metrics: ModelMetrics | None) -> dict:
         metrics.calls += 1
         metrics.output_tokens = metrics.cost_usd = metrics.response_model = None
         metrics.prompt_tokens = None
+        metrics.exact_cost_usd = None
         payload["usage"] = {"include": True}
 
     response = requests.post(
@@ -101,6 +106,15 @@ def _request_completion(payload: dict, metrics: ModelMetrics | None) -> dict:
 
     if metrics is not None:
         metrics.record(data)
+        if metrics.capture_exact_cost:
+            try:
+                # Parse the same cached body, without changing assistant field
+                # types or making another HTTP attempt. Legacy users keep floats.
+                exact_data = response.json(parse_float=Decimal)
+                usage = exact_data.get("usage") if isinstance(exact_data, dict) else None
+                metrics.exact_cost_usd = reported_cost(usage.get("cost")) if isinstance(usage, dict) else None
+            except (ValueError, DecimalException, OverflowError):
+                metrics.exact_cost_usd = None
 
     if not response.ok or "error" in data:
         error_data = data.get("error")

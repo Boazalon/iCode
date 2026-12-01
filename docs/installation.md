@@ -114,3 +114,37 @@ only when explicitly running a model task. The ordinary CLI request path contact
 OpenRouter; the optional Respan key enables trace export. Never put credentials
 in Git, experiment artifacts or videos. No provider request is needed for the
 installation and offline checks above.
+
+## Optional Budget Guard and preserved experiments
+
+For a separately authorized real task, select tools mode and a disposable copy
+of the demo, then use a positive finite reported-cost threshold:
+
+```sh
+.venv/bin/python -B -m harness.cli --mode tools --model deepseek/deepseek-v3.2 --workspace /path/to/disposable-demo --max-model-calls 3 --max-cost-usd 0.0001
+```
+
+This is a live example, not a verification command. Configure credentials locally
+and check the course balance before/after an experiment. The flag is optional,
+off by default, and rejected in legacy edit modes. Cost is learned after a call;
+the next request can be blocked, but the last call can exceed the threshold.
+See [ADR 020](decisions/020-reported-cost-budget-guard.md) for precise stop priority,
+partial costs and compatibility. The model-call limit remains independently active.
+
+The completed Budget Guard demonstration's one-use launcher safely loads only
+the required credentials, supplies its frozen request and captures filtered
+output. It has already been used: do not delete its log or repeat the command.
+To inspect that evidence offline, from the repository root:
+
+```sh
+cat docs/experiments/budget-guard/demo-2026-12-01/terminal.redacted.txt
+cat docs/experiments/milestone7/model-comparison-2026-12-01/evaluation-console.txt
+```
+
+The closed comparison's observer/settings retain their original Harness hashes.
+They intentionally refuse a new run against the post-comparison Budget Guard
+implementation. Preserve their result directories, initial manifests and hidden
+acceptance test; do not update the hashes to make a retry look like an old trial.
+All examples needed for normal CLI startup remain available without invoking
+the historical experiment launchers. Final video/packaging work is tracked in
+[the Exercise 1 checklist](submission-exercise1.md).
