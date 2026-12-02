@@ -1,0 +1,13 @@
+{"step": "venv", "command": ["python3.14", "-m", "venv", ".venv"], "exit_code": 0, "seconds": 5.073}
+{"step": "docker-version", "command": ["docker", "version", "--format", "{{.Client.Version}} {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}"], "exit_code": 0, "seconds": 0.524}
+{"step": "docker-pull", "command": ["docker", "pull", "docker.io/library/python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f"], "exit_code": 0, "seconds": 8.146}
+{"step": "docker-tests", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 7.446}
+{"step": "install", "command": [".venv/bin/python", "-m", "pip", "install", "--only-binary=:all:", "-r", "requirements-semantic.txt", "-c", "docs/experiments/milestone6/local-embedding-smoke-2026-11-30/installed-packages.txt"], "exit_code": 0, "seconds": 105.178}
+{"step": "pip-check", "command": [".venv/bin/python", "-m", "pip", "check"], "exit_code": 0, "seconds": 0.394}
+{"step": "cli-help", "command": [".venv/bin/python", "-B", "-m", "harness.cli", "--help"], "exit_code": 0, "seconds": 1.255}
+{"step": "harness-tests", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 8.109}
+{"step": "model-download", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 7.699}
+{"step": "versions", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 0.395}
+{"step": "cli-smoke", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 1.867}
+{"step": "security-checks", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 0.656}
+{"step": "semantic-smoke", "command": [".venv/bin/python", "-B", "-"], "exit_code": 0, "seconds": 33.748}

@@ -1,0 +1,37 @@
+{
+  "scanned_tracked_files": 605,
+  "tracked_secret_env_files": [],
+  "example_keys_empty": true,
+  "live_credentials_in_verification_env": false,
+  "recognizable_credential_findings": [],
+  "secret_scan_scope": "Current tracked tree; provider token formats/private-key markers, not full history or proof against arbitrary secret formats.",
+  "acceptance_test": "docs/experiments/milestone7/model-comparison-2026-12-01/held_out/test_acceptance.py",
+  "acceptance_sha256": "b6158a3cd2a82664dc040395e6d4a6a8e2a3e68b961a6070ad69ead13318b71f",
+  "workspace_checks": [
+    {
+      "workspace": "demo_workspace",
+      "held_out_read_refused": true,
+      "held_out_not_in_workspace": true
+    },
+    {
+      "workspace": "docs/experiments/milestone7/model-comparison-2026-12-01/workspaces/deepseek",
+      "held_out_read_refused": true,
+      "held_out_not_in_workspace": true
+    },
+    {
+      "workspace": "docs/experiments/milestone7/model-comparison-2026-12-01/workspaces/gpt41mini",
+      "held_out_read_refused": true,
+      "held_out_not_in_workspace": true
+    }
+  ],
+  "required_files": {
+    "requirements.txt": true,
+    "requirements-semantic.txt": true,
+    ".env.example": true,
+    "README.md": true,
+    "docs/installation.md": true,
+    "docs/submission-exercise1.md": true,
+    "harness/test_runner.py": true,
+    "harness/docker_test_runner.py": true
+  }
+}

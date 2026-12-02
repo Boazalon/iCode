@@ -4,6 +4,12 @@ Reviewed 2026-12-01 against the local official instructor assignment, Exercise 1
 and general submission requirements. This checklist concerns Exercise 1 only;
 it does not start another exercise or claim the final assignment was submitted.
 
+Updated 2026-12-02: the later
+[fresh-checkout verification](verification/fresh-install-2026-12-02/README.md)
+completed installation/startup checks at `6f2191151ac2011ed687db929194784e485fcff2`.
+The 2026-12-01 closure statements below retain their historical scope; the
+completed check is no longer an outstanding submission prerequisite.
+
 ## Video: target 5-8 readable minutes
 
 The instructor permits short clips from earlier commits and saved runs. Label
@@ -36,8 +42,12 @@ replace preserved failures or obtain a more attractive search score.
 - Release-time 567 Harness and 44 demo test reports retain their tested source
   hashes. The later focused error-guidance correction has separate current
   [offline and Docker verification](verification/m7-api-error-guidance-2026-12-01/README.md).
-- Existing M6 clean-install evidence verifies the dependency set. Final M7
-  fresh-checkout installation/start has not been repeated during this closure.
+- At the 2026-12-01 closure, existing M6 clean-install evidence verified the
+  dependency set and final M7 fresh-checkout installation/start had not been
+  repeated. The subsequent 2026-12-02 remote-clone check passed on Mac ARM64 /
+  CPython 3.14.7, with 591 Harness tests, 44 isolated demo tests and local semantic
+  indexing/search. Its original commands, scope limits and hashes are preserved
+  in the [fresh-install record](verification/fresh-install-2026-12-02/README.md).
 - Read-only GitHub CLI checks confirmed private Boazalon/iCode, main default
   branch and dk8827 write access. No account permission was modified.
 
@@ -46,9 +56,10 @@ replace preserved failures or obtain a more attractive search score.
 1. Select/record and assemble the readable Exercise 1 video using the table above.
    View the relevant Respan trace without exposing private fields. Budget Guard
    cost-field dashboard inspection is not independently verified by this closure.
-2. Before submission, check installation/start from a fresh final checkout with
-   the documented dependencies/settings. Keep that distinct from replaying or
-   overwriting historical experiment scripts.
+2. Completed prerequisite: fresh-checkout installation/start was verified on
+   2026-12-02 at `6f21911`. Retain that evidence and its tested platform scope.
+   If implementation, dependencies or setup commands change before submission,
+   reassess the affected checks; do not overwrite historical experiment scripts.
 3. Upload the finished video to Google Drive, set Anyone with the link / Viewer,
    and verify playback signed out in a private browser. Keep it available through
    grading. None of these sharing/playback actions has been performed here.
@@ -70,8 +81,6 @@ replace preserved failures or obtain a more attractive search score.
 
 - Final video creation, upload, public-link playback verification, submission PDF,
   ZIP and Moodle checks remain outstanding.
-- Final-release fresh-checkout startup was not repeated; earlier M6 install
-  evidence is preserved and dependencies are unchanged.
 - Safe unavailable-model/tools-endpoint/provider guidance and --model selection
   are implemented and verified offline in the focused ADR 021 correction. This
   conditional error path was not demonstrated live; the two comparison models
@@ -84,3 +93,11 @@ replace preserved failures or obtain a more attractive search score.
 The optional challenge was not attempted and does not need to be listed as a
 missing required feature. No further inference or other exercise work is
 authorized by this checklist.
+
+## Repository visibility update - 2026-12-02
+
+Following the instructor's approval of public hosting, the repository is public;
+read-only GitHub checks on 2026-12-02 confirmed that dk8827 retains write access.
+The private-repository check above describes the earlier closure state and is
+preserved as a historical record. Public visibility does not replace instructor
+access, alter milestone history or complete the remaining video/submission work.

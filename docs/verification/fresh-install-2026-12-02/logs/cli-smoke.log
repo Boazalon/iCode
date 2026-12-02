@@ -1,0 +1,93 @@
+[
+  {
+    "flags": [
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]\n             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]\n             [--diagnostics] [--workspace WORKSPACE]\n\niCode - Your personal AI coding assistant\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL         OpenRouter model ID\n  --mode {whole-file,diff,tools}\n                        Edit mode (default: whole-file)\n  --max-model-calls MAX_MODEL_CALLS\n                        Maximum HTTP attempts in tools mode, including\n                        failures (default: 5)\n  --max-cost-usd MAX_COST_USD\n                        Optional positive finite reported-cost budget in tools\n                        mode; not a hard billing cap\n  --diagnostics         Save redacted model output and edit diagnostics in a\n                        new workspace subdirectory\n  --workspace WORKSPACE\n                        Directory where the AI can edit files\n"
+  },
+  {
+    "flags": [
+      "--model",
+      "example/local-check"
+    ],
+    "exit_code": 0,
+    "stdout": "Welcome to iCode!\nSelected model: example/local-check\nWorkspace: demo_workspace\nYou > No request entered.\n"
+  },
+  {
+    "flags": [
+      "--model",
+      "example/local-check",
+      "--mode",
+      "diff",
+      "--diagnostics"
+    ],
+    "exit_code": 0,
+    "stdout": "Welcome to iCode!\nSelected model: example/local-check\nWorkspace: demo_workspace\nYou > No request entered.\n"
+  },
+  {
+    "flags": [
+      "--model",
+      "example/local-check",
+      "--mode",
+      "tools",
+      "--workspace",
+      "demo_workspace",
+      "--max-model-calls",
+      "3",
+      "--max-cost-usd",
+      "0.0001"
+    ],
+    "exit_code": 0,
+    "stdout": "Welcome to iCode!\nSelected model: 'example/local-check'\nWorkspace: 'demo_workspace'\nYou > No request entered.\n"
+  },
+  {
+    "flags": [
+      "--mode",
+      "tools",
+      "--diagnostics"
+    ],
+    "exit_code": 2,
+    "stderr": "usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]\n             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]\n             [--diagnostics] [--workspace WORKSPACE]\nicode: error: --diagnostics is supported only in whole-file and diff modes\n"
+  },
+  {
+    "flags": [
+      "--mode",
+      "diff",
+      "--max-cost-usd",
+      "0.01"
+    ],
+    "exit_code": 2,
+    "stderr": "usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]\n             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]\n             [--diagnostics] [--workspace WORKSPACE]\nicode: error: --max-cost-usd is supported only in tools mode\n"
+  },
+  {
+    "flags": [
+      "--mode",
+      "tools",
+      "--max-model-calls",
+      "0"
+    ],
+    "exit_code": 2,
+    "stderr": "usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]\n             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]\n             [--diagnostics] [--workspace WORKSPACE]\nicode: error: argument --max-model-calls: must be a positive integer\n"
+  },
+  {
+    "flags": [
+      "--mode",
+      "tools",
+      "--max-cost-usd",
+      "NaN"
+    ],
+    "exit_code": 2,
+    "stderr": "usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]\n             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]\n             [--diagnostics] [--workspace WORKSPACE]\nicode: error: argument --max-cost-usd: must be a positive finite USD amount\n"
+  },
+  {
+    "mocked_model": "example/model-a",
+    "mock_http_calls": 1,
+    "stdout": "Welcome to iCode!\nSelected model: 'example/model-a'\nWorkspace: 'demo_workspace'\nModel call limit: 1\nModel calls made: 1\nStop reason: model_finished\nPatch applied: no\nPatch cancelled: no\nFile created: no\nCreation cancelled: no\nVerification: unverified (not_run)\nTracing warning: missing_key; edit outcome is unchanged.\n"
+  },
+  {
+    "mocked_model": "example/model-b",
+    "mock_http_calls": 1,
+    "stdout": "Welcome to iCode!\nSelected model: 'example/model-b'\nWorkspace: 'demo_workspace'\nModel call limit: 1\nModel calls made: 1\nStop reason: model_finished\nPatch applied: no\nPatch cancelled: no\nFile created: no\nCreation cancelled: no\nVerification: unverified (not_run)\nTracing warning: missing_key; edit outcome is unchanged.\n"
+  }
+]

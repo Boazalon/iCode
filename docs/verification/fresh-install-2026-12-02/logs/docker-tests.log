@@ -1,0 +1,3 @@
+Test command: python -I -B /collector/test_runner.py --start-directory /demo/tests --top-level-directory /demo --report /tmp/report.json
+Test suite timeout: 15 seconds
+passed {'passed': 44} None

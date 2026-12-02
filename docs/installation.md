@@ -1,8 +1,13 @@
 # Installation from a fresh checkout
 
-The base CLI uses Python 3.10+ and Git. Local semantic search was verified with
-**CPython 3.14.7 on Mac ARM64**. Keep the existing Python 3.14 environment when
-updating this project. Docker is required for running generated demo code/tests.
+The base CLI requires Python 3.10+ syntax and Git. The complete installation,
+including local semantic search, was verified with **CPython 3.14.7 on Mac ARM64**
+at commit `6f2191151ac2011ed687db929194784e485fcff2`; see the
+[2026-12-02 fresh-install record](verification/fresh-install-2026-12-02/README.md).
+Other platforms/Python versions were not independently validated. Keep the
+existing Python 3.14 environment when updating this project. Docker is required
+for running generated demo code/tests; a venv or `python -I` alone does not
+isolate untrusted execution.
 
 ## Python environment
 
@@ -21,6 +26,7 @@ fixes the transitive package versions used for verification. Fresh-install
 validation used a separate temporary environment and preserved the existing
 project environment and Python. For base-only
 use, install `requirements.txt`; nonsemantic tools work without ML dependencies.
+The separate base-only installation route was not independently retested.
 
 ## One-time local model preparation
 
@@ -81,6 +87,74 @@ The Harness suite mocks provider/Respan/Docker responses. It does not send model
 requests or rerun the four-question experiment. Semantic dependencies and weights
 remain lazy during ordinary tool use; focused tests use fake embeddings.
 
+## Offline semantic smoke test
+
+After preparing the optional dependencies and pinned model above, run this from
+the repository root. It uses the existing `SemanticIndex` API with real local CPU
+embeddings, blocks socket connections and never imports or executes demo code.
+Only the five demo Python sources/tests are copied into a new ignored scratch
+workspace; the main demo, its existing index and all historical evidence stay
+unchanged. Each invocation creates a separate scratch directory retained under
+`.icode-cache/`; it does not overwrite a previous run or save an evidence report.
+
+```sh
+HF_HOME="$PWD/.icode-cache/huggingface" \
+PYTHON_DOTENV_DISABLED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1 \
+.venv/bin/python -B - <<'PY'
+import json
+import socket
+import tempfile
+from pathlib import Path
+from shutil import copyfile
+from unittest.mock import patch
+from harness.semantic import SemanticIndex
+from harness.workspace import Workspace
+
+cache = Path('.icode-cache')
+cache.mkdir(exist_ok=True)
+scratch = Path(tempfile.mkdtemp(prefix='semantic-smoke-', dir=cache))
+for relative in ('calculator.py', 'factorial.py', 'tests/__init__.py',
+                 'tests/test_factorial.py', 'tests/test_combinations.py'):
+    target = scratch / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    copyfile(Path('demo_workspace') / relative, target)
+
+with patch.object(socket.socket, 'connect', side_effect=AssertionError('Network disabled')), \
+     patch.object(socket.socket, 'connect_ex', side_effect=AssertionError('Network disabled')), \
+     patch('socket.create_connection', side_effect=AssertionError('Network disabled')):
+    index = SemanticIndex(Workspace(str(scratch)))
+    initial = index.refresh()
+    assert initial['indexed_blocks'] > 0
+    assert initial['embedded_blocks'] == initial['indexed_blocks']
+    assert not initial['truncated'] and initial['skipped_files'] == 0
+    assert initial['skipped_blocks'] == 0
+    query = 'Where is the number of combinations of k objects from n objects calculated?'
+    result = index.search(query)
+    assert result['status'] == 'success' and len(result['matches']) == 3
+    assert any(row['path'] == 'calculator.py' and row['name'] == 'combinations'
+               for row in result['matches'])
+    assert result['refresh']['embedded_blocks'] == 0
+    assert result['refresh']['reused_blocks'] == initial['indexed_blocks']
+    for row in result['matches']:
+        lines = (scratch / row['path']).read_text().splitlines()
+        assert 1 <= row['start_line'] <= row['end_line'] <= len(lines)
+    reopened = SemanticIndex(Workspace(str(scratch)), embedder=index.embedder)
+    repeated = reopened.search(query)
+    assert repeated['matches'] == result['matches']
+    assert repeated['refresh']['embedded_blocks'] == 0
+    print(json.dumps({'status': 'passed', 'initial': initial,
+                      'search': result, 'reopened_cache_matches': True}, indent=2))
+PY
+```
+
+The pinned demo currently indexes 5 files/76 blocks; subsequent search reuses all
+76 vectors. The independent smoke query checks operational loading/search/cache
+behavior. It neither repeats nor rescores the frozen four-question comparison.
+Missing local dependencies or artifacts are setup errors, not a reason to rerun
+historical launchers or enable an automatic download. See the
+[index design](decisions/017-semantic-index-and-refresh.md).
+
 ## Isolated demo tests
 
 Start Docker. The runner requires the preloaded pinned Python image below; it
@@ -114,6 +188,30 @@ only when explicitly running a model task. The ordinary CLI request path contact
 OpenRouter; the optional Respan key enables trace export. Never put credentials
 in Git, experiment artifacts or videos. No provider request is needed for the
 installation and offline checks above.
+
+The CLI requires an explicit `--model`; it does not choose a default model from
+the example `OPENROUTER_MODEL` setting. If using that variable in a shell command,
+set it in that shell and pass `--model "$OPENROUTER_MODEL"` explicitly.
+
+For a new live session, create the disposable copy shown in the
+[README usage example](../README.md#usage). Replace `/path/to/disposable-demo`
+below with that selected copy, outside all frozen experiment/evidence folders.
+These are existing launch modes, not offline checks:
+
+```sh
+.venv/bin/python -B -m harness.cli --mode tools --model PROVIDER/MODEL --workspace /path/to/disposable-demo --max-model-calls 3
+.venv/bin/python -B -m harness.cli --mode diff --model PROVIDER/MODEL --workspace /path/to/disposable-demo --diagnostics
+.venv/bin/python -B -m harness.cli --mode whole-file --model PROVIDER/MODEL --workspace /path/to/disposable-demo
+```
+
+Choose one mode for the task; do not run all three to verify installation.
+`whole-file` is the default and creates/replaces `factorial.py` without the
+tools-mode approval/test lifecycle. `diff` requires that file to exist and asks
+for patch approval. `--diagnostics` is limited to these two legacy modes.
+Only tools mode protects visible tests and automatically runs the isolated suite
+after a successful write. Select a non-sensitive demo workspace, never the repo
+root or an ancestor of the held-out acceptance test. See the
+[mode comparison](architecture.md#editing-and-verification-boundaries).
 
 In tools mode, an explicitly recognized unavailable model, tools endpoint or
 provider error keeps `Stop reason: api_error` and prints a safe explanation plus

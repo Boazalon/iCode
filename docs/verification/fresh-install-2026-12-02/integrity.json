@@ -1,0 +1,17 @@
+{
+  "original": {
+    "checked": 605,
+    "changed": [],
+    "git_status": [
+      "?? demo_workspace/.gitkeep",
+      "?? docs/experiments/milestone1/factorial.incomplete.txt",
+      "?? tests/.gitkeep"
+    ]
+  },
+  "clone": {
+    "checked": 605,
+    "changed": [],
+    "git_status": []
+  },
+  "original_and_fresh_initial_manifests_identical": true
+}

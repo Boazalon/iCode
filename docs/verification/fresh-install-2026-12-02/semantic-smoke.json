@@ -1,0 +1,73 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "verified_artifacts": [
+    "1_Pooling/config.json",
+    "config.json",
+    "config_sentence_transformers.json",
+    "model.safetensors",
+    "modules.json",
+    "sentence_bert_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.txt"
+  ],
+  "embedding_dimension": 384,
+  "embedding_norm": 1.0000000276419163,
+  "device": "cpu",
+  "network": "socket connections blocked",
+  "model_load_and_encode_seconds": 32.26291029196,
+  "initial_refresh": {
+    "status": "success",
+    "indexed_files": 5,
+    "indexed_blocks": 76,
+    "embedded_blocks": 76,
+    "reused_blocks": 0,
+    "truncated": false,
+    "skipped_files": 0,
+    "skipped_blocks": 0
+  },
+  "query": "Where is the number of combinations of k objects from n objects calculated?",
+  "search": {
+    "status": "success",
+    "matches": [
+      {
+        "path": "calculator.py",
+        "name": "combinations",
+        "start_line": 20,
+        "end_line": 42,
+        "hash": "e9174e9f6e4c3d4a4fd07cf8a670008b4e5760bff008c255fa302d29d85f4eb4",
+        "score": 0.649504399878829
+      },
+      {
+        "path": "tests/test_combinations.py",
+        "name": "TestCombinationsFunction.calculate",
+        "start_line": 19,
+        "end_line": 22,
+        "hash": "00d5cfe506f841fe42b6c534f703d02ee80e17dd6d1d9e4be800038205edb548",
+        "score": 0.4979688262271567
+      },
+      {
+        "path": "factorial.py",
+        "name": "module.ImportFrom",
+        "start_line": 6,
+        "end_line": 6,
+        "hash": "5dee85c7be0f80c47abfd2cd190caf4c8c6ed8c148f0ddca3ed26265e9ef87c4",
+        "score": 0.41878476382692004
+      }
+    ],
+    "refresh": {
+      "status": "success",
+      "indexed_files": 5,
+      "indexed_blocks": 76,
+      "embedded_blocks": 0,
+      "reused_blocks": 76,
+      "truncated": false,
+      "skipped_files": 0,
+      "skipped_blocks": 0
+    }
+  },
+  "reopened_cache_matches": true,
+  "total_seconds": 32.80797141697258
+}

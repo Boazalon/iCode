@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/Boazalon/iCode.git",
+  "branch": "main",
+  "expected_commit": "6f2191151ac2011ed687db929194784e485fcff2",
+  "actual_commit": "6f2191151ac2011ed687db929194784e485fcff2",
+  "clone_source": "remote GitHub; not a local clone or copied working tree",
+  "clean_before_and_after": true,
+  "command": "git clone --branch main --single-branch https://github.com/Boazalon/iCode.git <verification-root>/repo",
+  "sandbox_restrictions": [
+    "Initial clone: Could not resolve host: github.com; same clone succeeded outside sandbox.",
+    "Initial docker version: permission denied on Docker socket; documented runner succeeded outside sandbox.",
+    "Optional process inspection (ps) was denied by sandbox and was not needed."
+  ],
+  "environment_isolation": {
+    "environment": "Allowlisted environment, no inherited provider credentials or Python package paths.",
+    "HOME": "<verification-root>/home",
+    "TMPDIR": "<verification-root>/tmp",
+    "PIP_CACHE_DIR": "<verification-root>/cache/pip",
+    "PIP_CONFIG_FILE": "/dev/null",
+    "XDG_CACHE_HOME": "<verification-root>/cache/xdg",
+    "HF_HOME": "<verification-root>/repo/.icode-cache/huggingface",
+    "DOCKER_CONFIG": "<verification-root>/docker-config",
+    "PYTHON_DOTENV_DISABLED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
+    "docker_daemon": "Existing host Docker daemon; fresh client configuration. Pull reported pinned image already up to date."
+  }
+}

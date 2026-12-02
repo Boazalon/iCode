@@ -1,0 +1,43 @@
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT / 'repo'
+for name in ('home', 'tmp', 'logs', 'cache/pip', 'cache/xdg', 'docker-config'):
+    (ROOT / name).mkdir(parents=True, exist_ok=True)
+env = {
+    'PATH': '/opt/homebrew/bin:<user-home>/.docker/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+    'HOME': str(ROOT / 'home'), 'TMPDIR': str(ROOT / 'tmp'),
+    'PIP_CACHE_DIR': str(ROOT / 'cache/pip'),
+    'PIP_CONFIG_FILE': '/dev/null', 'XDG_CACHE_HOME': str(ROOT / 'cache/xdg'),
+    'HF_HOME': str(REPO / '.icode-cache/huggingface'),
+    'HF_HUB_DISABLE_TELEMETRY': '1', 'HF_HUB_DISABLE_IMPLICIT_TOKEN': '1',
+    'PYTHON_DOTENV_DISABLED': '1', 'PYTHONDONTWRITEBYTECODE': '1',
+    'DOCKER_CONFIG': str(ROOT / 'docker-config'),
+    'DOCKER_HOST': 'unix://<user-home>/.docker/run/docker.sock',
+    'LANG': 'en_US.UTF-8',
+}
+name, *command = sys.argv[1:]
+script = ROOT / 'scripts' / (name + '.py')
+input_text = script.read_text() if script.exists() and command[-1] == '-' else None
+started = time.monotonic()
+with (ROOT / 'logs' / (name + '.log')).open('w') as log:
+    try:
+        result = subprocess.run(command, cwd=REPO, env=env, stdout=log,
+                                stderr=subprocess.STDOUT, timeout=1200,
+                                input=input_text, text=True)
+        code = result.returncode
+    except subprocess.TimeoutExpired:
+        code = 124
+        log.write('\nVerification command exceeded 1200-second bound.\n')
+record = {'step': name, 'command': command, 'exit_code': code,
+          'seconds': round(time.monotonic() - started, 3)}
+with (ROOT / 'commands.jsonl').open('a') as file:
+    file.write(json.dumps(record) + '\n')
+print(json.dumps(record))
+print((ROOT / 'logs' / (name + '.log')).read_text()[-7000:])
+raise SystemExit(code)

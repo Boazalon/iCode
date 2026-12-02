@@ -1,0 +1,21 @@
+usage: icode [-h] [--model MODEL] [--mode {whole-file,diff,tools}]
+             [--max-model-calls MAX_MODEL_CALLS] [--max-cost-usd MAX_COST_USD]
+             [--diagnostics] [--workspace WORKSPACE]
+
+iCode - Your personal AI coding assistant
+
+options:
+  -h, --help            show this help message and exit
+  --model MODEL         OpenRouter model ID
+  --mode {whole-file,diff,tools}
+                        Edit mode (default: whole-file)
+  --max-model-calls MAX_MODEL_CALLS
+                        Maximum HTTP attempts in tools mode, including
+                        failures (default: 5)
+  --max-cost-usd MAX_COST_USD
+                        Optional positive finite reported-cost budget in tools
+                        mode; not a hard billing cap
+  --diagnostics         Save redacted model output and edit diagnostics in a
+                        new workspace subdirectory
+  --workspace WORKSPACE
+                        Directory where the AI can edit files

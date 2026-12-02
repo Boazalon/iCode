@@ -98,3 +98,18 @@ The exact M7 conditional model-failure explanation/choice requirement is now
 implemented and verified offline. A new live demonstration is not claimed.
 Fresh install, video/submission preparation and other exercises remain outside
 this task. Implementation commit: none, pending separate student approval.
+
+## Publication addendum - 2026-12-02
+
+The student subsequently approved publication of this focused correction.
+Implementation commit: `6f2191151ac2011ed687db929194784e485fcff2`
+(`fix: explain model availability and tool support errors`), published on `main`.
+The earlier approval/verification statements above describe their original
+checkpoint and remain unchanged.
+
+A later [fresh-checkout verification](../verification/fresh-install-2026-12-02/README.md)
+tested that exact remote commit on macOS ARM64 / CPython 3.14.7: 591 Harness tests,
+44 isolated demo tests and real offline local semantic indexing/search passed.
+Its original hashes and results are preserved; this addendum does not rerun or
+extend those checks to other revisions/platforms. No new provider inference or
+live demonstration of the conditional error path is claimed.
