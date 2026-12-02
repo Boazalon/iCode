@@ -1,0 +1,40 @@
+{
+  "source_commit": "1a86bbc35b779d5afa965203a40492d4507b010a",
+  "harness_tests": 591,
+  "demo_tests": 44,
+  "protected_file_hashes_unchanged": 575,
+  "tested_harness_source_hashes_still_match": true,
+  "tracked_protected_paths_diff_empty": true,
+  "git_diff_check_passed": true,
+  "targeted_secret_patterns_findings": [],
+  "real_inference_calls": 0,
+  "commit_performed": false,
+  "push_performed": false,
+  "changed_and_added_task_files": [
+    "README.md",
+    "docs/decisions/021-safe-model-error-guidance.md",
+    "docs/installation.md",
+    "docs/submission-exercise1.md",
+    "docs/verification/m7-api-error-guidance-2026-12-01/README.md",
+    "docs/verification/m7-api-error-guidance-2026-12-01/demo-tests.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/final-validation.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/harness-tests.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/harness-tests.txt",
+    "docs/verification/m7-api-error-guidance-2026-12-01/model_unavailable.cli.txt",
+    "docs/verification/m7-api-error-guidance-2026-12-01/protected-files.sha256.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/provider_unavailable.cli.txt",
+    "docs/verification/m7-api-error-guidance-2026-12-01/reproduction-after.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/reproduction-before.json",
+    "docs/verification/m7-api-error-guidance-2026-12-01/tools_unavailable.cli.txt",
+    "docs/verification/m7-api-error-guidance-2026-12-01/unknown.cli.txt",
+    "harness/cli.py",
+    "harness/llm_client.py",
+    "harness/tool_loop.py",
+    "tests/test_model_error_guidance.py"
+  ],
+  "preexisting_untracked_files_untouched": [
+    "demo_workspace/.gitkeep",
+    "docs/experiments/milestone1/factorial.incomplete.txt",
+    "tests/.gitkeep"
+  ]
+}

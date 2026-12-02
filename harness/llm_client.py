@@ -4,6 +4,7 @@ import ast
 from dataclasses import dataclass, field
 from decimal import Decimal, DecimalException
 import math
+import re
 from dotenv import load_dotenv
 
 from harness.diagnostics import redact_secrets as _redact_secrets
@@ -19,6 +20,45 @@ TOOLS_MAX_OUTPUT_TOKENS = 6000
 
 class OpenRouterAPIError(RuntimeError):
     """The service returned an API/HTTP error."""
+
+    def __init__(self, *args, reason="unknown"):
+        super().__init__(*args)
+        self.reason = reason if type(reason) is str and reason in (
+            "model_unavailable", "tools_unavailable", "provider_unavailable") else "unknown"
+
+
+def _model_error_reason(error, model) -> str:
+    """Classify explicit bounded messages; never return untrusted error text."""
+    message = error.get("message") if isinstance(error, dict) else None
+    if not isinstance(message, str) or not 0 < len(message) <= 2048:
+        return "unknown"
+    message = " ".join(message.split())
+    suffix = r"\.?(?: to learn more about provider routing, visit: https://openrouter\.ai/docs/[a-z0-9/_-]+\.?)?"
+    patterns = {
+        "tools_unavailable": [
+            r"no endpoints? found that support (?:tool (?:use|calls|calling)|(?:the provided )?tools)",
+            r"(?:this model|the selected model) does not support (?:tools|tool calling|function calling)",
+        ],
+        "provider_unavailable": [
+            r"no available (?:model )?providers?",
+            r"(?:the )?provider is (?:currently |temporarily )?unavailable",
+            r"all providers are (?:currently |temporarily )?unavailable",
+        ],
+        "model_unavailable": [r"model (?:not found|is unavailable|is not available)"],
+    }
+    if isinstance(model, str) and 0 < len(model) <= 256:
+        identifier = re.escape(model)
+        reference = rf"(?-i:{identifier}|'{identifier}'|\"{identifier}\")"
+        patterns["model_unavailable"].extend([
+            rf"no endpoints? found for (?:model )?{reference}",
+            rf"no model found for {reference}",
+            rf"model {reference} (?:is unavailable|is not available|was not found|does not exist)",
+        ])
+        patterns["tools_unavailable"].append(
+            rf"model {reference} does not support (?:tools|tool calling|function calling)")
+    matches = [reason for reason, forms in patterns.items()
+               if any(re.fullmatch(form + suffix, message, flags=re.IGNORECASE) for form in forms)]
+    return matches[0] if len(matches) == 1 else "unknown"
 
 
 class OpenRouterProtocolError(RuntimeError):
@@ -125,7 +165,8 @@ def _request_completion(payload: dict, metrics: ModelMetrics | None) -> dict:
                 error_message = message
 
         raise OpenRouterAPIError(
-            f"OpenRouter error {response.status_code}: {error_message}"
+            f"OpenRouter error {response.status_code}: {error_message}",
+            reason=_model_error_reason(error_data, payload.get("model")) if "tools" in payload else "unknown",
         )
 
     choices = data.get("choices")

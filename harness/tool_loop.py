@@ -81,6 +81,7 @@ class ToolLoopResult:
     cost_accounted_calls: int | None = None
     budget_overrun: bool | None = None
     overrun_usd: Decimal | None = None
+    api_error_reason: str | None = None
 
 
 def _reject_constant(value: str):
@@ -137,6 +138,7 @@ def run_tool_loop(
     file_created = creation_cancelled = False
     trace = trace if trace is not None else RunTrace(model, max_model_calls)
     recording_failed = False
+    api_error_reason = None
 
     def trace_event(event: dict) -> None:
         nonlocal recording_failed
@@ -173,6 +175,7 @@ def run_tool_loop(
                               patch_applied, patch_cancelled, messages, exported, baseline_error,
                               verification_status, verification_reason,
                               file_created=file_created, creation_cancelled=creation_cancelled,
+                              api_error_reason=api_error_reason if reason == "api_error" else None,
                               **{key: value for key, value in cost.items() if key != "cost_attempts"})
 
     try:
@@ -199,8 +202,12 @@ def run_tool_loop(
                 assistant = ask_model_with_tools(model, messages, TOOL_DEFINITIONS, metrics=metrics)
             except OpenRouterProtocolError:
                 outcome = "protocol_error"
-            except (OpenRouterAPIError, requests.RequestException, ValueError):
+            except OpenRouterAPIError as error:
                 outcome = "api_error"
+                api_error_reason = error.reason
+            except (requests.RequestException, ValueError):
+                outcome = "api_error"
+                api_error_reason = "unknown"
             except KeyboardInterrupt:
                 outcome = "user_interrupted"
             finally:

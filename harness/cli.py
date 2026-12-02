@@ -12,6 +12,12 @@ from harness.budget import positive_budget
 
 
 APP_NAME = "iCode"
+_MODEL_ERROR_EXPLANATIONS = {
+    "model_unavailable": "The selected model is unavailable for this request.",
+    "tools_unavailable": "No endpoint supporting tool calls is available for this request.",
+    "provider_unavailable": "OpenRouter reported provider unavailability for this request. You can try later or choose another model.",
+    "unknown": "The model request failed; no specific cause could be identified safely.",
+}
 
 
 def _positive_int(value: str) -> int:
@@ -98,6 +104,10 @@ def _tools_mode(args, prompt: str) -> None:
                            **budget_options)
     print(f"Model calls made: {result.model_calls}")
     print(f"Stop reason: {result.stop_reason}")
+    if result.stop_reason == "api_error":
+        print("Model request error: " + _MODEL_ERROR_EXPLANATIONS.get(
+            result.api_error_reason, _MODEL_ERROR_EXPLANATIONS["unknown"]))
+        print("Choose another tool-capable model with --model PROVIDER/MODEL and run the CLI again.")
     if args.max_cost_usd is not None:
         qualifier = " (known subtotal; incomplete)" if not result.cost_complete else ""
         print(f"Reported cost USD{qualifier}: {result.accumulated_cost_usd}")

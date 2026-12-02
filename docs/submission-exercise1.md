@@ -33,8 +33,9 @@ replace preserved failures or obtain a more attractive search score.
 - Held-out test is included at
   docs/experiments/milestone7/model-comparison-2026-12-01/held_out/test_acceptance.py,
   outside both model workspaces and the main demo. Include this path in the ZIP.
-- Final 567 Harness and 44 demo test reports retain their tested source hashes;
-  they were not rerun because those hashes were unchanged.
+- Release-time 567 Harness and 44 demo test reports retain their tested source
+  hashes. The later focused error-guidance correction has separate current
+  [offline and Docker verification](verification/m7-api-error-guidance-2026-12-01/README.md).
 - Existing M6 clean-install evidence verifies the dependency set. Final M7
   fresh-checkout installation/start has not been repeated during this closure.
 - Read-only GitHub CLI checks confirmed private Boazalon/iCode, main default
@@ -57,7 +58,7 @@ replace preserved failures or obtain a more attractive search score.
 5. Use the exact final heading **What was not done:**. Do not write None while
    required work remains. Preserve both failed model outcomes as valid experiment
    results, not a fabricated success. Disclose remaining functionality limitations
-   such as the generic api_error summary for unavailable/unsupported models.
+   and distinguish offline-verified error guidance from a live demonstration.
 6. When assembling the eventual assignment2.zip, include the source/tests/example
    settings and separate acceptance test, alongside assignment2.pdf. Exclude .env,
    secrets, .git, environments, caches, model weights/vectors, recordings and other
@@ -71,10 +72,10 @@ replace preserved failures or obtain a more attractive search score.
   ZIP and Moodle checks remain outstanding.
 - Final-release fresh-checkout startup was not repeated; earlier M6 install
   evidence is preserved and dependencies are unchanged.
-- Detailed user-facing classification/explanation of an unavailable or
-  non-tool-capable model is not implemented beyond the generic api_error stop.
-  The two chosen models did support tools; that conditional failure path was not
-  demonstrated live. Users can select a different model through --model.
+- Safe unavailable-model/tools-endpoint/provider guidance and --model selection
+  are implemented and verified offline in the focused ADR 021 correction. This
+  conditional error path was not demonstrated live; the two comparison models
+  did support tools. Unrecognized upstream wording intentionally stays generic.
 - New Budget Guard Respan cost metadata was covered by mocked export tests;
   live ingestion was accepted, but independent dashboard inspection remains
   unverified. M7 textual-search result contents are likewise not locally saved;

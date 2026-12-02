@@ -1,0 +1,32 @@
+{
+  "source_commit": "1a86bbc35b779d5afa965203a40492d4507b010a",
+  "method": "Actual existing CLI/client/loop with mocked requests.post; HTTP blocked; dotenv disabled; no workspace code executed.",
+  "gap_independently_reproduced": true,
+  "cases": [
+    {
+      "scenario": "model_unavailable",
+      "mock_http_status": 404,
+      "stop_reason": "api_error",
+      "attempts": 1,
+      "actionable_model_selection_guidance": false,
+      "explanatory_reason_present": false
+    },
+    {
+      "scenario": "tools_unavailable",
+      "mock_http_status": 404,
+      "stop_reason": "api_error",
+      "attempts": 1,
+      "actionable_model_selection_guidance": false,
+      "explanatory_reason_present": false
+    },
+    {
+      "scenario": "provider_unavailable",
+      "mock_http_status": 503,
+      "stop_reason": "api_error",
+      "attempts": 1,
+      "actionable_model_selection_guidance": false,
+      "explanatory_reason_present": false
+    }
+  ],
+  "real_inference_calls": 0
+}

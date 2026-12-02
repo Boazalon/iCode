@@ -115,6 +115,14 @@ OpenRouter; the optional Respan key enables trace export. Never put credentials
 in Git, experiment artifacts or videos. No provider request is needed for the
 installation and offline checks above.
 
+In tools mode, an explicitly recognized unavailable model, tools endpoint or
+provider error keeps `Stop reason: api_error` and prints a safe explanation plus
+`--model PROVIDER/MODEL` guidance. Select another tool-capable ID explicitly to
+try again. Unrecognized errors receive a generic explanation; raw provider text
+is not displayed. No retry or model substitution occurs automatically. This
+conditional path is verified with offline HTTP mocks, not a new live run; see
+[ADR 021](decisions/021-safe-model-error-guidance.md).
+
 ## Optional Budget Guard and preserved experiments
 
 For a separately authorized real task, select tools mode and a disposable copy

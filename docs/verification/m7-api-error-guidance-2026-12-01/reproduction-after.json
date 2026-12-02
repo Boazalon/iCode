@@ -1,0 +1,53 @@
+{
+  "source_commit": "1a86bbc35b779d5afa965203a40492d4507b010a",
+  "protected_files_checked": 575,
+  "changed_protected_files": [],
+  "gap_corrected_in_working_tree": true,
+  "cases": [
+    {
+      "scenario": "model_unavailable",
+      "mock_http_status": 404,
+      "attempts": 1,
+      "stop_reason": "api_error",
+      "actionable_model_selection_guidance": true,
+      "explanatory_reason_present": true,
+      "reported_cost_usd": "0.0001",
+      "cost_coverage": "1/1",
+      "real_inference_calls": 0
+    },
+    {
+      "scenario": "tools_unavailable",
+      "mock_http_status": 404,
+      "attempts": 1,
+      "stop_reason": "api_error",
+      "actionable_model_selection_guidance": true,
+      "explanatory_reason_present": true,
+      "reported_cost_usd": "0.0001",
+      "cost_coverage": "1/1",
+      "real_inference_calls": 0
+    },
+    {
+      "scenario": "provider_unavailable",
+      "mock_http_status": 503,
+      "attempts": 1,
+      "stop_reason": "api_error",
+      "actionable_model_selection_guidance": true,
+      "explanatory_reason_present": true,
+      "reported_cost_usd": "0.0001",
+      "cost_coverage": "1/1",
+      "real_inference_calls": 0
+    },
+    {
+      "scenario": "unknown",
+      "mock_http_status": 503,
+      "attempts": 1,
+      "stop_reason": "api_error",
+      "actionable_model_selection_guidance": true,
+      "explanatory_reason_present": true,
+      "reported_cost_usd": "0.0001",
+      "cost_coverage": "1/1",
+      "real_inference_calls": 0
+    }
+  ],
+  "method": "Actual CLI/client/loop; authored temporary workspace; HTTP mocks; Session.send blocked; dotenv disabled; no workspace code executed."
+}

@@ -2,9 +2,12 @@
 
 Educational Python coding harness for Assignment 2, Exercise 1. Engineering
 work through all seven milestones is closed with the student's approval.
-Latest verification: **567 Harness tests** and **44 isolated demo tests** passed;
-their tested source hashes were verified unchanged at release, so tests were
-not rerun. See the [release record](docs/releases/m7-2026-12-01/README.md).
+The published release had **567 Harness tests** and **44 isolated demo tests**;
+see the unchanged [release record](docs/releases/m7-2026-12-01/README.md).
+The focused M7 error-guidance correction is documented in
+[ADR 021](docs/decisions/021-safe-model-error-guidance.md), with current offline
+verification of **591 Harness tests** and **44 isolated demo tests** in
+[its verification record](docs/verification/m7-api-error-guidance-2026-12-01/README.md).
 The accepted M6 comparison remains grep **3/4** versus semantic **2/4**.
 M7's [two-model comparison is evaluated](docs/experiments/milestone7/model-comparison-2026-12-01/README.md):
 both delivered versions passed 40/44 visible tests and failed the held-out CLI
@@ -179,6 +182,14 @@ in local history without an extra request. A final answer on the last permitted
 call stops as `model_finished`, rather than `call_limit`. Other loop stop reasons
 include `api_error`, `protocol_error` and `user_interrupted`; invalid workspace
 setup is reported separately as `workspace_error` with zero calls.
+On `api_error`, tools mode explains an explicitly reported unavailable model,
+missing tools endpoint or unavailable provider, then asks the user to choose
+another tool-capable model with `--model PROVIDER/MODEL`. Recognition uses bounded
+known error-message forms, never HTTP status alone. Unknown/malformed errors get
+a fixed generic explanation without exposing provider text, headers or keys.
+The user chooses whether to rerun; there is no automatic fallback or retry.
+Valid final answers without tool calls remain `model_finished`. See
+[ADR 021](docs/decisions/021-safe-model-error-guidance.md) for scope and limitations.
 Tools mode captures a fixed `tests` manifest before its first model request.
 An unavailable/unsafe test tree stops as `test_baseline_error` with zero model
 calls; detected changes stop as `test_integrity_error`. Test files remain readable

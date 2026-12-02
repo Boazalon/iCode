@@ -1,0 +1,18 @@
+Welcome to iCode!
+Selected model: 'test/model'
+Workspace: '<temporary-authored-workspace>'
+Model call limit: 3
+Budget USD: 0.001
+Budget Guard checks the next request; it is not a hard billing cap.
+Model calls made: 1
+Stop reason: api_error
+Model request error: OpenRouter reported provider unavailability for this request. You can try later or choose another model.
+Choose another tool-capable model with --model PROVIDER/MODEL and run the CLI again.
+Reported cost USD: 0.0001
+Cost coverage: 1/1 attempts
+Patch applied: no
+Patch cancelled: no
+File created: no
+Creation cancelled: no
+Verification: unverified (not_run)
+Tracing warning: missing_key; edit outcome is unchanged.
